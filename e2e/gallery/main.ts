@@ -83,6 +83,13 @@ app.get('/', (c) => {
 		</div>
 	</div>
 
+	<div class="chart-pkg-group">
+		<h2>Svelte Charts</h2>
+		<div class="chart-links-cont">
+			${buildLinks('Svelte')}
+		</div>
+	</div>
+
 	<br />
 	<a href="./out/tinker.html"> Tinker </a>
 </body>

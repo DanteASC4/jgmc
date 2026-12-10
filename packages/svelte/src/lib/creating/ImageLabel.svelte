@@ -6,7 +6,7 @@
 		x: number;
 		y: number;
 		labelColor: string;
-		subgrouping: boolean;
+		subgrouping?: boolean;
 	};
 
 	let {
@@ -62,7 +62,7 @@
 		href={imgLabel.href}
 		{width}
 		{height}
-		x={-width / 2}
-		y={-height / 2}
+		x={x - width / 2}
+		y={y - height / 2}
 	/>
 {/if}

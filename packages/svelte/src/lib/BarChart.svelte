@@ -107,7 +107,7 @@
 
 	const barRenderData = $derived.by(() => {
 		const calcs = [];
-		for (let i = 0; i < data.length; i++) {
+		for (let i = 0; i < dataPointsAmt; i++) {
 			const datap = data[i] ?? 0; // Fixes label-only points
 			const [trueBarHeight, trueBarWidth] = calcBarDims(
 				placement,
@@ -162,8 +162,7 @@
 			{gradientId}
 			{gradientMaskId}
 		>
-			{#each barRenderData as bar}
-				{let { x, y, width, height } = bar}
+			{#each barRenderData as { x, y, width, height }}
 				<rect
 					class={classNames.rectEle}
 					{x}
@@ -175,19 +174,7 @@
 			{/each}
 		</LinearGradient>
 	{/if}
-	{#each barRenderData as bar, i}
-		{let {
-			x,
-			y,
-			v,
-			color,
-			labelColor,
-			width,
-			height,
-			strokeColor,
-			strokeWidth,
-		} = bar}
-
+	{#each barRenderData as { x, y, v, color, labelColor, width, height, strokeColor, strokeWidth }, i}
 		<rect
 			class={classNames.rectEle}
 			{x}

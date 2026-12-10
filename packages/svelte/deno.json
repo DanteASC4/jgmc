@@ -3,8 +3,10 @@
 	"version": "0.5.4",
 	"tasks": {
 		"test": "deno task --cwd=../../e2e/test-svelte-ts test:run",
-		"dev": "deno task --cwd=../../e2e/test-svelte-ts dev"
-  },
+		"dev": "deno task --cwd=../../e2e/test-svelte-ts dev",
+		"gallery": "deno test --allow-write --allow-read --allow-env tests/",
+		"gallery:dev": "deno test --watch --allow-write --allow-read --allow-env tests/"
+	},
 	"imports": {
 		"$types": "./types.ts",
 		"@std/assert": "jsr:@std/assert@1",
