@@ -2399,3 +2399,31 @@ And after looking into it, I'm not fully convinced of how *useful* 3D visualizat
 That being said I'm just going to shift the roadmap a bit & jump on `@jgmc/svelte`. I've left my favorite framework hanging for far too long. Then update the docs with a gallery & maybe true playground!
 
 I also got a domain for the docs site! Anyway hope if anyone reads this you're having a good day!
+
+# 12/10/2026
+
+Wow it's been a while. A lot has happened!
+
+I did learn quite a bit about WebGPU & ended up getting carried away with some other projects.
+
+There's still stuff to do here though, it's just mostly on the chores side of things for the most part. Which as I'd considered prior is perfect for outsourcing to AI.
+
+I still love charts and will do plenty by hand, but I think the uninteresting things like re-writing the same chart with a slightly different implementation for the third time is something I can probably skip.
+
+And of course Deno's development has unfortunately been halted entirely as of now, despite the team being absorbed into one with 100x the resources, but I digress. Good for them, and Deno in it's current state is still amazing especially for stuff like lib development.
+
+But back to charts.
+
+So what's going to happen here?
+
+- **3D Charts via WebGPU**
+	- Not canceled, but also not next. 
+- **Svelte Package**
+	- Definitely next up.
+	- Just for current charts.
+- **Docs**
+	- Also up next
+	- Framework is out of date with some cool new stuff
+- **TUI Package**
+	- I've always loved the terminal and lately I've been in there more than ever.
+	- Will likely pick up here since I've already done some stuff for it a while back

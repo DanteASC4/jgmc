@@ -127,6 +127,7 @@ Anything else & things that may apply to all chart types
 		}
   ```
 	- Though I think adding an ID manually also wouldn't be too difficult, would be nice for convenience.
+- [ ] Get rid of padding in bar chart stacked
 
 Ongoing things
 
