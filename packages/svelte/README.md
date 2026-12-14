@@ -45,35 +45,31 @@ More links:
 ## Installation
 
 ```sh
-npm i @jgmc/vanilla
+npm i @jgmc/svelte
 ```
 
 ```sh
-pnpm i @jgmc/vanilla
+pnpm i @jgmc/svelte
 ```
 
 ```sh
-bun i @jgmc/vanilla
+bun i @jgmc/svelte
 ```
 
 ```sh
-deno i npm:@jgmc/vanilla
+deno i npm:@jgmc/svelte
 ```
 
 ![](./extras/hsep.png)
 
 ## Quick start
 
-```ts
-import {barchart} from '@jgmc/vanilla';
+```svelte
+<script>
+	import { BarChart } from "@jgmc/svelte";
+</script>
 
-// `barchart` will return an SVG Element as a string
-const myFirstChart = barchart({
-    data: [50, 100, 30],
-});
-
-// Simply add it to the page wherever!
-document.body.setHTML(myFirstChart);
+<BarChart data={[50, 100, 30]} />
 ```
 
 ![](./extras/hsep.png)

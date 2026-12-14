@@ -93,6 +93,7 @@ const runSvelteTask = async (task: string) => {
 
 const buildSveltePackage = async () => {
 	await runSvelteTask("check");
+	await emptyDir("packages/svelte/dist");
 	await runSvelteTask("build");
 
 	const outputDir = "npm/svelte";
@@ -106,7 +107,11 @@ const buildSveltePackage = async () => {
 	const packageJson = JSON.parse(
 		Deno.readTextFileSync("packages/svelte/package.json"),
 	);
+	delete packageJson.scripts;
+	delete packageJson.devDependencies;
 	packageJson.version = version;
+	packageJson.sideEffects = shared.package.sideEffects;
+	packageJson.types = "./dist/index.d.ts";
 	packageJson.dependencies = {
 		...(packageJson.dependencies ?? {}),
 		"@jgmc/core": localCore ? "file:../core" : `^${version}`,
