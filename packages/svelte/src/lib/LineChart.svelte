@@ -165,14 +165,18 @@
 			let dataLabelY = 0;
 
 			// Only the last point gets labels
-			if (hasLabels && i === linesData.length - 1) {
+			if (hasLabels) {
 				const lastCoord = coords[coords.length - 1];
 
 				if (imageLabels?.[i]) {
 					imgLabel = imageLabels[i];
-					let posY = lastCoord[1];
-					if (posY <= 20) posY += (imgLabel.width ?? 50) / 2;
-					else if (posY >= viewHeight - 20) posY -= (imgLabel.width ?? 50) / 2;
+					const halfHeight = (imgLabel.height ?? 50) / 2;
+					const topPad = Math.max(halfHeight, imgLabel.topText ? 28 : 0);
+					const bottomPad = Math.max(halfHeight, imgLabel.bottomText ? 28 : 0);
+					const posY = Math.max(
+						topPad,
+						Math.min(viewHeight - bottomPad, lastCoord[1]),
+					);
 
 					imgLabelX = lastCoord[0] + imageLabelOffset + (subgrouping ? 20 : 0);
 					imgLabelY = posY;

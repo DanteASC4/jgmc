@@ -8,6 +8,7 @@ import {
 import { PieChart } from "../src/PieChart.tsx";
 
 const pairs: SaveablePairs = [];
+const pairsExtras: SaveablePairs = [];
 
 Deno.test(function piechartTests() {
 	const tbc0 = renderToStaticMarkup(<PieChart data={[50, 100, 30]} />);
@@ -16,6 +17,127 @@ Deno.test(function piechartTests() {
 	pairs.push([tbc0, "Only data"]);
 });
 
+Deno.test(function piechartExtras() {
+	const ex0 = renderToStaticMarkup(
+		<PieChart
+			data={[40, 30, 30]}
+			fillColors={["#ff6b6b", "#4ecdc4", "#ffe66d"]}
+			imageLabels={[
+				{ href: "/out/test.jpg", alt: "Slice 1", width: 25, height: 25 },
+				{ href: "/out/test.jpg", alt: "Slice 2", width: 25, height: 25 },
+				{ href: "/out/test.jpg", alt: "Slice 3", width: 25, height: 25 },
+			]}
+		/>,
+	);
+	assertEquals(typeof ex0, "string");
+
+	const ex1 = renderToStaticMarkup(
+		<PieChart
+			data={[50, 30, 20]}
+			fillColors={["#2d3436", "#636e72", "#b2bec3"]}
+			labelColors={["#00ffff", "#ff00ff", "#ffff00"]}
+			imageLabels={[
+				{
+					href: "/out/test.jpg",
+					alt: "Slice 1",
+					width: 24,
+					height: 24,
+					topText: "50%",
+				},
+				{
+					href: "/out/test.jpg",
+					alt: "Slice 2",
+					width: 24,
+					height: 24,
+					bottomText: "30%",
+				},
+				{
+					href: "/out/test.jpg",
+					alt: "Slice 3",
+					width: 24,
+					height: 24,
+					topText: "20%",
+					bottomText: "Low",
+				},
+			]}
+		/>,
+	);
+	assertEquals(typeof ex1, "string");
+
+	const ex2 = renderToStaticMarkup(
+		<PieChart
+			data={[40, 25, 20, 15]}
+			gradientColors={["#ff00ff:0%", "#ffff00:40%", "#00ffff:100%"]}
+			gradientDirection="top-to-bottom"
+			gradientMode="individual"
+			strokeColors="#000000"
+			strokeWidths={3}
+		/>,
+		{ identifierPrefix: "pie-ex2-" },
+	);
+	assertEquals(typeof ex2, "string");
+
+	const ex3 = renderToStaticMarkup(
+		<PieChart
+			data={[45, 25, 15, 15]}
+			gradientColors={[
+				"oklch(0.7017 0.3225 328.36)",
+				"oklch(0.85 0.2 90)",
+				"oklch(0.9054 0.15455 194.769)",
+			]}
+			gradientDirection="45"
+			gradientMode="continuous"
+			dataLabels="percentage"
+			labelColors="#000000"
+		/>,
+		{ identifierPrefix: "pie-ex3-" },
+	);
+	assertEquals(typeof ex3, "string");
+
+	const ex4 = renderToStaticMarkup(
+		<PieChart
+			data={[120, 80, 60, 40]}
+			gradientColors={["#00ffff", "#ff00ff"]}
+			gradientDirection="bottom-to-top"
+			gradientMode="continuous"
+			strokeColors={["#ffffff", "#000000"]}
+			strokeWidths={[3, 6]}
+			centerLabel="sum"
+			centerLabelColor="#ffffff"
+			centerLabelFontSize={40}
+			centerLabelFontWeight={900}
+			centerLabelFontFamily="sans-serif"
+		/>,
+		{ identifierPrefix: "pie-ex4-" },
+	);
+	assertEquals(typeof ex4, "string");
+
+	const ex5 = renderToStaticMarkup(
+		<PieChart
+			data={[35, 25, 40]}
+			fillColors={["#6c5ce7", "#00b894", "#fdcb6e"]}
+			size={360}
+			padding={30}
+			dataLabels="literal"
+			labelColors={["#ffffff", "#000000", "#000000"]}
+			centerLabel="Mix"
+			centerLabelColor="#ffffff"
+			centerLabelFontSize={24}
+		/>,
+	);
+	assertEquals(typeof ex5, "string");
+
+	pairsExtras.push(
+		[ex0, "Image labels"],
+		[ex1, "Subgrouped image labels (top/bottom text)"],
+		[ex2, "Multi-stop individual gradient + strokes"],
+		[ex3, "Angled OKLCH continuous gradient + percentage dataLabels"],
+		[ex4, "Continuous gradient + alternating strokes + styled centerLabel"],
+		[ex5, "Custom size/padding + literal dataLabels + centerLabel"],
+	);
+});
+
 afterAll(() => {
 	buildGalleryPage("React Pie Chart", pairs);
+	buildGalleryPage("React Pie Chart Extras", pairsExtras);
 });

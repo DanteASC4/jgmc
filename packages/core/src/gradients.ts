@@ -26,9 +26,9 @@ export const formatGradientDirection = (
 			rot = "270";
 			break;
 		default:
-			rot = dir;
+			rot = dir.replace(/deg$/i, "");
 			break;
 	}
 
-	return `rotate(${rot}deg,0.5,0.5)`;
+	return `rotate(${rot},0.5,0.5)`;
 };

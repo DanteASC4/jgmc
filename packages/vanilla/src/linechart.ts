@@ -98,7 +98,11 @@ export function linechart({
 				: 3;
 		const dataPointsAmt = lineData.length;
 		const offset = autoOffset(width, dataPointsAmt - (fullWidthLine ? 1 : 0));
-		const lineColor = getOnlyItemOrWrap(colors, i);
+		let lineColor = getOnlyItemOrWrap(colors, i);
+		if (isGradient && gradientId) {
+			if (gradientMode === "continuous") lineColor = "transparent";
+			else lineColor = `url('#${gradientId}')`;
+		}
 		const lineCap = getOnlyItemOrWrap(cap, i);
 		const lineTypeForLine = getOnlyItemOrWrap(lineType, i);
 		const labelColor = getOnlyItemOrWrap(labelColors, i);
@@ -112,11 +116,22 @@ export function linechart({
 			}
 			// theLine += createPath(drawAttr, lineColor, thick, lineCap);
 			theLine += createPath(drawAttr, {
+				fill: "none",
 				stroke: lineColor,
 				strokeWidth: thick,
 				linecap: lineCap,
 			});
 			createdLines.push(theLine);
+			if (gradientMode === "continuous" && gradientId) {
+				createdMaskingLines.push(
+					createPath(drawAttr, {
+						fill: "none",
+						stroke: "#ffffff",
+						strokeWidth: thick,
+						linecap: lineCap,
+					}),
+				);
+			}
 		} else {
 			drawAttr += `M ${coords[0][0]},${coords[0][1]} `;
 			for (let i = 0; i < coords.length - 1; i++) {
@@ -139,6 +154,7 @@ export function linechart({
 			theLine += createPath(
 				drawAttr,
 				{
+					fill: "none",
 					linecap: lineCap,
 					stroke: lineColor,
 					strokeWidth: thick,
@@ -146,17 +162,35 @@ export function linechart({
 				[["stroke-linejoin", "round"]],
 			);
 			createdLines.push(theLine);
+			if (gradientMode === "continuous" && gradientId) {
+				createdMaskingLines.push(
+					createPath(
+						drawAttr,
+						{
+							fill: "none",
+							linecap: lineCap,
+							stroke: "#ffffff",
+							strokeWidth: thick,
+						},
+						[["stroke-linejoin", "round"]],
+					),
+				);
+			}
 		}
 
 		// Only the last point gets labels
-		if (hasLabels && i === data.length - 1) {
+		if (hasLabels) {
 			if (imageLabels?.[i]) {
 				const lastCoord = coords[coords.length - 1];
 				const imageLabel = imageLabels[i];
 
-				let labelY = lastCoord[1];
-				if (labelY <= 20) labelY += (imageLabel.width ?? 50) / 2;
-				else if (labelY >= vHeight - 20) labelY -= (imageLabel.width ?? 50) / 2;
+				const halfHeight = (imageLabel.height ?? 50) / 2;
+				const topPad = Math.max(halfHeight, imageLabel.topText ? 28 : 0);
+				const bottomPad = Math.max(halfHeight, imageLabel.bottomText ? 28 : 0);
+				const labelY = Math.max(
+					topPad,
+					Math.min(vHeight - bottomPad, lastCoord[1]),
+				);
 
 				createdLabels.push(
 					createImageLabel(

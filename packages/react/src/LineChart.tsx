@@ -175,14 +175,18 @@ export const LineChart = ({
 		}
 
 		// Only the last point gets labels
-		if (hasLabels && i === linesData.length - 1) {
+		if (hasLabels) {
 			if (imageLabels?.[i]) {
 				const lastCoord = coords[coords.length - 1];
 				const imageLabel = imageLabels[i];
 
-				let labelY = lastCoord[1];
-				if (labelY <= 20) labelY += (imageLabel.width ?? 50) / 2;
-				else if (labelY >= vHeight - 20) labelY -= (imageLabel.width ?? 50) / 2;
+				const halfHeight = (imageLabel.height ?? 50) / 2;
+				const topPad = Math.max(halfHeight, imageLabel.topText ? 28 : 0);
+				const bottomPad = Math.max(halfHeight, imageLabel.bottomText ? 28 : 0);
+				const labelY = Math.max(
+					topPad,
+					Math.min(vHeight - bottomPad, lastCoord[1]),
+				);
 
 				createdLabels.push(
 					<ImageLabelView
