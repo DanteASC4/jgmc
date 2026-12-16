@@ -48,11 +48,7 @@ export type LineCaps = "round" | "butt" | "square";
 export type LineTypes = "straight" | "smooth";
 
 export type AsciiBarCharacter =
-	| "solid"
-	| "light"
-	| "medium"
-	| "dark"
-	| (string & {});
+	"solid" | "light" | "medium" | "dark" | (string & {});
 
 export type AsciiBasicColors =
 	| "black"
