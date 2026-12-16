@@ -3,6 +3,7 @@
 		autoMaxNumerical,
 		autoMinNumerical,
 		autoOffset,
+		buildAreaPath,
 		calcSmoothControlPoints,
 		classNames,
 		genCoordsStraight,
@@ -36,10 +37,15 @@
 		cap = [LineChartDefaults.cap],
 		thickness,
 		colors = LineChartDefaults.colors,
+		fillColors,
 		strokeWidths,
 		gradientColors,
 		gradientMode,
 		gradientDirection,
+		area = LineChartDefaults.area,
+		areaGradientColors,
+		areaGradientMode,
+		areaGradientDirection,
 	}: Omit<LineChartOptions, "strokeColors"> = $props();
 
 	const imageLabelOffset = 25;
@@ -84,6 +90,19 @@
 		gradientMode ?? "individual",
 	);
 	const gradientMaskId = $derived(`${gradientInitId}-mask`);
+
+	const isAreaGradient = $derived(
+		!!areaGradientColors && areaGradientColors.length > 0,
+	);
+	const hasArea = $derived(Boolean(area || fillColors || isAreaGradient));
+	const areaGradientId = $derived(`${gradientInitId}-area-gradient`);
+	const trueAreaGradientMode: NonNullable<
+		LineChartOptions["areaGradientMode"]
+	> = $derived(areaGradientMode ?? LineChartDefaults.areaGradientMode);
+	const trueAreaGradientDirection = $derived(
+		areaGradientDirection ?? LineChartDefaults.areaGradientDirection,
+	);
+	const areaGradientMaskId = $derived(`${gradientInitId}-area-mask`);
 
 	const hasNormalLabels = $derived(Array.isArray(labels) && labels.length > 0);
 	const hasImageLabels = $derived(
@@ -160,6 +179,25 @@
 				strokeLinejoin = "round";
 			}
 
+			let areaD = "";
+			let areaFill = "none";
+			if (hasArea) {
+				areaD = buildAreaPath(d, coords, viewHeight);
+				if (isAreaGradient) {
+					areaFill =
+						trueAreaGradientMode === "continuous"
+							? "transparent"
+							: `url('#${areaGradientId}')`;
+				} else if (fillColors) {
+					areaFill = getOnlyItemOrWrap(fillColors, i);
+				} else {
+					areaFill =
+						isGradient && trueGradientMode !== "continuous"
+							? lineColor
+							: getOnlyItemOrWrap(normColors, i);
+				}
+			}
+
 			let imgLabel = undefined;
 			let imgLabelX = 0;
 			let imgLabelY = 0;
@@ -202,6 +240,8 @@
 
 			calcs.push({
 				d,
+				areaD,
+				areaFill,
 				lineColor,
 				thick,
 				lineCap,
@@ -233,6 +273,34 @@
 	viewBox={`0 0 ${viewWidth} ${viewHeight}`}
 >
 	<title>Line Chart</title>
+	{#if isAreaGradient && areaGradientColors}
+		<LinearGradient
+			gradientColors={areaGradientColors}
+			direction={trueAreaGradientDirection}
+			mode={trueAreaGradientMode}
+			gradientId={areaGradientId}
+			gradientMaskId={areaGradientMaskId}
+		>
+			{#each lines as { areaD }}
+				<path
+					class={classNames.areaEle}
+					d={areaD}
+					fill="#ffffff"
+					stroke="none"
+				/>
+			{/each}
+		</LinearGradient>
+	{/if}
+	{#if hasArea}
+		{#each lines as { areaD, areaFill }}
+			<path
+				class={classNames.areaEle}
+				d={areaD}
+				fill={areaFill}
+				stroke="none"
+			/>
+		{/each}
+	{/if}
 	{#if isGradient && gradientColors}
 		<LinearGradient
 			{gradientColors}

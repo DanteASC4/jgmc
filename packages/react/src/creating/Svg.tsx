@@ -59,10 +59,11 @@ export const Path = memo(function Path({
 	strokeWidth,
 	strokeLinecap,
 	strokeLinejoin,
+	className = classNames.pathEle,
 }: PathProps) {
 	return (
 		<path
-			className={classNames.pathEle}
+			className={className}
 			d={d}
 			fill={fill}
 			stroke={stroke}

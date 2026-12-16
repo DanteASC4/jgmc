@@ -1,6 +1,7 @@
 import { assert, assertEquals } from "@std/assert";
 import { describe, it } from "@std/testing/bdd";
 import { getDataLabelText, mergeClassNames } from "../src/common.ts";
+import { buildAreaPath } from "../src/linechart.ts";
 import {
 	autoMaxNumerical,
 	autoMaxStacked,
@@ -146,6 +147,32 @@ describe("general array operations", () => {
 					1,
 				),
 				"#2: $50/200",
+			);
+		});
+	});
+
+	describe("buildAreaPath", () => {
+		it("returns empty string for empty coords", () => {
+			assertEquals(buildAreaPath("M 0,0", [], 200), "");
+		});
+
+		it("closes straight and smooth paths down to baselineY", () => {
+			const coords: [number, number][] = [
+				[0, 150],
+				[100, 100],
+				[200, 120],
+			];
+			assertEquals(
+				buildAreaPath("M 0, 150 L 0, 150 100, 100 200, 120", coords, 200),
+				"M 0, 150 L 0, 150 100, 100 200, 120 L 200,200 L 0,200 Z",
+			);
+			assertEquals(
+				buildAreaPath(
+					"M 0,150 C 50,150 50,100 100,100  150,100 150,120 200,120 ",
+					coords,
+					200,
+				),
+				"M 0,150 C 50,150 50,100 100,100  150,100 150,120 200,120 L 200,200 L 0,200 Z",
 			);
 		});
 	});

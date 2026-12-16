@@ -71,3 +71,18 @@ export const genCoordsStraight = (
 	}
 	return coords;
 };
+
+/**
+ * Closes a line SVG path down to a horizontal baseline so it can be rendered as a filled area.
+ * Works with both straight (`L`) and smooth (`C`) line paths.
+ */
+export const buildAreaPath = (
+	linePath: string,
+	coords: [number, number][],
+	baselineY: number,
+): string => {
+	if (coords.length === 0) return "";
+	const firstX = coords[0][0];
+	const lastX = coords[coords.length - 1][0];
+	return `${linePath.trimEnd()} L ${lastX},${baselineY} L ${firstX},${baselineY} Z`;
+};

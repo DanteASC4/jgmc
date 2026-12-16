@@ -46,6 +46,9 @@ export const LineChartDefaults = {
 	labelColors: "#ffffff",
 	fullWidthLine: false,
 	cap: "round",
+	area: false,
+	areaGradientMode: "individual",
+	areaGradientDirection: "top-to-bottom",
 } satisfies { [K in keyof LineChartOptions]?: LineChartOptions[K] };
 
 export const PieChartDefaults = {

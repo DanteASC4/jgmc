@@ -202,6 +202,7 @@ export const classNames = {
 	groupEle: "jgmc-group",
 	svgEle: "jgmc-svg",
 	pathEle: "jgmc-path",
+	areaEle: "jgmc-area",
 } as const;
 
 /**

@@ -536,6 +536,27 @@ export type LineChartOptionsBase = {
 	 * Will alternate between colors if there are less colors than the number of drawn lines.
 	 */
 	colors: string | string[];
+	/**
+	 * When `true`, renders a filled area under each line using the line's color.
+	 * Automatically enabled when `fillColors` or `areaGradientColors` is provided.
+	 * Defaults to `false`.
+	 */
+	area: boolean;
+	/**
+	 * Array of CSS color values (optionally with `:percentage` stops) for a linear gradient filling the area under each line.
+	 * Takes precedence over `fillColors` when supplied.
+	 */
+	areaGradientColors: GradientColor[];
+	/**
+	 * Controls whether `areaGradientColors` is applied individually per line area or continuously across all areas.
+	 * Defaults to `"individual"` when `areaGradientColors` is supplied.
+	 */
+	areaGradientMode: LinearGradientType;
+	/**
+	 * Direction of the area linear gradient.
+	 * Defaults to `"top-to-bottom"` when `areaGradientColors` is supplied.
+	 */
+	areaGradientDirection: LinearGradientDirection;
 } & ChartOptions &
 	LinearGradientOptions &
 	GeneralChartStyleOptions &

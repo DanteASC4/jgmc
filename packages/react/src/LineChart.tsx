@@ -4,7 +4,9 @@ import {
 	autoMaxNumerical,
 	autoMinNumerical,
 	autoOffset,
+	buildAreaPath,
 	calcSmoothControlPoints,
+	classNames,
 	genCoordsStraight,
 	getDataLabelText,
 	getOnlyItemOrWrap,
@@ -36,10 +38,15 @@ export const LineChart = ({
 	cap = [LineChartDefaults.cap],
 	thickness,
 	colors = LineChartDefaults.colors,
+	fillColors,
 	strokeWidths,
 	gradientColors,
 	gradientMode,
 	gradientDirection,
+	area = LineChartDefaults.area,
+	areaGradientColors,
+	areaGradientMode,
+	areaGradientDirection,
 }: LineChartProps) => {
 	const linesData = data.every((item) => typeof item === "number")
 		? [data as number[]]
@@ -63,11 +70,21 @@ export const LineChart = ({
 	let isGradient = false;
 	const gradientId = useId();
 	const maskId = useId();
+	const areaGradientId = useId();
+	const areaMaskId = useId();
 
 	if (gradientColors) {
 		isGradient = true;
 		if (!gradientMode) gradientMode = "individual";
 	}
+	const isAreaGradient = Boolean(
+		areaGradientColors && areaGradientColors.length > 0,
+	);
+	const hasArea = Boolean(area || fillColors || isAreaGradient);
+	const resolvedAreaGradientMode =
+		areaGradientMode ?? LineChartDefaults.areaGradientMode;
+	const resolvedAreaGradientDirection =
+		areaGradientDirection ?? LineChartDefaults.areaGradientDirection;
 	const hasNormalLabels = Array.isArray(labels) && labels.length > 0;
 	const hasImageLabels = Array.isArray(imageLabels) && imageLabels.length > 0;
 	const hasLabels = hasNormalLabels || !!dataLabels || hasImageLabels;
@@ -82,6 +99,8 @@ export const LineChart = ({
 	const imageLabelOffset = 25;
 	const labelOffset = 15;
 
+	const createdAreas = [];
+	const createdMaskingAreas = [];
 	const createdLines = [];
 	const createdMaskingLines = [];
 	const createdLabels = [];
@@ -178,6 +197,45 @@ export const LineChart = ({
 			}
 		}
 
+		if (hasArea) {
+			const areaDrawAttr = buildAreaPath(drawAttr, coords, vHeight);
+			let areaFill: string;
+			if (isAreaGradient) {
+				areaFill =
+					resolvedAreaGradientMode === "continuous"
+						? "transparent"
+						: `url('#${areaGradientId}')`;
+			} else if (fillColors) {
+				areaFill = getOnlyItemOrWrap(fillColors, i);
+			} else {
+				areaFill =
+					isGradient && gradientMode !== "continuous"
+						? lineColor
+						: getOnlyItemOrWrap(colors, i);
+			}
+
+			createdAreas.push(
+				<Path
+					key={`line-area-${i}`}
+					className={classNames.areaEle}
+					d={areaDrawAttr}
+					fill={areaFill}
+					stroke="none"
+				/>,
+			);
+			if (isAreaGradient && resolvedAreaGradientMode === "continuous") {
+				createdMaskingAreas.push(
+					<Path
+						key={`line-area-mask-${i}`}
+						className={classNames.areaEle}
+						d={areaDrawAttr}
+						fill="#ffffff"
+						stroke="none"
+					/>,
+				);
+			}
+		}
+
 		// Only the last point gets labels
 		if (hasLabels) {
 			if (imageLabels?.[i]) {
@@ -245,6 +303,27 @@ export const LineChart = ({
 			vHeight={vHeight}
 		>
 			<title>Line Chart</title>
+			{isAreaGradient && areaGradientColors && (
+				<LinearGradientDefs
+					colors={areaGradientColors}
+					gDir={resolvedAreaGradientDirection}
+					gMode={resolvedAreaGradientMode}
+					gId={areaGradientId}
+					gMask={
+						resolvedAreaGradientMode === "continuous" && areaMaskId ? (
+							<PathChartMask maskId={areaMaskId}>
+								{createdMaskingAreas}
+							</PathChartMask>
+						) : undefined
+					}
+					gMaskId={
+						resolvedAreaGradientMode === "continuous" && areaMaskId
+							? areaMaskId
+							: undefined
+					}
+				/>
+			)}
+			{createdAreas}
 			{isGradient && gradientColors && gradientMode && gradientDirection && (
 				<LinearGradientDefs
 					colors={gradientColors}

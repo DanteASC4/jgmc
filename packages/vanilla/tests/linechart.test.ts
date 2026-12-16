@@ -220,6 +220,61 @@ Deno.test(function lineChartExtras() {
 	});
 	assertEquals(typeof ex5, "string");
 
+	const ex6 = linechart({
+		data: [25, 95, 55, 130, 85, 145],
+		colors: "#00ffff",
+		fillColors: "rgba(0, 255, 255, 0.25)",
+		thickness: 4,
+		lineType: "smooth",
+		fullWidthLine: true,
+	});
+	assertEquals(typeof ex6, "string");
+
+	const ex7 = linechart({
+		data: [25, 95, 55, 130, 85, 145],
+		colors: "#00ffff",
+		areaGradientColors: [
+			"rgba(0, 255, 255, 0.55):0%",
+			"rgba(0, 255, 255, 0):100%",
+		],
+		thickness: 4,
+		lineType: "smooth",
+		fullWidthLine: true,
+	});
+	assertEquals(typeof ex7, "string");
+
+	const ex8 = linechart({
+		data: [
+			[30, 110, 60, 140, 90],
+			[80, 45, 95, 55, 120],
+		],
+		colors: ["#ff00ff", "#00ffff"],
+		fillColors: ["rgba(255, 0, 255, 0.28)", "rgba(0, 255, 255, 0.28)"],
+		thickness: 3,
+		lineType: "smooth",
+		fullWidthLine: true,
+	});
+	assertEquals(typeof ex8, "string");
+
+	const ex9 = linechart({
+		data: [
+			[30, 110, 60, 140, 90],
+			[70, 40, 95, 55, 120],
+		],
+		thickness: 4,
+		lineType: "smooth",
+		fullWidthLine: true,
+		gradientColors: ["#ff00ff", "#00ffff"],
+		gradientDirection: "left-to-right",
+		gradientMode: "individual",
+		areaGradientColors: [
+			"rgba(255, 0, 255, 0.45):0%",
+			"rgba(0, 255, 255, 0.05):100%",
+		],
+		areaGradientMode: "continuous",
+	});
+	assertEquals(typeof ex9, "string");
+
 	pairsExtras.push(
 		[ex0, "Image label at endpoint"],
 		[ex1, "Subgrouped image labels + percentage dataLabel"],
@@ -227,6 +282,10 @@ Deno.test(function lineChartExtras() {
 		[ex3, "Angled OKLCH continuous gradient across 3 series"],
 		[ex4, "Line caps (round/butt/square) + thickness + fullWidthLine"],
 		[ex5, "Negative values + max + custom dims + literal dataLabel"],
+		[ex6, "Solid translucent area fill (smooth)"],
+		[ex7, "Vertical fade-to-transparent area gradient (smooth)"],
+		[ex8, "Multi-series alternating solid area fills"],
+		[ex9, "Continuous area gradient + independent line gradient"],
 	);
 });
 
