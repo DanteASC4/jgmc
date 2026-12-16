@@ -8,6 +8,7 @@
 		getCoordsForCircularCharts,
 		getDataLabelText,
 		getOnlyItemOrWrap,
+		mergeClassNames,
 		midpoint,
 		sumArray,
 		sumPrevAngleRads,
@@ -18,6 +19,8 @@
 
 	let {
 		data,
+		id,
+		class: className,
 		size = DonutChartDefaults.size,
 		padding = DonutChartDefaults.padding,
 		labels,
@@ -42,6 +45,7 @@
 	const quarterTurnAngle = 0.25 * (Math.PI * 2);
 
 	const sum = $derived(sumArray(data));
+	const svgClass = $derived(mergeClassNames(classNames.svgEle, className));
 	const viewWidth = $derived(vWidth ?? size);
 	const viewHeight = $derived(vHeight ?? size);
 
@@ -180,6 +184,8 @@
 <svg
 	xmlns:xlink="http://www.w3.org/1999/xlink"
 	xmlns="http://www.w3.org/2000/svg"
+	id={id || undefined}
+	class={svgClass}
 	width={size}
 	height={size}
 	viewBox={`0 0 ${viewWidth + padding * 2} ${viewHeight + padding * 2}`}

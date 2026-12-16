@@ -7,17 +7,19 @@ import {
 	getDataLabelText,
 	getOnlyItemOrWrap,
 	PieChartDefaults,
-	type PieChartOptions,
 	sumArray,
 	sumPrevAngleRads,
 } from "@jgmc/core";
 import { useId } from "react";
+import type { PieChartProps } from "$types";
 import { LinearGradientDefs, PathChartMask } from "./creating/Gradients.tsx";
 import { ImageLabelView, TextLabel } from "./creating/Labels.tsx";
 import { Path, Svg } from "./creating/Svg.tsx";
 
 export const PieChart = ({
 	data,
+	id,
+	className,
 	size = PieChartDefaults.size,
 	padding = PieChartDefaults.padding,
 	labels,
@@ -37,7 +39,7 @@ export const PieChart = ({
 	gradientColors,
 	gradientMode,
 	gradientDirection,
-}: PieChartOptions) => {
+}: PieChartProps) => {
 	const sum = sumArray(data);
 	const asDecimalPercentages = data.map((n) => n / sum);
 
@@ -201,6 +203,8 @@ export const PieChart = ({
 
 	return (
 		<Svg
+			id={id}
+			className={className}
 			width={size}
 			height={size}
 			vWidth={vWidth + padding * 2}

@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource react */
-import { classNames } from "@jgmc/core";
+import { classNames, mergeClassNames } from "@jgmc/core";
 import { memo } from "react";
 import type { PathProps, RectProps, SvgPropsCustom } from "$types";
 
@@ -9,6 +9,8 @@ export const Svg = memo(function Svg({
 	height,
 	vWidth,
 	vHeight,
+	id,
+	className,
 	children,
 }: SvgPropsCustom) {
 	return (
@@ -16,6 +18,8 @@ export const Svg = memo(function Svg({
 		<svg
 			xmlnsXlink="http://www.w3.org/1999/xlink"
 			xmlns="http://www.w3.org/2000/svg"
+			id={id || undefined}
+			className={mergeClassNames(classNames.svgEle, className)}
 			width={width}
 			height={height}
 			viewBox={`0 0 ${vWidth} ${vHeight}`}

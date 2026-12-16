@@ -1,8 +1,10 @@
 import { assertEquals } from "@std/assert";
 import { afterAll } from "@std/testing/bdd";
-import { barchartStacked } from "../src/barchartstacked.ts";
-import { barchart } from "../src/index.ts";
-import { linechart } from "../src/linechart.ts";
+import {
+	barchart,
+	barchartStacked,
+	linechart,
+} from "../packages/vanilla/mod.ts";
 import { buildGalleryPage, type SaveablePairs } from "./helpers.ts";
 
 const pairs: SaveablePairs = [];
@@ -13,19 +15,19 @@ Deno.test(function miscTests() {
 		labels: ["bar1", "bar2", "bar3", "bar4"],
 		dataLabels: "percentage",
 	});
-	assertEquals(typeof t0.outerHTML, "string");
+	assertEquals(typeof t0, "string");
 	pairs.push([t0]);
 
 	const t1 = linechart({
 		data: [301, 100, 30, 10],
 	});
-	assertEquals(typeof t1.outerHTML, "string");
+	assertEquals(typeof t1, "string");
 	pairs.push([t1]);
 
 	const t2 = linechart({
 		data: [100, 0, 0, -50, 0, 0, 100],
 	});
-	assertEquals(typeof t2.outerHTML, "string");
+	assertEquals(typeof t2, "string");
 	pairs.push([t2]);
 
 	const _t3 = barchart({
@@ -59,7 +61,7 @@ Deno.test(function miscTests() {
 			},
 		],
 	});
-	assertEquals(typeof t3.outerHTML, "string");
+	assertEquals(typeof t3, "string");
 	pairs.push([t3]);
 
 	const t4 = barchartStacked({
@@ -87,7 +89,7 @@ Deno.test(function miscTests() {
 			},
 		],
 	});
-	assertEquals(typeof t4.outerHTML, "string");
+	assertEquals(typeof t4, "string");
 	pairs.push([t4]);
 
 	const t5 = barchartStacked({
@@ -98,7 +100,7 @@ Deno.test(function miscTests() {
 		],
 		dataLabels: "literal",
 	});
-	assertEquals(typeof t5.outerHTML, "string");
+	assertEquals(typeof t5, "string");
 	pairs.push([t5]);
 
 	const t6 = linechart({
@@ -133,7 +135,7 @@ Deno.test(function miscTests() {
 		],
 		dataLabels: "percentage",
 	});
-	assertEquals(typeof t6.outerHTML, "string");
+	assertEquals(typeof t6, "string");
 	pairs.push([t6]);
 
 	const t7 = linechart({
@@ -145,7 +147,7 @@ Deno.test(function miscTests() {
 		labels: ["A", "B", "C", "D"],
 		dataLabels: "literal",
 	});
-	assertEquals(typeof t7.outerHTML, "string");
+	assertEquals(typeof t7, "string");
 	pairs.push([t7]);
 
 	const t8 = barchart({
@@ -159,8 +161,22 @@ Deno.test(function miscTests() {
 		],
 		gradientDirection: "left-to-right",
 	});
-	assertEquals(typeof t8.outerHTML, "string");
+
+	assertEquals(typeof t8, "string");
 	pairs.push([t8]);
+	const t9 = barchart({
+		data: [1, 2, 3],
+		placement: "left",
+		width: 100,
+		height: 100,
+		gradientColors: [
+			"oklch(0.7017 0.3225 328.36)",
+			"oklch(0.9054 0.15455 194.769)",
+		],
+		gradientDirection: "left-to-right",
+	});
+	assertEquals(typeof t9, "string");
+	pairs.push([t9, "small"]);
 });
 
 afterAll(() => {

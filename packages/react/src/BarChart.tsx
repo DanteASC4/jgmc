@@ -24,6 +24,8 @@ import { Rect, Svg } from "./creating/Svg.tsx";
 
 export const BarChart = ({
 	data,
+	id,
+	className,
 	labels,
 	labelColors = BarChartDefaults.labelColors,
 	dataLabels,
@@ -220,6 +222,8 @@ export const BarChart = ({
 
 	return (
 		<Svg
+			id={id}
+			className={className}
 			width={width}
 			height={height}
 			vWidth={trueVWidth}

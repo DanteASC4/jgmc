@@ -64,18 +64,18 @@ TODOs & other task tracking / organizing things relevant to the `@jgmc/svelte` p
 ## ToDos
 
 - [x] get started!
-  - [ ] Implement charts
-    - [ ] BarChart
-    - [ ] BarChartStacked
-    - [ ] DonutChart
-    - [ ] PieChart
-    - [ ] LineChart
-  - [ ] Basic tests for charts
-    - [ ] BarChart
-    - [ ] BarChartStacked
-    - [ ] DonutChart
-    - [ ] PieChart
-    - [ ] LineChart
+  - [x] Implement charts
+    - [x] BarChart
+    - [x] BarChartStacked
+    - [x] DonutChart
+    - [x] PieChart
+    - [x] LineChart
+  - [x] Basic tests for charts
+    - [x] BarChart
+    - [x] BarChartStacked
+    - [x] DonutChart
+    - [x] PieChart
+    - [x] LineChart
 
 ## Ideas or Tabled
 

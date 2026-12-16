@@ -20,6 +20,8 @@ import { createPath, createSvg } from "./creating/svg.ts";
 
 export function linechart({
 	data,
+	id,
+	class: className,
 	labels,
 	labelColors = LineChartDefaults.labelColors,
 	dataLabels,
@@ -265,7 +267,7 @@ export function linechart({
 	if (hasLabels) svgBody += createdLabels.join("");
 	if (dataLabels) svgBody += createdDataLabels.join("");
 
-	const svg = createSvg(vWidth, vHeight, width, height, svgBody);
+	const svg = createSvg(vWidth, vHeight, width, height, svgBody, id, className);
 
 	return svg;
 }

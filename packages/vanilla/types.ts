@@ -44,7 +44,7 @@ export type GroupAttrsU = "transform" | "class";
 export type GroupAttrsArr = AttributePairs<GroupAttrsU>;
 export type GroupAttrs = AttributeMap<GroupAttrsU>;
 
-export type SvgAttrsU = "width" | "height" | "viewBox";
+export type SvgAttrsU = "width" | "height" | "viewBox" | "id" | "class";
 export type SvgAttrsArr = AttributePairs<SvgAttrsU>;
 export type SvgAttrs = AttributeMap<SvgAttrsU>;
 

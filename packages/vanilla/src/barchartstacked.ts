@@ -24,6 +24,8 @@ import { createRect, createSvg } from "./creating/svg.ts";
 
 export function barchartStacked({
 	data,
+	id,
+	class: className,
 	labels = [],
 	labelColors = BarChartStackedDefaults.labelColors,
 	dataLabels,
@@ -306,7 +308,15 @@ export function barchartStacked({
 	if (hasLabels) svgBody += createdLabels.join("");
 	if (dataLabels) svgBody += createdDataLabels.join("");
 
-	const svg = createSvg(trueVWidth, trueVHeight, width, height, svgBody);
+	const svg = createSvg(
+		trueVWidth,
+		trueVHeight,
+		width,
+		height,
+		svgBody,
+		id,
+		className,
+	);
 
 	return svg;
 }

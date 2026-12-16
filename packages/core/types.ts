@@ -233,6 +233,14 @@ export type LabelClasses = {
 
 export type ChartOptions = {
 	/**
+	 * Optional `id` attribute applied to the root `<svg>` element.
+	 */
+	id: string;
+	/**
+	 * Optional `class` attribute appended to the root `<svg>` element alongside the default `jgmc-svg` class.
+	 */
+	class: string;
+	/**
 	 * Controls the resulting SVG `width` attribute.
 	 *
 	 * Used in some calculations. Leave blank if you get unexpected results.

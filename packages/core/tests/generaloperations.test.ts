@@ -1,5 +1,6 @@
 import { assert, assertEquals } from "@std/assert";
 import { describe, it } from "@std/testing/bdd";
+import { mergeClassNames } from "../src/common.ts";
 import {
 	autoMaxNumerical,
 	autoMaxStacked,
@@ -112,6 +113,21 @@ describe("general array operations", () => {
 		it("returns evenly distributed percentages", () => {
 			const result = lgDistTest(3);
 			assertEquals(result, [0, 50, 100]);
+		});
+	});
+
+	describe("mergeClassNames", () => {
+		it("returns base class when user class is omitted or blank", () => {
+			assertEquals(mergeClassNames("jgmc-svg"), "jgmc-svg");
+			assertEquals(mergeClassNames("jgmc-svg", ""), "jgmc-svg");
+			assertEquals(mergeClassNames("jgmc-svg", "   "), "jgmc-svg");
+		});
+
+		it("appends trimmed user classes to base class", () => {
+			assertEquals(
+				mergeClassNames("jgmc-svg", "  my-chart accent  "),
+				"jgmc-svg my-chart accent",
+			);
 		});
 	});
 });

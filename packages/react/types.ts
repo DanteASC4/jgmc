@@ -1,24 +1,39 @@
 import type {
 	BarChartNumericalOptions,
 	BarChartStackedOptions,
+	DonutChartOptions,
 	GradientColor,
 	ImageLabel,
 	LinearGradientDirection,
 	LinearGradientType,
+	LineChartOptions,
+	PieChartOptions,
 } from "@jgmc/core";
 import type React from "react";
 import type { Ref } from "react";
 import type { StringOrNumber } from "../core/types.ts";
 
-export type BarChartProps = BarChartNumericalOptions &
+export type UseReactClassName<T> = Omit<T, "class"> & {
+	className?: string;
+};
+
+export type BarChartProps = UseReactClassName<BarChartNumericalOptions> &
 	React.SVGProps<SVGSVGElement> & {
 		ref?: Ref<SVGSVGElement>;
 	};
 
-export type BarChartStackedProps = BarChartStackedOptions &
+export type BarChartStackedProps = UseReactClassName<BarChartStackedOptions> &
 	React.SVGProps<SVGSVGElement> & {
 		ref?: Ref<SVGSVGElement>;
 	};
+
+export type DonutChartProps = UseReactClassName<DonutChartOptions>;
+
+export type LineChartProps = UseReactClassName<
+	Omit<LineChartOptions, "strokeColors">
+>;
+
+export type PieChartProps = UseReactClassName<PieChartOptions>;
 
 //? The "custom" is added here to differentiate from the standard SVGProps
 export type SvgPropsCustom = {
@@ -26,6 +41,8 @@ export type SvgPropsCustom = {
 	height: number;
 	vWidth: number;
 	vHeight: number;
+	id?: string;
+	className?: string;
 	children?: React.ReactNode;
 };
 

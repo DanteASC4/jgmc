@@ -15,6 +15,7 @@
 		classNames,
 		getDataLabelText,
 		getOnlyItemOrWrap,
+		mergeClassNames,
 		sumArray,
 	} from "@jgmc/core";
 	import ImageLabel from "./creating/ImageLabel.svelte";
@@ -23,6 +24,8 @@
 
 	let {
 		data,
+		id,
+		class: className,
 		labels,
 		labelColors = BarChartDefaults.labelColors,
 		dataLabels,
@@ -44,6 +47,7 @@
 	}: BarChartNumericalOptions = $props();
 
 	const largest = $derived(autoMaxNumerical(data));
+	const svgClass = $derived(mergeClassNames(classNames.svgEle, className));
 
 	const viewWidth = $derived(vWidth ?? width);
 	const viewHeight = $derived(vHeight ?? height);
@@ -149,6 +153,8 @@
 <svg
 	xmlns:xlink="http://www.w3.org/1999/xlink"
 	xmlns="http://www.w3.org/2000/svg"
+	id={id || undefined}
+	class={svgClass}
 	{width}
 	{height}
 	viewBox={`0 0 ${trueVWidth} ${trueVHeight}`}

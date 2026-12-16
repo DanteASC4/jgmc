@@ -10,6 +10,7 @@
 		getOnlyItemOrWrap,
 		LineChartDefaults,
 		type LineChartOptions,
+		mergeClassNames,
 		roundUpTo100,
 	} from "@jgmc/core";
 	import ImageLabel from "./creating/ImageLabel.svelte";
@@ -18,6 +19,8 @@
 
 	let {
 		data,
+		id,
+		class: className,
 		labels,
 		labelColors = LineChartDefaults.labelColors,
 		dataLabels,
@@ -41,6 +44,7 @@
 
 	const imageLabelOffset = 25;
 	const labelOffset = 15;
+	const svgClass = $derived(mergeClassNames(classNames.svgEle, className));
 
 	const linesData = $derived(
 		data.every((item) => typeof item === "number")
@@ -220,6 +224,8 @@
 <svg
 	xmlns:xlink="http://www.w3.org/1999/xlink"
 	xmlns="http://www.w3.org/2000/svg"
+	id={id || undefined}
+	class={svgClass}
 	width={resolvedWidth}
 	height={resolvedHeight}
 	viewBox={`0 0 ${viewWidth} ${viewHeight}`}

@@ -14,6 +14,7 @@
 		classNames,
 		getDataLabelText,
 		getOnlyItemOrWrap,
+		mergeClassNames,
 		stackedToSummed,
 		sumArray,
 	} from "@jgmc/core";
@@ -23,6 +24,8 @@
 
 	let {
 		data,
+		id,
+		class: className,
 		labels = [],
 		labelColors = BarChartStackedDefaults.labelColors,
 		dataLabels,
@@ -44,6 +47,7 @@
 	}: BarChartStackedOptions = $props();
 
 	const hasNormalLabels = $derived(Array.isArray(labels) && labels.length > 0);
+	const svgClass = $derived(mergeClassNames(classNames.svgEle, className));
 	const hasImageLabels = $derived(
 		Array.isArray(imageLabels) && imageLabels.length > 0,
 	);
@@ -235,6 +239,8 @@
 <svg
 	xmlns:xlink="http://www.w3.org/1999/xlink"
 	xmlns="http://www.w3.org/2000/svg"
+	id={id || undefined}
+	class={svgClass}
 	{width}
 	{height}
 	viewBox={`0 0 ${trueVWidth} ${trueVHeight}`}

@@ -9,16 +9,18 @@ import {
 	getDataLabelText,
 	getOnlyItemOrWrap,
 	LineChartDefaults,
-	type LineChartOptions,
 	roundUpTo100,
 } from "@jgmc/core";
 import { useId } from "react";
+import type { LineChartProps } from "$types";
 import { LinearGradientDefs, PathChartMask } from "./creating/Gradients.tsx";
 import { ImageLabelView, TextLabel } from "./creating/Labels.tsx";
 import { Path, Svg } from "./creating/Svg.tsx";
 
 export const LineChart = ({
 	data,
+	id,
+	className,
 	labels,
 	labelColors = LineChartDefaults.labelColors,
 	dataLabels,
@@ -38,7 +40,7 @@ export const LineChart = ({
 	gradientColors,
 	gradientMode,
 	gradientDirection,
-}: Omit<LineChartOptions, "strokeColors">) => {
+}: LineChartProps) => {
 	const linesData = data.every((item) => typeof item === "number")
 		? [data as number[]]
 		: (data as number[][]);
@@ -232,7 +234,14 @@ export const LineChart = ({
 	}
 
 	return (
-		<Svg width={width} height={height} vWidth={vWidth} vHeight={vHeight}>
+		<Svg
+			id={id}
+			className={className}
+			width={width}
+			height={height}
+			vWidth={vWidth}
+			vHeight={vHeight}
+		>
 			<title>Line Chart</title>
 			{isGradient && gradientColors && gradientMode && gradientDirection && (
 				<LinearGradientDefs

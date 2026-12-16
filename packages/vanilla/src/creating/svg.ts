@@ -1,4 +1,9 @@
-import { classNames, type LineCaps, type StringOrNumber } from "@jgmc/core";
+import {
+	classNames,
+	type LineCaps,
+	mergeClassNames,
+	type StringOrNumber,
+} from "@jgmc/core";
 import type {
 	GroupAttrs,
 	GroupAttrsArr,
@@ -21,13 +26,16 @@ export const createSvg = (
 	width: StringOrNumber,
 	height: StringOrNumber,
 	body: string,
+	id?: string,
+	className?: string,
 ) => {
 	const svgAttrs: SvgAttrs = new Map([
 		["width", `${width}`],
 		["height", `${height}`],
 		["viewBox", `0 0 ${vWidth} ${vHeight}`],
-		["class", classNames.svgEle],
+		["class", mergeClassNames(classNames.svgEle, className)],
 	]);
+	if (id) svgAttrs.set("id", id);
 	return `<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" ${combineAttrs(
 		svgAttrs,
 	)}>${body}</svg>`;

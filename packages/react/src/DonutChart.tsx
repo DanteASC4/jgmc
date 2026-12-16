@@ -3,7 +3,6 @@
 import {
 	calcDonutSliceCentroidCoords,
 	DonutChartDefaults,
-	type DonutChartOptions,
 	decimalPercentsToStarts,
 	getCoordsForCircularCharts,
 	getDataLabelText,
@@ -13,12 +12,15 @@ import {
 	sumPrevAngleRads,
 } from "@jgmc/core";
 import { useId } from "react";
+import type { DonutChartProps } from "$types";
 import { LinearGradientDefs, PathChartMask } from "./creating/Gradients.tsx";
 import { ImageLabelView, TextLabel } from "./creating/Labels.tsx";
 import { Path, Svg } from "./creating/Svg.tsx";
 
 export const DonutChart = ({
 	data,
+	id,
+	className,
 	size = DonutChartDefaults.size,
 	padding = DonutChartDefaults.padding,
 	labels,
@@ -38,7 +40,7 @@ export const DonutChart = ({
 	gradientColors,
 	gradientMode,
 	gradientDirection,
-}: DonutChartOptions) => {
+}: DonutChartProps) => {
 	const sum = sumArray(data);
 	const asDecimalPercentages = data.map((n) => n / sum);
 
@@ -207,6 +209,8 @@ export const DonutChart = ({
 
 	return (
 		<Svg
+			id={id}
+			className={className}
 			width={size}
 			height={size}
 			vWidth={vWidth + padding * 2}

@@ -197,3 +197,15 @@ export const classNames = {
 	svgEle: "jgmc-svg",
 	pathEle: "jgmc-path",
 } as const;
+
+/**
+ * Combines a base class name with an optional user-provided class string.
+ * Empty or whitespace-only user classes are ignored.
+ */
+export const mergeClassNames = (
+	baseClass: string,
+	userClass?: string,
+): string => {
+	const trimmed = userClass?.trim();
+	return trimmed ? `${baseClass} ${trimmed}` : baseClass;
+};

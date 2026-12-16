@@ -1,7 +1,7 @@
 // deno-coverage-ignore-file
 
 import { ensureDirSync } from "jsr:@std/fs";
-import { join, resolve } from "jsr:@std/path";
+import { dirname, fromFileUrl, join, resolve } from "jsr:@std/path";
 import { randomIntegerBetween } from "@std/random";
 
 export type SaveablePairs = (
@@ -9,12 +9,9 @@ export type SaveablePairs = (
 	| [SVGElement | string, string]
 )[];
 
-const galleryP = (name: string) =>
-	resolve(
-		join(Deno.cwd(), "..", "..", "e2e", "gallery", "out", `${name}.html`),
-	);
-const galleryDir = () =>
-	resolve(join(Deno.cwd(), "..", "..", "e2e", "gallery", "out"));
+const helpersDir = dirname(fromFileUrl(import.meta.url));
+const galleryDir = () => resolve(helpersDir, "..", "e2e", "gallery", "out");
+const galleryP = (name: string) => join(galleryDir(), `${name}.html`);
 const _byteSize = (s: string) => new Blob([s]).size;
 
 export const buildGalleryPage = (

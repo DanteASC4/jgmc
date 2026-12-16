@@ -20,6 +20,8 @@ import { createPath, createSvg } from "./creating/svg.ts";
 
 export function piechart({
 	data,
+	id,
+	class: className,
 	size = PieChartDefaults.size,
 	padding = PieChartDefaults.padding,
 	labels,
@@ -244,6 +246,8 @@ export function piechart({
 		size,
 		size,
 		svgBody,
+		id,
+		className,
 	);
 
 	return svg;

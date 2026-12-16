@@ -24,6 +24,8 @@ import { Rect, Svg } from "./creating/Svg.tsx";
 
 export const BarChartStacked = ({
 	data,
+	id,
+	className,
 	labels = [],
 	labelColors = BarChartStackedDefaults.labelColors,
 	dataLabels,
@@ -287,6 +289,8 @@ export const BarChartStacked = ({
 
 	return (
 		<Svg
+			id={id}
+			className={className}
 			width={width}
 			height={height}
 			vWidth={trueVWidth}

@@ -41,3 +41,16 @@ test("renders labels and data labels", async () => {
 		"30",
 	]);
 });
+
+test("applies optional id and class to parent svg", async () => {
+	const screen = await render(BarChart, {
+		data: [50, 100, 30],
+		id: "my-bar-chart",
+		class: "custom-chart wide",
+	});
+
+	const svg = screen.baseElement.querySelector("svg");
+
+	expect(svg?.getAttribute("id")).toBe("my-bar-chart");
+	expect(svg?.getAttribute("class")).toBe("jgmc-svg custom-chart wide");
+});

@@ -21,6 +21,8 @@ import { createPath, createSvg } from "./creating/svg.ts";
 
 export function donutchart({
 	data,
+	id,
+	class: className,
 	size = DonutChartDefaults.size,
 	padding = DonutChartDefaults.padding,
 	labels,
@@ -246,6 +248,8 @@ export function donutchart({
 		size,
 		size,
 		svgBody,
+		id,
+		className,
 	);
 
 	return svg;
