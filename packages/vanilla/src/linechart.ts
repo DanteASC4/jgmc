@@ -82,7 +82,9 @@ export function linechart({
 		(item) => item.topText || item.bottomText,
 	);
 	const sum =
-		dataLabels === "percentage" ? asNumerical.reduce((a, b) => a + b, 0) : 0;
+		dataLabels === "percentage" || typeof dataLabels === "function"
+			? asNumerical.reduce((a, b) => a + b, 0)
+			: 0;
 	const imageLabelOffset = 25;
 	const labelOffset = 15;
 
@@ -221,7 +223,7 @@ export function linechart({
 			if (dataLabels) {
 				const lastCoord = coords[coords.length - 1];
 				const dataLabel = data[i][data[i].length - 1];
-				const dataLabelText = getDataLabelText(dataLabels, dataLabel, sum);
+				const dataLabelText = getDataLabelText(dataLabels, dataLabel, sum, i);
 				createdDataLabels.push(
 					createTextLabel(
 						dataLabelText,

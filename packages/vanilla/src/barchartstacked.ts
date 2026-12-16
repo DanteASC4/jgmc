@@ -115,7 +115,9 @@ export function barchartStacked({
 		(item) => item.topText || item.bottomText,
 	);
 	const sum =
-		dataLabels === "percentage" ? asNumerical.reduce((a, b) => a + b, 0) : 0;
+		dataLabels === "percentage" || typeof dataLabels === "function"
+			? asNumerical.reduce((a, b) => a + b, 0)
+			: 0;
 	const createdBars = [];
 	const createdMaskingBars = [];
 	const createdLabels = [];
@@ -262,7 +264,7 @@ export function barchartStacked({
 					trueBarWidth,
 					trueBarHeight,
 				);
-				const dataLabelText = getDataLabelText(dataLabels, datapNum, sum);
+				const dataLabelText = getDataLabelText(dataLabels, datapNum, sum, i);
 
 				const dataLabel = createTextLabel(
 					dataLabelText,

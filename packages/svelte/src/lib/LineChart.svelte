@@ -95,7 +95,9 @@
 		imageLabels?.some((item) => item.topText || item.bottomText) ?? false,
 	);
 	const sum = $derived(
-		dataLabels === "percentage" ? asNumerical.reduce((a, b) => a + b, 0) : 0,
+		dataLabels === "percentage" || typeof dataLabels === "function"
+			? asNumerical.reduce((a, b) => a + b, 0)
+			: 0,
 	);
 
 	const lines = $derived.by(() => {
@@ -192,7 +194,7 @@
 
 				if (dataLabels) {
 					const lastVal = lineData[lineData.length - 1];
-					dataLabelText = getDataLabelText(dataLabels, lastVal, sum);
+					dataLabelText = getDataLabelText(dataLabels, lastVal, sum, i);
 					dataLabelX = lastCoord[0] + labelOffset;
 					dataLabelY = lastCoord[1] - labelOffset;
 				}

@@ -168,7 +168,7 @@ export function donutchart({
 					),
 				);
 			} else if (dataLabels) {
-				const dataLabelText = getDataLabelText(dataLabels, data[i], sum);
+				const dataLabelText = getDataLabelText(dataLabels, data[i], sum, i);
 
 				createdDataLabels.push(
 					createTextLabel(

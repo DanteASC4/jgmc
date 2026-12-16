@@ -148,19 +148,25 @@ export const sumPrevAngleRads = (
 
 /**
  * Creates datalabel text based on datalabel choice
- * @param datalabelChoice - The type of data label to generate, either "literal" for the actual data point value or "percentage" for the percentage representation of the data point relative to the sum of all data points.
+ * @param datalabelChoice - `"literal"`, `"percentage"`, or a custom formatter function `(value, index, sum) => string`.
  * @param dataPoint - The individual data point value for which the label text is being generated.
  * @param sum - Sum of all data points
+ * @param index - Index of the data point (or series for line charts)
  * @returns The generated data label text
  */
 export const getDataLabelText = (
 	datalabelChoice: Labels["dataLabels"],
 	dataPoint: number,
 	sum: number,
-): string =>
-	datalabelChoice === "literal"
+	index = 0,
+): string => {
+	if (typeof datalabelChoice === "function") {
+		return datalabelChoice(dataPoint, index, sum);
+	}
+	return datalabelChoice === "literal"
 		? `${dataPoint}`
 		: `${asPercent(dataPoint, sum).toFixed(1)}%`;
+};
 
 /**
  * Calculates the x and y offsets for image labels based on the specified placement of bars in a chart.

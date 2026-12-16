@@ -165,7 +165,7 @@ export const DonutChart = ({
 					/>,
 				);
 			} else if (dataLabels) {
-				const dataLabelText = getDataLabelText(dataLabels, data[i], sum);
+				const dataLabelText = getDataLabelText(dataLabels, data[i], sum, i);
 
 				createdDataLabels.push(
 					<TextLabel

@@ -1,6 +1,6 @@
 import { assert, assertEquals } from "@std/assert";
 import { describe, it } from "@std/testing/bdd";
-import { mergeClassNames } from "../src/common.ts";
+import { getDataLabelText, mergeClassNames } from "../src/common.ts";
 import {
 	autoMaxNumerical,
 	autoMaxStacked,
@@ -127,6 +127,25 @@ describe("general array operations", () => {
 			assertEquals(
 				mergeClassNames("jgmc-svg", "  my-chart accent  "),
 				"jgmc-svg my-chart accent",
+			);
+		});
+	});
+
+	describe("getDataLabelText", () => {
+		it("formats literal and percentage presets", () => {
+			assertEquals(getDataLabelText("literal", 50, 200, 1), "50");
+			assertEquals(getDataLabelText("percentage", 50, 200, 1), "25.0%");
+		});
+
+		it("calls custom formatter with value, index, and sum", () => {
+			assertEquals(
+				getDataLabelText(
+					(value, index, sum) => `#${index + 1}: $${value}/${sum}`,
+					50,
+					200,
+					1,
+				),
+				"#2: $50/200",
 			);
 		});
 	});

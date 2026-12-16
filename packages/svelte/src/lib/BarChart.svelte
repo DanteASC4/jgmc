@@ -216,7 +216,9 @@
 				{const [dataLabelX, dataLabelY] = $derived(
 					calcDataLabelCoords(placement, x, y, width, height),
 				)}
-				{const dataLabelText = $derived(getDataLabelText(dataLabels, v, sum))}
+				{const dataLabelText = $derived(
+					getDataLabelText(dataLabels, v, sum, i),
+				)}
 				<TextLabel
 					label={dataLabelText}
 					x={dataLabelX}

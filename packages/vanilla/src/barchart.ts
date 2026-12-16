@@ -200,7 +200,7 @@ export function barchart({
 					trueBarWidth,
 					trueBarHeight,
 				);
-				const dataLabelText = getDataLabelText(dataLabels, datap, sum);
+				const dataLabelText = getDataLabelText(dataLabels, datap, sum, i);
 
 				const dataLabel = createTextLabel(
 					dataLabelText,

@@ -297,6 +297,14 @@ export type ImageLabel = {
 	width?: number;
 };
 
+export type DataLabelFormatter = (
+	value: number,
+	index: number,
+	sum: number,
+) => string;
+
+export type DataLabelOption = "literal" | "percentage" | DataLabelFormatter;
+
 // TODO rename "Labels" -> "LabelOptions"
 export type Labels = {
 	/**
@@ -309,10 +317,11 @@ export type Labels = {
 	 */
 	labels: string[];
 	/**
-	 * "literal" makes data labels display the given number in-place
-	 * "percentage" makes data labels display their value as a percentage of the sum of all values in the `data` array
+	 * - `"literal"` makes data labels display the given number in-place
+	 * - `"percentage"` makes data labels display their value as a percentage of the sum of all values in the `data` array
+	 * - A custom formatter function `(value, index, sum) => string` to format each data label
 	 */
-	dataLabels: "literal" | "percentage";
+	dataLabels: DataLabelOption;
 	/**
 	 * An alternative label format, allowing images, alt text, top text, and bottom text.
 	 *

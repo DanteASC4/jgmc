@@ -54,3 +54,18 @@ test("applies optional id and class to parent svg", async () => {
 	expect(svg?.getAttribute("id")).toBe("my-bar-chart");
 	expect(svg?.getAttribute("class")).toBe("jgmc-svg custom-chart wide");
 });
+
+test("supports custom dataLabels formatter function", async () => {
+	const screen = await render(BarChart, {
+		data: [50, 100, 30],
+		dataLabels: (value, index, sum) => `#${index + 1}: $${value}/${sum}`,
+	});
+
+	const text = Array.from(screen.baseElement.querySelectorAll(".jgmc-text"));
+
+	expect(text.map((element) => element.textContent?.trim())).toEqual([
+		"#1: $50/180",
+		"#2: $100/180",
+		"#3: $30/180",
+	]);
+});

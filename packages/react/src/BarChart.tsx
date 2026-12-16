@@ -206,7 +206,7 @@ export const BarChart = ({
 					trueBarWidth,
 					trueBarHeight,
 				);
-				const dataLabelText = getDataLabelText(dataLabels, datap, sum);
+				const dataLabelText = getDataLabelText(dataLabels, datap, sum, i);
 				createdDataLabels.push(
 					<TextLabel
 						label={dataLabelText}

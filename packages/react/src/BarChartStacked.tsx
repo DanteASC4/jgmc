@@ -273,7 +273,7 @@ export const BarChartStacked = ({
 					trueBarWidth,
 					trueBarHeight,
 				);
-				const dataLabelText = getDataLabelText(dataLabels, datapNum, sum);
+				const dataLabelText = getDataLabelText(dataLabels, datapNum, sum, i);
 				createdDataLabels.push(
 					<TextLabel
 						label={dataLabelText}

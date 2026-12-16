@@ -148,7 +148,7 @@
 				if (imageLabels?.[i]) {
 					imgLabel = imageLabels[i];
 				} else if (dataLabels) {
-					dataLabelText = getDataLabelText(dataLabels, data[i], sum);
+					dataLabelText = getDataLabelText(dataLabels, data[i], sum, i);
 				} else if (labels?.[i]) {
 					labelText = labels[i];
 				}

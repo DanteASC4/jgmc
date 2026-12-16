@@ -225,7 +225,7 @@
 				imgLabelX: labelX + xOffset,
 				imgLabelY: labelY + yOffset,
 				dataLabelText: dataLabels
-					? getDataLabelText(dataLabels, datapNum, sum)
+					? getDataLabelText(dataLabels, datapNum, sum, i)
 					: undefined,
 				dataLabelX,
 				dataLabelY,
