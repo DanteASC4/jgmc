@@ -26,7 +26,6 @@
     "jsr:@ts-morph/bootstrap@0.29": "0.29.0",
     "jsr:@ts-morph/common@0.29": "0.29.0",
     "npm:@biomejs/biome@^2.6.11": "2.6.11",
-    "npm:@jgmc/core@~0.5.3": "0.5.5",
     "npm:@sveltejs/package@^2.5.8": "2.5.8_svelte@5.56.6_typescript@6.0.3",
     "npm:@sveltejs/vite-plugin-svelte@^7.2.0": "7.2.0_svelte@5.56.6_vite@8.1.5",
     "npm:@types/react-dom@^19.2.3": "19.2.3_@types+react@19.2.15",
@@ -794,7 +793,7 @@
       }
     },
     "links": {
-      "npm:@jgmc/core@0.5.5": {}
+      "npm:@jgmc/core@0.5.6": {}
     }
   }
 }
