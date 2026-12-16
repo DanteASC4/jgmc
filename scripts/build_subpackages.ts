@@ -22,9 +22,7 @@ if (!version) {
 }
 
 const shared = {
-	shims: {
-		deno: true,
-	},
+	shims: {},
 	package: {
 		sideEffects: false,
 		license: "MIT",
@@ -129,6 +127,7 @@ for (const pkg of packages) {
 		entryPoints: [`./packages/${pkg.name}/mod.ts`],
 		outDir: `./npm/${pkg.name}`,
 		shims: shared.shims,
+		test: false,
 		mappings: {
 			"./packages/core/mod.ts": {
 				name: "@jgmc/core",
@@ -151,7 +150,6 @@ for (const pkg of packages) {
 		compilerOptions: {
 			lib: ["ESNext", "DOM"],
 		},
-		rootTestDir: `./packages/${pkg.name}/test`,
 		postBuild() {
 			removeReactDependency(pkg.name);
 			Deno.copyFileSync("LICENSE", `npm/${pkg.name}/LICENSE`);
