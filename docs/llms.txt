@@ -1,0 +1,46 @@
+# The Lib
+
+> All Things JGMC
+
+
+- **Introduction**
+- [Quick Start](/llms.mdx/docs.md): Your first chart
+- [Why JGMC?](/llms.mdx/docs/why-jgmc.md): What's the point of this library?
+- [Roadmap](/llms.mdx/docs/roadmap.md): Where're things heading?
+- [Changelog](/llms.mdx/docs/changelog.md): What's new?
+
+- **Usage**
+- Charts APIs
+  - [Charts APIs](/llms.mdx/docs/charts-api.md): All options for all charts, laid out clearly.
+  - [Ascii Barchart](/llms.mdx/docs/charts-api/ascii-barchart.md): Text-based barchart for terminal output!
+  - [Barchart](/llms.mdx/docs/charts-api/barchart.md): The first chart type
+  - [Barchart Stacked](/llms.mdx/docs/charts-api/barchartstacked.md): The first chart type
+  - [Donut Chart](/llms.mdx/docs/charts-api/donutchart.md): Yummy!
+  - [Linechart](/llms.mdx/docs/charts-api/linechart.md): Lines lines lines!
+  - [Pie Chart](/llms.mdx/docs/charts-api/piechart.md): Yummy!
+- Guides
+  - [Guides](/llms.mdx/docs/guides.md): A collection of guides & how-tos on various topics related to using the library!
+  - [Charts Classes](/llms.mdx/docs/guides/chart-classes.md): A look at default classes given to charts and their various elements, as well as how to use them for styling and more.
+  - [Labels Examples](/llms.mdx/docs/guides/labels-examples.md): Labels here labels there, labels everywhere.
+- Vanilla Charts Examples
+  - [Vanilla Charts Examples](/llms.mdx/docs/vanilla-examples.md): To be filled in!
+  - [AsciiBarchart Examples](/llms.mdx/docs/vanilla-examples/ascii-barchart-examples.md): Text-based barchart for terminal output!
+  - [Barchart Examples](/llms.mdx/docs/vanilla-examples/barchart-examples.md): The first chart type
+  - [Barchartstacked Examples](/llms.mdx/docs/vanilla-examples/barchartstacked-examples.md): It's like barcharts but stacked!
+  - [Donutchart Examples](/llms.mdx/docs/vanilla-examples/donutchart-examples.md): A cup of coffee and a donut, anyone?
+  - [Linechart Examples](/llms.mdx/docs/vanilla-examples/linechart-examples.md): Up, down, all around
+  - [Piechart Examples](/llms.mdx/docs/vanilla-examples/piechart-examples.md): Let's get cooking!
+- React Charts Examples
+  - [React Charts Examples](/llms.mdx/docs/react-examples.md): To be filled in!
+  - [Barchart Examples](/llms.mdx/docs/react-examples/react-barchart-examples.md): The first chart type
+  - [Barchartstacked Examples](/llms.mdx/docs/react-examples/react-barchartstacked-examples.md): It's like bar charts, but stacked.
+  - [Donutchart Examples](/llms.mdx/docs/react-examples/react-donutchart-examples.md): I need a cup of coffee for this one.
+  - [Linechart Examples](/llms.mdx/docs/react-examples/react-linechart-examples.md): Up, down, all around.
+  - [Piechart Examples](/llms.mdx/docs/react-examples/react-piechart-examples.md): Let's get cooking!
+- Svelte Charts Examples
+  - [Svelte Charts Examples](/llms.mdx/docs/svelte-examples.md): Use JGMC components directly in Svelte.
+  - [Barchart Examples](/llms.mdx/docs/svelte-examples/svelte-barchart-examples.md): The first chart type
+  - [Barchartstacked Examples](/llms.mdx/docs/svelte-examples/svelte-barchartstacked-examples.md): It's like bar charts, but stacked.
+  - [Donutchart Examples](/llms.mdx/docs/svelte-examples/svelte-donutchart-examples.md): I need a cup of coffee for this one.
+  - [Linechart Examples](/llms.mdx/docs/svelte-examples/svelte-linechart-examples.md): Up, down, all around.
+  - [Piechart Examples](/llms.mdx/docs/svelte-examples/svelte-piechart-examples.md): Let's get cooking!

@@ -11,31 +11,35 @@ f:"/_next/static/chunks/12m02q2rnsbr7.js"
 11:"/_next/static/chunks/3i5ba8pvd_c7s.js"
 12:"/_next/static/chunks/21zc5j2fdxvjb.js"
 13:"/_next/static/chunks/0a0odc8rcv45u.js"
-14:"/_next/static/chunks/0yc23zgzwl8ex.js"
-15:"/_next/static/chunks/1gflixpohg5pj.js"
+14:"/_next/static/chunks/1tivpul-oet35.js"
+15:"/_next/static/chunks/1cfgq4kxx_bup.js"
 16:I[43530,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsPage"]
 17:I[43530,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsTitle"]
 18:I[43530,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsDescription"]
-19:I[43530,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
-1a:I[32392,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"default"]
-1b:I[29194,["$4","$5","$6","$7","$8"],"OutletBoundary"]
-1c:"$Sreact.suspense"
-1f:"ViewportBoundary"
-20:I[29194,["$4","$5","$6","$7","$8"],"$1f"]
-21:"MetadataBoundary"
-22:I[29194,["$4","$5","$6","$7","$8"],"$21"]
-23:I[15619,["$4","$5","$6","$7","$8"],"IconMark"]
+19:"MarkdownCopyButton"
+1a:I[43530,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"$19"]
+1b:"ViewOptionsPopover"
+1c:I[43530,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"$1b"]
+1d:I[43530,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"DocsBody"]
+1e:I[32392,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14","$15"],"default"]
+1f:I[29194,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+20:"$Sreact.suspense"
+23:"ViewportBoundary"
+24:I[29194,["$4","$5","$6","$7","$8"],"$23"]
+25:"MetadataBoundary"
+26:I[29194,["$4","$5","$6","$7","$8"],"$25"]
+27:I[15619,["$4","$5","$6","$7","$8"],"IconMark"]
 c:X
 c:C
 d:X
-e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L16",null,{"toc":[],"tableOfContent":{"style":"clerk"},"children":[["$","$L17",null,{"children":"React Charts Examples"}],["$","$L18",null,{"children":"To be filled in!"}],["$","$L19",null,{"children":["$","div",null,{"children":["$","$L1a",null,{"href":"/docs/react-examples/react-barchart-examples","data-card":true,"className":"block rounded-xl border bg-fd-card p-4 text-fd-card-foreground transition-colors @max-lg:col-span-full hover:bg-fd-accent/80","children":[null,["$","h3",null,{"className":"not-prose mb-1 text-sm font-medium","children":"Bar Chart"}],null,["$","div",null,{"className":"text-sm text-fd-muted-foreground prose-no-margin empty:hidden"}]]}],"className":"grid grid-cols-2 gap-3 @container"}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/21zc5j2fdxvjb.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0a0odc8rcv45u.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0yc23zgzwl8ex.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/1gflixpohg5pj.js","async":true}]],["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}],"p":"$@1e","v":null,"s":"$d"}}]]
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L16",null,{"toc":[],"tableOfContent":{"style":"clerk"},"children":[["$","$L17",null,{"children":"React Charts Examples"}],["$","$L18",null,{"children":"To be filled in!"}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pt-2 pb-6","children":[["$","$L1a",null,{"markdownUrl":"/llms.mdx/docs/react-examples.md"}],["$","$L1c",null,{"markdownUrl":"/llms.mdx/docs/react-examples.md","githubUrl":"https://github.com/DanteASC4/tmc-docs/blob/main/content/docs/react-examples/index.mdx"}]]}],["$","$L1d",null,{"children":["$","div",null,{"children":["$","$L1e",null,{"href":"/docs/react-examples/react-barchart-examples","data-card":true,"className":"block rounded-xl border bg-fd-card p-4 text-fd-card-foreground transition-colors @max-lg:col-span-full hover:bg-fd-accent/80","children":[null,["$","h3",null,{"className":"not-prose mb-1 text-sm font-medium","children":"Bar Chart"}],null,["$","div",null,{"className":"text-sm text-fd-muted-foreground prose-no-margin empty:hidden"}]]}],"className":"grid grid-cols-2 gap-3 @container"}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/21zc5j2fdxvjb.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0a0odc8rcv45u.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1tivpul-oet35.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/1cfgq4kxx_bup.js","async":true}]],["$","$L1f",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]]}],"p":"$@22","v":null,"s":"$d"}}]]
 2:[["children",{"s":{"n":"slug","t":"oc","k":"react-examples","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
 1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"React Charts Examples"}],["$","meta","1",{"name":"description","content":"To be filled in!"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.1n4rhrtl9wd0f.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L23","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@24","v":null,"s":"$d"}},"u":"$@25","b":"MOIM1R_JD7R5f_LyOxAmb"}
-1d:null
-25:true
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L24",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L26",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"React Charts Examples"}],["$","meta","1",{"name":"description","content":"To be filled in!"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.1n4rhrtl9wd0f.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L27","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@28","v":null,"s":"$d"}},"u":"$@29","b":"kK94uLjDxWH2bOClmmcgu"}
+21:null
+29:true
 d:300
 d:C
 b:"$undefined"
-24:"$undefined"
-1e:"$undefined"
+28:"$undefined"
+22:"$undefined"

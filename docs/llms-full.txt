@@ -1,0 +1,4432 @@
+# Quick Start (/docs)
+
+# Introduction [#introduction]
+
+Just Give Me Charts (JGMC) is a lightweight, work-in-progress, clientside & soon to be ssr-friendly library built with deno to rapidly create inline SVG charts with minimal overhead.
+
+<Callout title="Want a more in-depth explanation?">
+Head over to the [Why JGMC](/docs/why-jgmc) page to learn more about the
+motivation & purpose of JGMC.
+</Callout>
+
+# Quick Start [#quick-start]
+
+Getting your first chart as soon as possible!
+
+## Installation [#installation]
+
+```bash tab="npm"
+npm install @jgmc/vanilla
+```
+
+```bash tab="pnpm"
+pnpm install @jgmc/vanilla
+```
+
+```bash tab="yarn"
+yarn add @jgmc/vanilla
+```
+
+```bash tab="bun"
+bun install @jgmc/vanilla
+```
+
+```bash tab="deno"
+deno install --npm @jgmc/vanilla
+```
+
+## Usage [#usage]
+
+All that's needed to create a simple bar chart:
+
+```ts
+const myChart = barchart({
+  data: [50, 100, 30],
+});
+
+if (myChart) document.body.appendChild(myChart);
+```
+
+Will result in a chart like so:
+
+![The First Chart](/imgs/intro-c1.svg)
+
+<span className="text-xs italic">
+  Ironically, not inlined here (as of now) because turbopack was complaining
+  about it causing a hydration mismatch.
+</span>
+
+### Keep Going [#keep-going]
+
+Add some labels:
+
+```ts
+barchart({
+  data: [50, 100, 30],
+  labels: ['1st', '2nd', '3rd'],
+});
+```
+
+![Second intro chart, with labels](/imgs/intro-c2.svg)
+
+Place it on the top instead:
+
+```ts
+barchart({
+  data: [50, 100, 30],
+  labels: ['1st', '2nd', '3rd'],
+  placement: 'top',
+});
+```
+
+![Third intro chart, with labels & placed on the top](/imgs/intro-c2.svg)
+
+## What Next? [#what-next]
+
+<Cards>
+<Card title="Explore all the options" href="/docs/charts/barchart" />
+
+<Card title="Check out a ton of example usage" href="/docs/examples" />
+
+<Card title="Open an Issue" href="#" />
+
+<Card title="Explode!" href="#" />
+</Cards>
+
+# Why JGMC? (/docs/why-jgmc)
+
+# Motivation [#motivation]
+
+
+<Card>
+<div>
+  <span className="text-xl">Chart</span> <br />
+  <span className="text-xs text-gray-500">/CHärt/</span>> a sheet of information
+  in the form of a table, graph, or diagram.
+</div>
+</Card>
+
+
+
+It's no secret that there are already many, time-tested libraries & tools out there capable of making highly complex, beautiful charts & more - many offer a multitude of data visualization options.
+
+Some of my favorites:
+
+- [Chart.js](https://www.chartjs.org/)
+  - a feature rich, modular library for crafting many types of charts with tons of options
+- [d3.js](https://d3js.org/)
+  - one of the most powerful data visualization options out there, going way beyond charts
+- [ApexCharts.js](https://apexcharts.com/)
+  - a nice and cohesive chart creation lib with everything you need to create a range of charts
+  - <span className="text-xs italic">
+       
+      I used this way back in the day where it was totally free - looks like they
+      have an enterprise paid license now, good for them!
+    </span>
+
+I have fun making any sort of visuals, and a good visual can really say a lot! But you know what else I've really come to appreciate? Simplicity! And while not a library, I do find myself utilizing google sheets quite a bit, and I came across the `SPARKLINE` function.
+
+While I haven't had a ton of opportunities as of late to utilize it, I was impressed by how simple it could be to use, and how much it could add in terms of conveying information. Let's look at some examples.
+
+Consider that you have the following dataset:
+![A few columns of data in google sheets, labeled day1-day7 with the data: 100,200,300,100,50,350,300](/imgs/sheets_p1.avif)
+
+Now if you wanted a sense of how the data was trending, or changing over those cells you need to read each one to get that sense, which is fine. But what if you had 30 different columns, or what if the exact values weren't important? Or you just want to speed up that process?
+
+Well this would help you glean that same information much quicker:
+
+![A line graph showing the trend in the data, based on the afore mentioned values](/imgs/sheets_p2.avif)
+
+If you've used sheets before, you know making a chart is typically possible though not always the most cohesive experience. You highlight your data, go to "insert", choose "chart" then the type, and configure the various options. Which isn't terrible, it can also do more - but sometimes less is more.
+
+So that line graph though is within it's own cell, not floating on the sheet. And how does `SPARKLINE` come into play? Well, that's all it takes!
+
+![An image showing the full dataset, line graph, and formula value for `SPARKLINE`, which takes only the range of cells as a value](/imgs/sheets_p3.avif)
+
+Not a bar chart, but we can make it one with just a little bit of configuration:
+
+![An image showing the same things as before, except the line chart is now a bar chart](/imgs/sheets_p4.avif)
+
+Just by adding that second argument, `{"charttype","column"}` it's a whole different visual! But that's not all it can do, there's a bunch more configuration options, and even a couple more chart types <sup>[docs here!](https://support.google.com/docs/answer/3093289?hl=en)</sup> and that sort of "effort in" to "value out" is what I'm aiming for here.
+
+So why toomanycharts? Time! I hope to create something that saves developers time,I want a library that can make meaningful simple charts, with trivial effort required. I hope this library is something more of a useful tool for quick & simple chart creation, whether it be a small panel in an admin dashboard, a placeholder until there's time to create a better chart, or even a debugging tool.
+
+If you're curious of what's to come, check out the [Roadmap](/docs/roadmap) page for what I'm thinking of what's to come.
+
+# Roadmap (/docs/roadmap)
+
+This is not set in stone, nor is there a definitive timeline for when or if pieces of what's here will arrive. But rather this should serve as 'what to expect' for the library.
+
+If you want a deeper dive on the old roadmap & insight on things in general, check out my train of thought [here the 6/16/2026 entry in particular](https://github.com/DanteASC4/jgmc/blob/main/IAMTHEDUCK.md).
+
+## Currently Working On [#currently-working-on]
+
+This is the answer to "What's up next?"
+
+### Docs Updates [#docs-updates]
+
+Many improvements to be made!
+
+---
+
+## Planned Features [#planned-features]
+
+These are things I definitely am aiming to add likely sooner rather than later.
+
+### Legend Creation Util [#legend-creation-util]
+
+Would be a standalone function that takes some similar input to charts, and spits out a neat legend.
+
+### Consistent Styling [#consistent-styling]
+
+While the current styling options are good, it would be annoying to redeclare them everywhere. An entire theming system feels overkill though.
+
+This may come down to better built-in classes & giving some optional CSS for easy consistent styling.
+
+Need to flesh out ideas for this more though.
+
+### Accessibility [#accessibility]
+
+I'm unsure how much there is in terms of accessibility for SVG charts, but I'd like to add optional support for what's out there. Optional as not every chart is public facing or output size could matter.
+
+---
+
+## Tabled For Now [#tabled-for-now]
+
+Low impact and may have too big of a lift for it to be worthwhile.
+
+### 3D Charts [#3d-charts]
+
+That's right I'm bringing in the third dimension. This isn't just "3D-looking" versions what I already have, but I plan to work on WebGPU powered 3D visualizations.
+
+The first three are slated to be:
+
+- 3D Bivariate / Mesh Surface Plot
+- Volumetric Visualization
+- Lidar / 3D Point Clouds
+
+### ASCII / Text Output [#ascii--text-output]
+
+~~I do want to do ASCII versions of charts at some point, but it's not a priority now.~~
+
+So I'm not making this a priority, but I will be doing some more experimenting here, and maybe shipping the barchart since that one is working...
+
+
+
+
+### Additional Chart Options [#additional-chart-options]
+
+I'm open to adding more options for charts, but for now I think the current set of options are more than enough.
+
+# Changelog (/docs/changelog)
+
+# 0.5.6 [#056]
+
+<span className="text-green-400 font-bold">New</span>
+
+- `@jgmc/*`
+  - Added optional `id` and `class` (`className` in React) on the root `<svg>` across all charts, with a consistent default `jgmc-svg` class
+  - Added custom `dataLabels` formatter function support `(value, index, sum) => string` across all charts
+  - Added line chart area fill support (`fillColors`, `area` shorthand, and individual/continuous `areaGradientColors` linear gradients) with the `.jgmc-area` class
+- `@jgmc/core`
+  - Added `mergeClassNames`, `buildAreaPath`, `DataLabelFormatter`, `DataLabelOption`, and `classNames.areaEle`
+- `@jgmc/react`
+  - Added `DonutChartProps`, `LineChartProps`, `PieChartProps`, and `UseReactClassName<T>` helper type
+
+<span className="text-blue-400 font-bold">Fixes</span>
+
+- `@jgmc/*`
+  - Removed unused Deno runtime shims from npm builds and upgraded `@deno/dnt` to `0.44.0`
+- `@jgmc/core`
+  - Fixed npm build emitting nested `package` metadata instead of top-level `license`, `repository`, `bugs`, `keywords`, and `sideEffects`
+- `@jgmc/react`
+  - Fixed relative `@jgmc/core` type import in `types.ts` that caused duplicated `core/` type output and nested `./esm/react/mod.js` entrypoints in the npm build
+
+# 0.5.5 [#055]
+
+<span className="text-blue-400 font-bold">Fixes</span>
+
+- `@jgmc/core`
+  - Removed invalid `deg` unit from `formatGradientDirection` (`gradientTransform` now outputs valid unitless SVG `rotate(angle,0.5,0.5)` values)
+- `@jgmc/vanilla`
+  - Added `fill="none"` to `linechart` paths so lines no longer inherit fills
+  - Wired up individual gradient strokes and continuous gradient masking paths on `linechart`
+  - Fixed multi-line `linechart` labels, image labels, and data labels only rendering on the last line
+  - Fixed `linechart` endpoint image label vertical centering and bounds clamping
+- `@jgmc/react`
+  - Fixed multi-line `LineChart` labels, image labels, and data labels only rendering on the last line
+  - Fixed `LineChart` endpoint image label vertical centering and bounds clamping
+
+# 0.5.4 [#054]
+
+<span className="text-green-400 font-bold">New</span>
+
+- `@jgmc/svelte`
+  - Svelte 5 native distribution released (`BarChart`, `BarChartStacked`, `PieChart`, `DonutChart`, `LineChart`, and exported option types)
+
+# 0.5.3 [#053]
+
+<span className="text-blue-400 font-bold">Fixes</span>
+
+- `@jgmc/core`
+  - README updated
+- `@jgmc/vanilla`
+  - README updated
+- `@jgmc/react`
+  - Add key to gradient elements for react warning
+  - Remove `react` as dependency, should be just peer dep
+  - Export all types too
+
+# 0.5.2 [#052]
+
+<span className="text-green-400 font-bold">New</span>
+
+- **NEW PACKAGE!** `@jgmc/react`! Contains memoized react components for each chart type.
+  - `<BarChart />`
+  - `<BarChartStacked />`
+  - `<DonutChart />`
+  - `<PieChart />`
+  - `<LineChart />`
+
+<span className="text-blue-400 font-bold">Fixes</span>
+
+- `@jgmc/vanilla`
+  - `barchart` & `barchartstacked`
+    - Fix: add image label width/height to created image labels
+    - Fix: improper sizing when given datapoints that exceeded given width/height
+
+# 0.5.1 [#051]
+
+<span className="text-blue-400 font-bold">Fixes</span>
+
+- This release is mainly just a version bump to update `README` links to the updated docs site!
+
+# v0.5.0 [#v050]
+
+<h1 className="text-center text-3xl font-extrabold lg:text-3xl 2xl:text-5xl">
+  <div className="*:my-8 bg-linear-to-r from-red-500 via-cyan-500 to-red-500 bg-size-[200%_100%] bg-clip-text text-transparent animate-[mov-grad_6s_linear_infinite] [animation-delay:-300ms] inline-block">
+    Major&nbsp;
+  </div>
+  <div className="*:my-8 bg-linear-to-r from-cyan-500 via-red-500 to-cyan-500 bg-size-[200%_100%] bg-clip-text text-transparent animate-[mov-grad_6s_linear_infinite] [animation-delay:-600ms] inline-block">
+    Update!
+  </div>
+</h1>
+
+<span className="text-rose-500 font-bold">Dev Note</span>
+
+This is the biggest update yet by far. The entire library has been migrated to a monorepo structure with scoped packages, allowing for framework specific exports, additional optimizations, and more! Framework specific exports is also the next big feature I'm working on.
+
+As such, the name of the package has changed, gone is `toomanycharts` and in is `@jgmc/...`!
+
+Previously all functionality lived under `toomanycharts`, but now the math & framework agnostic code lives in `@jgmc/core`. Additionally I had one single dependency in-use for creating charts `linkedom` which is a fantastic library, but as part of this move I've removed it & am now just using strings!
+
+This has allowed for a `3x` speed increase, a smaller bundle size, and means aside from the `@jgmc/core` package there are now zero dependencies! Additionally strings are incredibly flexible, so right out of the box `@jgmc/vanilla` is completely SSR compatible, and can technically be used anywhere you can use a string!
+
+That being said framework specific exports are still on the way, so that framework strengths can be properly utilized, but in the meantime you can use `@jgmc/vanilla` in any framework, and it's already SSR compatible!
+
+Not only that but aside from a few exceptions, everything should work pretty much the same in terms of usage, aside from the output.
+
+<span className="text-red-400 font-bold">Breaking Changes</span>
+
+- installation moved!
+  - `toomanycharts` is now `@jgmc/vanilla`
+  - `@jgmc/core` for math & framework agnostic code
+- removed `linkedom` dependency, now just using strings for charts
+- all charts under `@jgmc/vanilla` return strings
+
+# 0.2.3 [#023]
+
+<span className="text-red-400 font-bold">Breaking Changes</span>
+
+- Removed `classes` option from all charts
+  - replacing with sensible default classes applied to chart elements
+  - See <Link to="/docs/guides/chart-classes">Charts Classes</Link> for more info
+
+# 0.2.2 [#022]
+
+<span className="text-rose-500 font-bold">Dev Note</span>
+
+After a long break I came back and finished up the initial implementation of the `asciiBarchart` I'd been working on. While I plan to continue with ASCII chart types I felt there was still plenty more worthwhile things to add in to SVG charts. The big one being two very common chart types - pie & donut charts! Those have both been added.
+
+Next up I will be doing some cleanup / refinement of the codebase. Standardizing some things across chart types, doing some type naming adjustments, etc... You can check the `TODO.md` in the repo for specifics.
+
+After cleanup & refinement I'll be doing work on getting framework specific exports working.
+
+<span className="text-green-400 font-bold">New</span>
+
+- `piechart`
+  - 
+<Link to="/docs/charts-api/piechart">
+API
+</Link>
+
+
+  - 
+<Link to="/docs/examples/piechart-examples">
+Examples
+</Link>
+
+
+- `donutchart`
+  - 
+<Link to="/docs/charts-api/donutchart">
+API
+</Link>
+
+
+  - 
+<Link to="/docs/examples/donutchart-examples">
+Examples
+</Link>
+
+
+
+<span className="text-magenta-400 font-bold">Experimental</span>
+
+Experimental features are features that are in the early stages of development, and may be subject to change or removal without a major version bump.
+
+- `asciiBarchart`
+  - 
+<Link to="/docs/charts-api/asciiBarchart">
+API
+</Link>
+
+
+  - 
+<Link to="/docs/examples/asciiBarchart-examples">
+Examples
+</Link>
+
+
+
+# 0.2.1 [#021]
+
+<span className="text-red-400 font-bold">Breaking Changes</span>
+
+- `colors` is now `fillColors`
+
+<span className="text-green-400 font-bold">New</span>
+
+- Added `strokeColors` to `barchart` and `barchartStacked`
+- Added `strokeWidths` to `barchart` and `barchartStacked`
+
+# 0.2.0 [#020]
+
+<span className="text-green-400 font-bold">New</span>
+
+- Revamped labeling system:
+  - dataLabels: 'literal' or 'percentage' for automatic value / percentage labels on bars
+  - imageLabels: supply images (with optional topText / bottomText) for bar and line charts
+  - Support for combining normal labels, dataLabels, and imageLabels simultaneously
+  - Improved docs with styling guidance (labelClass, image label grouping classes)
+- Website updated
+
+# 0.1.9 [#019]
+
+<span className="text-blue-400 font-bold">Fixes</span>
+
+- Fixed issue with linear gradients being incorrectly set for `barchart`
+- Fixed an issue where `max` for barcharts was not being properly allowed
+
+<span className="text-green-400 font-bold">New</span>
+
+- Few new parameters that are on the more advanced in usage
+  - `all chart types`
+    - `vWidth` tied to resulting `viewBox` width
+    - `vHeight` tied to resulting `viewBox` height
+  - `linechart`
+    - `min` allows for the `min-y` of `viewBox`
+- `linechart` can now properly handle negative values
+
+# 0.1.8 [#018]
+
+<span className="text-blue-400 font-bold">Fixes</span>
+
+- Removed some console logs from `linechart`
+
+# 0.1.7 [#017]
+
+<span className="text-blue-400 font-bold">Fixes</span>
+
+- Fixed `lineType: "smooth"`
+  - All lines now perfectly smooth, regardless of the amount of datapoints!
+- Fixed issue with incorrect automatic y-values for linecharts
+
+# 0.1.6 [#016]
+
+We've got linecharts! That's right this update introduces the `linechart` function.
+
+<span className="text-green-400 font-bold">New</span>
+
+- `linechart`
+  - 
+<Link to="/docs/charts-api/linechart">
+API
+</Link>
+
+
+  - 
+<Link to="/docs/examples/linechart-examples">
+Examples
+</Link>
+
+
+
+# 0.1.1 [#011]
+
+This update notably includes the new `barchartStacked` function, along with some new options.
+
+<span className="text-green-400 font-bold">New</span>
+
+- New chart: `barchartStacked`
+- New option for `barchart` and `barchartStacked`
+  - `labelColors` allows for coloring the labels separately
+  - not required
+
+<span className="text-red-400 font-bold">Breaking Changes</span>
+
+- `textClass` is now `labelClass`
+- `textGroupClass` is now`labelGroupClass`
+
+# Charts APIs (/docs/charts-api)
+
+## SVG Charts [#svg-charts]
+
+
+<Cards>
+<Card title="Bar Chart" href="/docs/charts-api/barchart" />
+
+
+
+<Card title="Bar Chart Stacked" href="/docs/charts-api/barchartstacked" />
+
+
+
+<Card title="Line Chart" href="/docs/charts-api/linechart" />
+
+
+
+<Card title="Pie Chart" href="/docs/charts-api/piechart" />
+
+
+
+<Card title="Donut Chart" href="/docs/charts-api/donutchart" />
+</Cards>
+
+
+
+## ASCII Charts [#ascii-charts]
+
+
+<Cards>
+<Card title="Ascii Bar Chart" href="/docs/charts-api/ascii-barchart" />
+</Cards>
+
+# Ascii Barchart (/docs/charts-api/ascii-barchart)
+
+# `asciiBarchart` [#asciibarchart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types.ts" name="AsciiBarChartOptions" />
+
+# Barchart (/docs/charts-api/barchart)
+
+# `barchart` [#barchart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types.ts" name="BarChartNumericalOptions" />
+
+# Barchart Stacked (/docs/charts-api/barchartstacked)
+
+# `barchartStacked` [#barchartstacked]
+
+Breakdown of parameter options & usage, mostly the same as `barchart` except for the `data` parameter.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types.ts" name="BarChartStackedOptions" />
+
+# Donut Chart (/docs/charts-api/donutchart)
+
+# `donutchart` [#donutchart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types.ts" name="DonutChartOptions" />
+
+# Linechart (/docs/charts-api/linechart)
+
+# `linechart` [#linechart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types.ts" name="LineChartOptions" />
+
+# Pie Chart (/docs/charts-api/piechart)
+
+# `piechart` [#piechart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types.ts" name="PieChartOptions" />
+
+# Guides (/docs/guides)
+
+<Cards>
+<Card title="Chart Classes" href="/docs/guides/chart-classes" />
+</Cards>
+
+# Charts Classes (/docs/guides/chart-classes)
+
+...
+
+# Labels Examples (/docs/guides/labels-examples)
+
+# Labels [#labels]
+
+Labels can add a lot to a chart, and as such there are a few options to customize them.
+
+## Basic Labels [#basic-labels]
+
+The simplest label type is just plaintext, supplied as an array to the `labels` option. This is seen in each chart example page.
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 100, 30],
+  labels: ['1st', '2nd', '3rd'], // [!code highlight]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"labels":["1st","2nd","3rd"]}} type="barchart" />
+</SideBySide>
+
+
+
+The same works for line charts:
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [
+    [50, 100, 40],
+    [10, 20, 5],
+    [90, 80, 70],
+  ],
+  labels: ['1st', '2nd', '3rd'], // [!code highlight]
+});
+```
+
+
+<StaticChart options={{"data":[[50,100,40],[10,20,5],[90,80,70]],"labels":["1st","2nd","3rd"]}} type="linechart" />
+</SideBySide>
+
+
+
+And barchartStacked:
+
+
+<SideBySide>
+```ts
+barchartStacked({
+  data: [
+    [50, 100, 30],
+    [20, 40, 10],
+    [10, 20, 5],
+  ],
+  labels: ['1st', '2nd', '3rd'], // [!code highlight]
+});
+```
+
+
+<StaticChart options={{"data":[[50,100,30],[20,40,10],[10,20,5]],"labels":["1st","2nd","3rd"]}} type="barchartStacked" />
+</SideBySide>
+
+
+
+## Label Styling [#label-styling]
+
+Labels can be styled with the `labelClass` option, which accepts a string that will be added to each resulting `<text>` element.
+
+And with that you can use CSS to add any styling you want!
+
+
+<Callout type="info">
+Note that these are SVG elements, so CSS properties that don't apply to SVG elements won't work here!
+
+For example, `color` won't work, but `fill` will. Here's a helpful resource on [CSS & SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/SVG_and_CSS)
+</Callout>
+
+
+
+```ts tab="TS"
+barchart({
+  data: [50, 100, 30],
+  labels: ['1st', '2nd', '3rd'],
+  labelClass: 'my-bar-labels', // [!code ++]
+});
+```
+
+```css tab="CSS"
+.my-bar-labels {
+  fill: red;
+}
+```
+
+![A barchart with red labels](/imgs/examples/labels/ex4.svg)
+
+## Data Labels [#data-labels]
+
+But what if you just want datalabels? No problem! There's two options for this:
+
+- `dataLabels: 'literal' // or 'percentage'` - This will use the data values as labels placed on each bar/point
+- or you can pass an array of the numbers you want as labels to `labels`
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 100, 30],
+  dataLabels: 'literal', // [!code highlight]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"dataLabels":"literal"}} type="barchart" />
+</SideBySide>
+
+
+
+The "percentage" option will calculate the percentage of each bar relative to the total of all bars, and display that instead:
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 100, 30],
+  dataLabels: 'percentage', // [!code highlight]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"dataLabels":"percentage"}} type="barchart" />
+</SideBySide>
+
+
+
+You can also use datalabels along with normal labels:
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 100, 30],
+  dataLabels: 'percentage',
+  labels: ['A', 'B', 'C'], // [!code highlight]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"dataLabels":"percentage","labels":["A","B","C"]}} type="barchart" />
+</SideBySide>
+
+
+
+## Image Labels [#image-labels]
+
+Image labels are also supported! To use them, you can pass an array of objects to the `imageLabels` argument, which accepts the following properties:
+
+```ts
+type ImageLabel = {
+  href: string;
+  alt: string;
+  topText?: string;
+  bottomText?: string;
+  height?: number;
+  width?: number;
+};
+```
+
+Let's see an example:
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 100, 30],
+  imageLabels: [
+    {
+      href: '/imgs/misc/test.jpg',
+      alt: 'Skull',
+      height: 25,
+      width: 25,
+    },
+    {
+      href: '/imgs/misc/test.jpg',
+      alt: 'Skull',
+      height: 25,
+      width: 25,
+    },
+    {
+      href: '/imgs/misc/test.jpg',
+      alt: 'Skull',
+      height: 25,
+      width: 25,
+    },
+  ],
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"imageLabels":[{"href":"/imgs/misc/test.jpg","alt":"Skull","height":25,"width":25},{"href":"/imgs/misc/test.jpg","alt":"Skull","height":25,"width":25},{"href":"/imgs/misc/test.jpg","alt":"Skull","height":25,"width":25}]}} type="barchart" />
+</SideBySide>
+
+
+
+You can also add text above or below the image with the `topText` and `bottomText` properties:
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [
+    [50, 50, 50, 40],
+    [80, 20, 10, 105],
+    [220, 240, 260, 280],
+  ],
+  imageLabels: [
+    {
+      href: '/imgs/misc/test.jpg',
+      alt: 'Skull',
+      height: 25,
+      width: 25,
+      topText: 'Top',
+    },
+    {
+      href: '/imgs/misc/test.jpg',
+      alt: 'Skull',
+      height: 25,
+      width: 25,
+      bottomText: 'Bottom',
+    },
+    {
+      href: '/imgs/misc/test.jpg',
+      alt: 'Skull',
+      height: 25,
+      width: 25,
+      topText: 'Top',
+      bottomText: 'Bottom',
+    },
+  ],
+});
+```
+
+
+<StaticChart options={{"data":[[50,50,50,40],[80,20,10,105],[220,240,260,280]],"imageLabels":[{"href":"/imgs/misc/test.jpg","alt":"Skull","height":25,"width":25,"topText":"Top"},{"href":"/imgs/misc/test.jpg","alt":"Skull","height":25,"width":25,"bottomText":"Bottom"},{"href":"/imgs/misc/test.jpg","alt":"Skull","height":25,"width":25,"topText":"Top","bottomText":"Bottom"}]}} type="linechart" />
+</SideBySide>
+
+
+
+## Class & Styling Options [#class--styling-options]
+
+To see available class names for styling check out the various API pages for each chart type:
+
+- [BarCharts](../charts-api/barchart)
+- [LineCharts](../charts-api/linechart)
+- [Stacked BarCharts](../charts-api/barchartstacked)
+
+# Vanilla Charts Examples (/docs/vanilla-examples)
+
+<Cards>
+<Card title="Bar Chart" href="/docs/vanilla-examples/barchart-examples" />
+
+
+
+<Card title="Bar Chart Stacked" href="/docs/vanilla-examples/barchartstacked-examples" />
+
+
+
+<Card title="Line Chart" href="/docs/vanilla-examples/linechart-examples" />
+
+
+
+<Card title="Labels" href="/docs/vanilla-examples/labels-examples" />
+</Cards>
+
+# AsciiBarchart Examples (/docs/vanilla-examples/ascii-barchart-examples)
+
+# `asciiBarchart` [#asciibarchart]
+
+
+Coming soon!
+
+# Barchart Examples (/docs/vanilla-examples/barchart-examples)
+
+# `barchart` [#barchart]
+
+Loads of examples!
+
+Just a reminder that `barchart` returns an SVG, so to use the output you'll want to add it to the DOM however your framework of choice handles it.
+
+
+<SideBySide>
+```ts
+const myChart = barchart({
+  data: [50, 100, 30],
+});
+
+document.body.setHTML(myChart);
+```
+
+
+<StaticChart options={{"data":[50,100,30]}} type="barchart" />
+</SideBySide>
+
+
+
+## From Quick Start [#from-quick-start]
+
+The most basic possible usage:
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 100, 30],
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30]}} type="barchart" />
+</SideBySide>
+
+
+
+Adding some labels:
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 100, 30],
+  labels: ['1st', '2nd', '3rd'], // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"labels":["1st","2nd","3rd"]}} type="barchart" />
+</SideBySide>
+
+
+
+And let's place it on the top:
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 100, 30],
+  labels: ['1st', '2nd', '3rd'],
+  placement: 'top', // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"labels":["1st","2nd","3rd"],"placement":"top"}} type="barchart" />
+</SideBySide>
+
+
+
+## Larger Data Values [#larger-data-values]
+
+If one bar is far larger than the others, the resulting zoomed out to fit the largest bar, showing a sense of scale.
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 1000, 100], // [!code highlight]
+  placement: 'left',
+});
+```
+
+
+<StaticChart options={{"data":[50,1000,100],"placement":"left"}} type="barchart" />
+</SideBySide>
+
+
+
+Placed on the top:
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [50, 1000, 100],
+  placement: 'top',
+});
+```
+
+
+<StaticChart options={{"data":[50,1000,100],"placement":"top"}} type="barchart" />
+</SideBySide>
+
+
+
+## Coloring [#coloring]
+
+Adding colors is straightforward too!
+
+### Basic Coloring [#basic-coloring]
+
+Below only `2` colors are provided, but `3` datapoints are given. When there are less colors than datapoints, the colors will alternate for the remaining datapoints.
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [100, 50, 100],
+  placement: 'top',
+  colors: ['#ff00ff', '#00ffff'], // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[100,50,100],"placement":"top","colors":["#ff00ff","#00ffff"]}} type="barchart" />
+</SideBySide>
+
+
+
+### Gradients [#gradients]
+
+Providing a few colors in the `gradientColors` array will result in each bar getting a linear gradient with evenly spaced stops based on the number of colors given.
+
+In the below example I've set the resulting SVG's height & width to be the same as datapoints to show the colored bars.
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [100, 100, 100],
+  placement: 'left',
+  gradientColors: ['#ff00ff', '#00ffff'], // [!code ++]
+  gradientDirection: 'left-to-right', // the default is 'left-to-right'
+  width: 110,
+  height: 110,
+});
+```
+
+
+<StaticChart options={{"data":[100,100,100],"placement":"left","gradientColors":["#ff00ff","#00ffff"],"gradientDirection":"left-to-right","width":110,"height":110}} type="barchart" />
+</SideBySide>
+
+
+
+The linear gradient that's created automatically spreads the color stops evenly, from the start of the array of colors to the end. So giving it two colors like above results in stops like so:
+
+```
+magenta           cyan
+0%                100%
+<------------------->
+```
+
+The nice thing is that any valid CSS color should work, here's an example using `oklch` instead:
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [100, 50, 100],
+  placement: 'top',
+  gradientColors: [
+    'oklch(0.7017 0.3225 328.36)', // [!code highlight]
+    'oklch(0.9054 0.15455 194.769)', // [!code highlight]
+  ],
+  gradientDirection: 'top-to-bottom', // [!code word:'top-to-bottom']
+});
+```
+
+
+<StaticChart options={{"data":[100,50,100],"placement":"top","gradientColors":["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"],"gradientDirection":"top-to-bottom"}} type="barchart" />
+</SideBySide>
+
+
+
+And another thing I added that I think is pretty cool is having a continuous gradient that's created with a bit of masking!
+
+To do this the `gradientMode` should be `"continuos"` & the `gradientDirection` can be whatever way you want it, here I've set it to match the top-side bar placement.
+
+
+<SideBySide>
+```ts
+barchart({
+  data: [250, 50, 100, 150, 100],
+  placement: 'top',
+  gradientColors: [
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ],
+  gradientDirection: 'top-to-bottom',
+  gradientMode: 'continuous', // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[250,50,100,150,100],"placement":"top","gradientColors":["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"],"gradientDirection":"top-to-bottom","gradientMode":"continuous"}} type="barchart" />
+</SideBySide>
+
+
+
+## Animation [#animation]
+
+Because JGMC outputs SVG strings that you can instantly turn into a valid SVG element, they can be animated! The <u className="text-purple-500 font-bold">caveat</u> is that to animate the individual bars, depending on what sort of animation you want to do, you'll need to change the `transform-origin` for bars after the charts created based on which side they're on. Which sounds more complicated than it is!
+
+### Animejs [#animejs]
+
+Let's look at an example, where to have the bars 'grow in' we'll need to do exactly that. I'll use my animation engine lib of choice - <Link to="https://animejs.com/documentation/getting-started"> animejs </Link>!
+
+```ts tab="script.ts" lineNumbers
+import { animate, utils } from 'animejs';
+import { barchart } from '@jgmc/vanilla';
+
+const growBars = () => {
+  utils.set('.el-bar', {
+    transformOrigin: 'left center',
+    scaleX: 0,
+  });
+
+  animate('.el-bar', {
+    scaleX: 1,
+    duration: 2000,
+    ease: 'linear',
+  });
+};
+
+export default function BasicChart() {
+  const basic = barchart({
+    data: [50, 100, 30],
+    barClass: 'el-bar',
+    placement: 'left',
+  });
+
+  setTimeout(() => {
+    growBars();
+  }, 100);
+  return basic;
+}
+```
+
+```ts tab="main.ts" lineNumbers
+// main.ts
+import BasicChart from './script';
+import './style.css';
+
+const app = document.querySelector<HTMLDivElement>('#app')!;
+const addMyChart = BasicChart();
+app.appendChild(addMyChart);
+```
+
+Results in:
+
+<iframe
+  height="400"
+  width="400"
+  src="/example-pages/barchart-animejs/index.html"></iframe>
+
+#### Breakdown [#breakdown]
+
+`main.ts` is just appending the chart to the page.
+
+`script.ts` does a few things, here's a commented version of it:
+
+```ts tab="script.ts" lineNumbers
+// imports omitted
+
+// Helper function that does the "setup" and then calls the animation itself
+const growBars = () => {
+  /*
+  animejs provide some nice utilities for manipulating the DOM in this kind of way, which I'm using here to set some of the above mentioned properties before the animating begins
+
+  Breakdown:
+    1. I'm targeting ".el-bar" as animejs allows for class selectors (among others) as the target.
+    2. Because I've set the bars to be on the left down below, the `transform-origin` for the bars needs to moved to the left of each bar.
+    3. Setting the scaleX to 0 as a 'starting point' of what will be changing
+  */
+  utils.set('.el-bar', {
+    transformOrigin: 'left center', // [!code highlight]
+    scaleX: 0,
+  });
+
+  // Similar to above but this is the actual animation call itself
+  animate('.el-bar', {
+    scaleX: 1,
+    duration: 2000,
+    ease: 'linear',
+  });
+};
+
+export default function BasicChart() {
+  // Notice the `barClass` option!
+  const basic = barchart({
+    data: [50, 100, 30],
+    barClass: 'el-bar', // [!code highlight]
+    placement: 'left',
+  });
+
+  // This is justDelay the animation until after the element actually exists in the page.
+  // It could be a mutationObserver, or intersectionObserver, or some other method of calling `growBars` after the SVG is in the page.
+  setTimeout(() => {
+    growBars();
+  }, 100);
+  return basic;
+}
+```
+
+
+<Callout title="Flicker" type="warn">
+You may have noticed that there's a bit of a 'flicker' above - this is a known issue. It happens because the order of things as it currently stands, which goes something like:
+
+- Page loads
+- Chart created, added to page
+  - At this point it looks normal with all bars full-width
+- `100ms` after, `scaleX` set to `0` so now the bars are suddenly gone, causing a flicker
+
+The fix here is simple, and coming soon. I will add a `barStyle` option which will allow you to set inline styles for each bar, which'll get tacked onto them - avoiding the flicker.
+</Callout>
+
+
+
+All that being said, the `transform-origin` is only relevant when you're moving the bars in some way, something like `opacity` or `fill` wouldn't require that at all.
+
+#### `transformOrigin` guide [#transformorigin-guide]
+
+Regardless, here's a table & visual guide for all placement options!
+
+| placement | `transformOrigin` keywords |
+| --------- | -------------------------- |
+| "top"     | "top center"               |
+| "right"   | "right center"             |
+| "bottom"  | "bottom center"            |
+| "left"    | "left center"              |
+
+![A visual guide of the above table](/imgs/examples/barchart/visual-guide.png)
+
+## Try It Out! [#try-it-out]
+
+
+<LiveChart initialCode="\nimport { barchart } from \"@jgmc/vanilla\";\n\nconst svgString = barchart({ data: [10, 50, 30] });\ndocument.addEventListener('DOMContentLoaded', () => {\ndocument.getElementById(\"app\").innerHTML = svgString;\n});\n" />
+
+# Barchartstacked Examples (/docs/vanilla-examples/barchartstacked-examples)
+
+# `barchartStacked` [#barchartstacked]
+
+Time for some stacking!
+
+Fully in-chart labelling yet to be fully settled on.
+
+## Basic Examples [#basic-examples]
+
+Simple usage for simple results
+
+### Minimal Example [#minimal-example]
+
+
+<SideBySide>
+```ts
+const myStackedChart = barchartStacked({
+  data: [
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ],
+});
+
+document.body.appendChild(myStackedChart);
+```
+
+
+<StaticChart options={{"data":[[50,100,30],[10,10,10],[100,150,50]]}} type="barchartStacked" />
+</SideBySide>
+
+
+
+### Imbalanced Datasets [#imbalanced-datasets]
+
+The data sets don't need to match up in size, here the middle bar only has one datapoint:
+
+
+<SideBySide>
+```ts
+barchartStacked({
+  data: [[50, 100, 30], [100], [100, 150, 50]],
+});
+```
+
+
+<StaticChart options={{"data":[[50,100,30],[100],[100,150,50]]}} type="barchartStacked" />
+</SideBySide>
+
+
+
+### With Labels [#with-labels]
+
+
+<SideBySide>
+```ts
+barchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  labels: ['foo', 'bar', 'baz'],
+});
+```
+
+
+<StaticChart options={{"data":[[50,100,30],[100,15,30],[100,50,50]],"labels":["foo","bar","baz"]}} type="barchartStacked" />
+</SideBySide>
+
+
+
+## Coloring [#coloring]
+
+Coloring stacked barcharts is just as simple as normal barcharts.
+
+### Alternating Colors [#alternating-colors]
+
+Colors are used in a continuos manner (1-2-3-1-2-3 etc) so you can provide as few or as many colors as you'd like.
+
+
+<SideBySide>
+```ts
+barchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ], //     cyan      magenta     red
+  colors: ['#ff00ff', '#00ffff', '#dd0547'],
+});
+```
+
+
+<StaticChart options={{"data":[[50,100,30],[100,15,30],[100,50,50]],"colors":["#ff00ff","#00ffff","#dd0547"]}} type="barchartStacked" />
+</SideBySide>
+
+
+
+### Gradients [#gradients]
+
+Gradients also work the same:
+
+
+<SideBySide>
+```ts
+barchartStacked({
+  data: [
+    [50, 100, 130],
+    [100, 100, 50],
+    [100, 50, 100],
+  ],
+  gradientColors: ['#ff00ff', '#00ffff', '#dd0547'],
+  gradientDirection: 'top-to-bottom',
+});
+```
+
+
+<StaticChart options={{"data":[[50,100,130],[100,100,50],[100,50,100]],"gradientColors":["#ff00ff","#00ffff","#dd0547"],"gradientDirection":"top-to-bottom"}} type="barchartStacked" />
+</SideBySide>
+
+
+
+Though you'll want to be mindful of the gradient's <u className="text-purple-500 font-bold">gradientDirection</u> parameter as all segments receive the same gradient, so if it's going in the same direction as the bars longer side it will look like one continuous bar instead of segmented:
+
+![A stacked bar chart containing three bars: the first bar has segments of 50, 100, and 30; the second has segments of 100, 15, and 30; and the third bar has segments of 100, 50, and 50. Additionally each segment of the stacked bar chart is colored, with each getting a linear gradient of magenta, cyan, and red. Though in this case the gradient is making each bar indistinguishable from the others.](/imgs/examples/barchartstacked/ex_tbcs4_gradient_bad.svg)
+
+Continuous gradients also work, though this makes it almost impossible to tell the segments apart. Though <u>this can be mitigated with CSS!</u>
+
+![A stacked bar chart containing three bars: the first bar has segments of 50, 100, and 30; the second has segments of 100, 15, and 30; and the third bar has segments of 100, 50, and 50. Additionally each segment of the stacked bar chart is colored via a continuos linear gradient that spans the entirety of the containing element, making the top segments magenta & bottom segments red.](/imgs/examples/barchartstacked/ex_tbcs5_continuousgradient.svg)
+
+```ts tab="ts"
+barchartStacked({
+  data: [
+    [50, 100, 130],
+    [100, 100, 50],
+    [100, 50, 100],
+  ],
+  gradientColors: ['#ff00ff', '#00ffff', '#dd0547'],
+  gradientDirection: 'top-to-bottom',
+  gradientMode: 'continuous',
+  barClass: 'mybars',
+});
+```
+
+```css tab="css"
+.mybars {
+  stroke: white;
+  stroke-width: 3px;
+}
+```
+
+![A stacked bar chart containing three bars: the first bar has segments of 50, 100, and 30; the second has segments of 100, 15, and 30; and the third bar has segments of 100, 50, and 50. Additionally each segment of the stacked bar chart is colored via a continuos linear gradient that spans the entirety of the containing element, making the top segments magenta & bottom segments red, and due to the CSS each segment has a white outline](/imgs/examples/barchartstacked/ex_tbcs5_continuousgradient_stroke.svg)
+
+Of course that's not the only way of using CSS to differentiate the segments:
+
+```css tab="css"
+.mybars:nth-child(even) {
+  opacity: 0.5;
+}
+```
+
+![A stacked bar chart containing three bars: the first bar has segments of 50, 100, and 30; the second has segments of 100, 15, and 30; and the third bar has segments of 100, 50, and 50. Additionally each segment of the stacked bar chart is colored via a continuos linear gradient that spans the entirety of the containing element, making the top segments magenta & bottom segments red, and due to the CSS every other segment is darker](/imgs/examples/barchartstacked/ex_tbcs5_continuous_opacity.png)
+
+## Animation [#animation]
+
+To be filled in, though the idea would be the same as barcharts - except you'd need to stagger the animation & delay it so that they play in sequence per-segment. Unless you want each bar appearing at once then it's identical.
+
+# Donutchart Examples (/docs/vanilla-examples/donutchart-examples)
+
+# `donutchart` [#donutchart]
+
+```ts
+const myChart = donutchart({
+  data: [50, 100, 30],
+});
+
+document.body.appendChild(myChart);
+```
+
+Just a reminder that `piechart` returns an SVG, so you'll want to add it to the DOM.
+
+## Quick Start [#quick-start]
+
+The most basic possible usage:
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+});
+```
+
+<div className="text-xs text-italic">
+   
+  colors are given to make the slices visible, but are not required, though
+  without color or stroke colors you'll likely end up with just a circle
+  visually! 
+</div>
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"]}} type="donutchart" />
+</SideBySide>
+
+
+
+Of course it works with different data points too:
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [300, 300, 300, 300],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00', '#d4453a'],
+});
+```
+
+
+<StaticChart options={{"data":[300,300,300,300],"fillColors":["#00ffff","#ff00ff","#ffff00","#d4453a"]}} type="donutchart" />
+</SideBySide>
+
+
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [50, 50],
+  fillColors: ['#00ffff', '#ff00ff'],
+});
+```
+
+
+<StaticChart options={{"data":[50,50],"fillColors":["#00ffff","#ff00ff"]}} type="donutchart" />
+</SideBySide>
+
+
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [400, 100, 300, 70, 130],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00', '#d4453a', '#3e9503'],
+});
+```
+
+
+<StaticChart options={{"data":[400,100,300,70,130],"fillColors":["#00ffff","#ff00ff","#ffff00","#d4453a","#3e9503"]}} type="donutchart" />
+</SideBySide>
+
+
+
+## Label Options [#label-options]
+
+You can use any string for the `labels` option, and they will be placed in the center of each donut slice.
+
+Coloring is done via `labelColors`, which takes an array of colors that correspond to the labels. If not provided, the labels will default to white.
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  labels: ['Cyan', 'Magenta', 'Yellow'], // [!code ++]
+  labelColors: ['#000000'], // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"labels":["Cyan","Magenta","Yellow"],"labelColors":["#000000"]}} type="donutchart" />
+</SideBySide>
+
+
+
+### Data Labels [#data-labels]
+
+Or you can use the `dataLabels` option to show the data values instead of custom labels:
+
+<div className="text-xs text-italic">
+   
+  `labelColors` also is used to color `dataLabels`. 
+</div>
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  dataLabels: 'literal', // [!code ++]
+  labelColors: ['#000000'],
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"dataLabels":"literal","labelColors":["#000000"]}} type="donutchart" />
+</SideBySide>
+
+
+
+The `dataLabels` option also accept `"percentage"`:
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  // [!code word:percentage]
+  dataLabels: 'percentage',
+  labelColors: ['#000000'],
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"dataLabels":"percentage","labelColors":["#000000"]}} type="donutchart" />
+</SideBySide>
+
+
+
+### Center Label [#center-label]
+
+The `centerLabel` option allows you to place a label in the center of the donut chart, which can be used to show a title or other value.
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  centerLabel: 'A center label', // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"centerLabel":"A center label"}} type="donutchart" />
+</SideBySide>
+
+
+
+If you set the `centerLabel` option to `"sum"` the center label will show the sum of the data values:
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  // [!code word:sum]
+  centerLabel: 'sum',
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"centerLabel":"sum"}} type="donutchart" />
+</SideBySide>
+
+
+
+**Adjusting center label styles**
+
+There are a couple options that allow for adjustment of common title text styles for the center label.
+
+- `centerLabelFontSize`
+  - defaults to `32`
+- `centerLabelFontWeight`
+  - defaults to `bold`
+- `centerLabelFontFamily`
+  - defaults to `monospace`
+
+The `centerLabel` will also get a class applied by default that you can use to override the default styling - `"tmc-pie-center-label"`.
+
+You can also use the `centerLabelClass` option to add your own class to the center label `<text>` element.
+
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  centerLabel: 'A center label', // [!code ++]
+  classes: {
+    centerLabelClass: 'my-center-label', // [!code ++]
+  },
+});
+```
+
+## Styling [#styling]
+
+While styling many options is easily achievable with CSS, there are various styling options available for quick & easy use.
+
+### Size & Spacing [#size--spacing]
+
+The `size` option will change the size of the chart. By default the `size` is `300` which creates a `300px` square, note that all donut charts are squares!
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  size: 50, // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"size":50}} type="donutchart" />
+</SideBySide>
+
+
+
+You can also change the `padding` which is the interior spacing from the SVG edges to the donut chart itself.
+
+Note that currently `padding` is used uniformly on all sides.
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  padding: 50, // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"padding":50}} type="donutchart" />
+</SideBySide>
+
+
+
+### Coloring [#coloring]
+
+While `fillColors` is the way to color each slice, you can also set `strokeColors`, and `strokeWidths` to customize the stroke of each slice.
+
+If you want them all to be uniform, simply provide a single value for each option.
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  strokeColors: ['#ffffff'],
+  strokeWidths: [5],
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"strokeColors":["#ffffff"],"strokeWidths":[5]}} type="donutchart" />
+</SideBySide>
+
+
+
+Additionally, just like other chart types, gradient fills are supported!
+
+
+<SideBySide>
+```ts
+donutchart({
+  data: [30, 30, 30],
+  gradientColors: ['#ff00ff', '#00ffff'],
+  gradientDirection: 'left-to-right', // [!code ++]
+  gradientMode: 'continuous', // [!code ++]
+  strokeColors: ['#ffffff'],
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"gradientColors":["#ff00ff","#00ffff"],"gradientDirection":"left-to-right","gradientMode":"continuous","strokeColors":["#ffffff"]}} type="donutchart" />
+</SideBySide>
+
+# Linechart Examples (/docs/vanilla-examples/linechart-examples)
+
+# `linechart` [#linechart]
+
+Loads of examples!
+
+## Basic Examples [#basic-examples]
+
+Simple usage for some simple line charts.
+
+### Basic As It Gets [#basic-as-it-gets]
+
+
+<SideBySide>
+```ts
+const myLineChart = linechart({
+  data: [50, 100, 30],
+});
+
+document.body.appendChild(myLineChart);
+```
+
+
+<StaticChart options={{"data":[50,100,30]}} type="linechart" />
+</SideBySide>
+
+
+
+### More Data [#more-data]
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [10, 20, 10, 20, 10, 20, 50, 100],
+});
+```
+
+
+<StaticChart options={{"data":[10,20,10,20,10,20,50,100]}} type="linechart" />
+</SideBySide>
+
+
+
+### Full-Width Line [#full-width-line]
+
+While not obvious here, lines by default will not reach the bounds of their container, this behavior can be changed with the `fullWidthLine` option.
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [10, 20, 10, 20, 10, 20, 50, 100],
+  fullWidthLine: true, // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[10,20,10,20,10,20,50,100],"fullWidthLine":true}} type="linechart" />
+</SideBySide>
+
+
+
+## Styling [#styling]
+
+Line charts have a few different styling parameters available.
+
+### Basic Coloring [#basic-coloring]
+
+The `colors` parameter allows for coloring lines, a single string or array of color strings are accepted.
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [50, 100, 30],
+  colors: 'red', // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"colors":"red"}} type="linechart" />
+</SideBySide>
+
+
+
+### Thicker Line [#thicker-line]
+
+The line's thickness is also adjustable!
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [50, 100, 30],
+  colors: 'red',
+  thickness: 10, // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"colors":"red","thickness":10}} type="linechart" />
+</SideBySide>
+
+
+
+### Smooth Line [#smooth-line]
+
+Making the line smooth is also simple, just set `lineType` to `"smooth"`! For now though the smoothness amount isn't tweakable, but it will be.
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [50, 100, 30],
+  colors: 'red',
+  thickness: 10,
+  lineType: 'smooth', // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"colors":"red","thickness":10,"lineType":"smooth"}} type="linechart" />
+</SideBySide>
+
+
+
+### Gradients [#gradients]
+
+Gradients, get your gradients!
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [50, 100, 30],
+  thickness: 10,
+  lineType: 'smooth',
+  gradientColors: ['#ff00ff', '#00ffff'], // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"thickness":10,"lineType":"smooth","gradientColors":["#ff00ff","#00ffff"]}} type="linechart" />
+</SideBySide>
+
+
+
+Let's have the gradient go from top to bottom instead.
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [50, 100, 30],
+  thickness: 10,
+  lineType: 'smooth',
+  gradientColors: ['#ff00ff', '#00ffff'],
+  gradientDirection: 'top-to-bottom', // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[50,100,30],"thickness":10,"lineType":"smooth","gradientColors":["#ff00ff","#00ffff"],"gradientDirection":"top-to-bottom"}} type="linechart" />
+</SideBySide>
+
+
+
+## Extras [#extras]
+
+There's a few more things you can do with `linechart`!
+
+### Multiple Lines [#multiple-lines]
+
+You can also have <span className="text-purple-500 italic">multiple</span> lines! Instead of passing a single array of numbers, you can pass an array of numerical arrays, and each will become it's own line!
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [
+    [50, 100, 30], // Line 1 [!code ++]
+    [3, 15, 110], // Line 2 [!code ++]
+  ],
+  thickness: 3,
+  gradientColors: ['#ff00ff', '#00ffff'],
+  gradientDirection: 'top-to-bottom',
+});
+```
+
+
+<StaticChart options={{"data":[[50,100,30],[3,15,110]],"thickness":3,"gradientColors":["#ff00ff","#00ffff"],"gradientDirection":"top-to-bottom"}} type="linechart" />
+</SideBySide>
+
+
+
+You can also pass various options as an array as well, which will target the corresponding line!
+Check out the `linechart` <Link to="/docs/charts-api/linechart">API page</Link> for supported options, anything that has a type of `T | T[]` (as in, the type, or an array of that type) can be used in this way.
+
+
+<SideBySide>
+```ts
+linechart({
+  data: [
+    [50, 100, 30], // Line 1
+    [3, 15, 110], // Line 2
+  ],
+  thickness: [3, 10], // [!code highlight]
+  gradientColors: ['#ff00ff', '#00ffff'],
+  gradientDirection: 'top-to-bottom',
+});
+```
+
+
+<StaticChart options={{"data":[[50,100,30],[3,15,110]],"thickness":[3,10],"gradientColors":["#ff00ff","#00ffff"],"gradientDirection":"top-to-bottom"}} type="linechart" />
+</SideBySide>
+
+
+
+## Animation [#animation]
+
+Paths are capable of some really cool animations!
+
+### Animejs [#animejs]
+
+Once again using my animation tool of choice, <Link to="https://animejs.com/documentation/svg/createdrawable">animejs</Link>! Here's a full example.
+
+```ts tab="script.ts" lineNumbers
+import { animate, svg } from 'animejs';
+import { linechart } from '@jgmc/vanilla';
+
+const drawLine = () => {
+  animate(svg.createDrawable('.da-line'), {
+    draw: ['0 0', '0 1', '1 1'],
+    ease: 'inOutCubic',
+    duration: 2000,
+    loop: true,
+  });
+};
+
+export default function myLineChart() {
+  const basic = linechart({
+    data: [10, 20, 10, 20, 10, 20, 50, 100],
+    thickness: 10,
+    gradientColors: ['#ff00ff', '#00ffff'],
+    gradientDirection: 'top-to-bottom',
+    lineClass: 'da-line',
+  });
+
+  setTimeout(() => {
+    drawLine();
+  }, 100);
+
+  return basic;
+}
+```
+
+```ts tab="main.ts" lineNumbers
+import myLineChart from './script';
+import './style.css';
+
+const app = document.querySelector<HTMLDivElement>('#app')!;
+
+app.appendChild(myLineChart());
+```
+
+Results in:
+
+<iframe
+  height="400"
+  width="400"
+  src="/example-pages/linechart-animejs-ex1/index.html"></iframe>
+
+While making the above example I got an idea! I bet with a couple tweaks this could be used to make a cool little visual, data aside!
+
+<iframe
+  height="400"
+  width="500"
+  src="/example-pages/linechart-animejs-ex2/index.html"></iframe>
+
+And the code:
+
+```ts lineNumbers
+import { animate, stagger, svg } from 'animejs';
+import { linechart } from '@jgmc/vanilla';
+
+const drawLine = () => {
+  animate(svg.createDrawable('.da-line'), {
+    draw: ['0 0', '0 1', '1 1'],
+    ease: 'linear', // [!code highlight]
+    duration: 1000, // faster! [!code highlight]
+    delay: stagger(1000), // A staggered delay, so the targets are affected one after another instead of all at once [!code highlight]
+    loop: true,
+  });
+};
+
+export default function myLineChart() {
+  const basic = linechart({
+    data: [
+      [10, 20, 10, 20, 10, 20, 50, 90], // Two lines, that are basically opposites [!code highlight]
+      [90, 80, 90, 80, 90, 80, 50, 10], //  [!code highlight]
+    ],
+    fullWidthLine: true, // reach the end of the parent SVG [!code highlight]
+    thickness: 10,
+    gradientColors: ['#ff00ff', '#00ffff'],
+    lineClass: 'da-line',
+    width: 500,
+  });
+
+  setTimeout(() => {
+    drawLine();
+  }, 100);
+
+  return basic;
+}
+```
+
+# Piechart Examples (/docs/vanilla-examples/piechart-examples)
+
+# `piechart` [#piechart]
+
+```ts
+const myChart = piechart({
+  data: [30, 30, 30],
+});
+
+document.body.appendChild(myChart);
+```
+
+Just a reminder that `piechart` returns an SVG, so you'll want to add it to the DOM.
+
+## Quick Start [#quick-start]
+
+The most basic possible usage:
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+});
+```
+
+<div className="text-xs text-italic">
+   
+  colors are given to make the slices visible, but are not required, though
+  without color or stroke colors you'll likely end up with just a circle
+  visually! 
+</div>
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"]}} type="piechart" />
+</SideBySide>
+
+
+
+Of course it works with different data points too:
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [300, 300, 300, 300],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00', '#d4453a'],
+});
+```
+
+
+<StaticChart options={{"data":[300,300,300,300],"fillColors":["#00ffff","#ff00ff","#ffff00","#d4453a"]}} type="piechart" />
+</SideBySide>
+
+
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [50, 50],
+  fillColors: ['#00ffff', '#ff00ff'],
+});
+```
+
+
+<StaticChart options={{"data":[50,50],"fillColors":["#00ffff","#ff00ff"]}} type="piechart" />
+</SideBySide>
+
+
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [400, 100, 300, 70, 130],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00', '#d4453a', '#3e9503'],
+});
+```
+
+
+<StaticChart options={{"data":[400,100,300,70,130],"fillColors":["#00ffff","#ff00ff","#ffff00","#d4453a","#3e9503"]}} type="piechart" />
+</SideBySide>
+
+
+
+## Label Options [#label-options]
+
+You can use any string for the `labels` option, and they will be placed in the center of each pie slice.
+
+Coloring is done via `labelColors`, which takes an array of colors that correspond to the labels. If not provided, the labels will default to white.
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  labels: ['Cyan', 'Magenta', 'Yellow'], // [!code ++]
+  labelColors: ['#000000'], // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"labels":["Cyan","Magenta","Yellow"],"labelColors":["#000000"]}} type="piechart" />
+</SideBySide>
+
+
+
+### Data Labels [#data-labels]
+
+Or you can use the `dataLabels` option to show the data values instead of custom labels:
+
+<div className="text-xs text-italic">
+   
+  `labelColors` also is used to color `dataLabels`. 
+</div>
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  dataLabels: 'literal', // [!code ++]
+  labelColors: ['#000000'],
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"dataLabels":"literal","labelColors":["#000000"]}} type="piechart" />
+</SideBySide>
+
+
+
+The `dataLabels` option also accept `"percentage"`:
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  // [!code word:percentage]
+  dataLabels: 'percentage',
+  labelColors: ['#000000'],
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"dataLabels":"percentage","labelColors":["#000000"]}} type="piechart" />
+</SideBySide>
+
+
+
+### Center Label [#center-label]
+
+The `centerLabel` option allows you to place a label in the center of the pie chart, which can be used to show a title or other value.
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  centerLabel: 'A center label', // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"centerLabel":"A center label"}} type="piechart" />
+</SideBySide>
+
+
+
+If you set the `centerLabel` option to `"sum"` the center label will show the sum of the data values:
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  // [!code word:sum]
+  centerLabel: 'sum',
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"centerLabel":"sum"}} type="piechart" />
+</SideBySide>
+
+
+
+**Adjusting center label styles**
+
+There are a couple options that allow for adjustment of common title text styles for the center label.
+
+- `centerLabelFontSize`
+  - defaults to `32`
+- `centerLabelFontWeight`
+  - defaults to `bold`
+- `centerLabelFontFamily`
+  - defaults to `monospace`
+
+The `centerLabel` will also get a class applied by default that you can use to override the default styling - `"tmc-pie-center-label"`.
+
+You can also use the `centerLabelClass` option to add your own class to the center label `<text>` element.
+
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  centerLabel: 'A center label', // [!code ++]
+  classes: {
+    centerLabelClass: 'my-center-label', // [!code ++]
+  },
+});
+```
+
+## Styling [#styling]
+
+While styling many options is easily achievable with CSS, there are various styling options available for quick & easy use.
+
+### Size & Spacing [#size--spacing]
+
+The `size` option will change the size of the chart. By default the `size` is `300` which creates a `300px` square, note that all pie charts are squares!
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  size: 50, // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"size":50}} type="piechart" />
+</SideBySide>
+
+
+
+You can also change the `padding` which is the interior spacing from the SVG edges to the pie chart itself.
+
+Note that currently `padding` is used uniformly on all sides.
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  padding: 50, // [!code ++]
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"padding":50}} type="piechart" />
+</SideBySide>
+
+
+
+### Coloring [#coloring]
+
+While `fillColors` is the way to color each slice, you can also set `strokeColors`, and `strokeWidths` to customize the stroke of each slice.
+
+If you want them all to be uniform, simply provide a single value for each option.
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  fillColors: ['#00ffff', '#ff00ff', '#ffff00'],
+  strokeColors: ['#ffffff'],
+  strokeWidths: [5],
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"fillColors":["#00ffff","#ff00ff","#ffff00"],"strokeColors":["#ffffff"],"strokeWidths":[5]}} type="piechart" />
+</SideBySide>
+
+
+
+Additionally, just like other chart types, gradient fills are supported!
+
+
+<SideBySide>
+```ts
+piechart({
+  data: [30, 30, 30],
+  gradientColors: ['#ff00ff', '#00ffff'],
+  gradientDirection: 'left-to-right', // [!code ++]
+  gradientMode: 'continuous', // [!code ++]
+  strokeColors: ['#ffffff'],
+});
+```
+
+
+<StaticChart options={{"data":[30,30,30],"gradientColors":["#ff00ff","#00ffff"],"gradientDirection":"left-to-right","gradientMode":"continuous","strokeColors":["#ffffff"]}} type="piechart" />
+</SideBySide>
+
+# React Charts Examples (/docs/react-examples)
+
+<Cards>
+<Card title="Bar Chart" href="/docs/react-examples/react-barchart-examples" />
+</Cards>
+
+# Barchart Examples (/docs/react-examples/react-barchart-examples)
+
+# `<BarChart />` [#barchart-]
+
+There are loads of ways to use the `<BarChart />` component.
+
+## Basic Usage [#basic-usage]
+
+
+<SideBySide>
+```tsx
+export const MyApp = () => {
+  return (
+    <>
+      <h2>My Chart</h2>
+      <BarChart data={[50, 100, 30]} />
+    </>
+  );
+};
+```
+
+
+<BarChart data={[50,100,30]} />
+</SideBySide>
+
+
+
+Let's add some labels:
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']} // [!code ++]
+/>
+```
+
+
+<BarChart data={[50,100,30]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+
+
+And place the chart on the right:
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  placement="right" // [!code ++]
+/>
+```
+
+
+<BarChart data={[50,100,30]} labels={["1st","2nd","3rd"]} placement="right" />
+</SideBySide>
+
+
+
+And let's make the output SVG smaller - half the default height & width:
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  placement="right"
+  height={150} // [!code ++]
+  width={150} // [!code ++]
+/>
+```
+
+
+<BarChart data={[50,100,30]} labels={["1st","2nd","3rd"]} placement="right" height={150} width={150} />
+</SideBySide>
+
+
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `fillColors` parameter allows filling of bar elements with corresponding indexes.
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fillColors={["cyan", "magenta", "cyan"]} // [!code ++]
+/>
+```
+
+
+<BarChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fillColors={["cyan","magenta","cyan"]} />
+</SideBySide>
+
+
+
+Colors will wrap if there are more bars than colors, which makes alternating colors trivial!
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]} // [!code highlight]
+/>
+```
+
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} />
+</SideBySide>
+
+
+
+### Stroke [#stroke]
+
+Of course the bar outlines can also be customized via `strokeColors` & `strokeWidths`, both also wrapping:
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+  strokeColors={["magenta", "cyan"]} // [!code ++]
+  strokeWidths={[3]} // [!code ++]
+/>
+```
+
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} strokeColors={["magenta","cyan"]} strokeWidths={[3]} />
+</SideBySide>
+
+
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[ // [!code ++]
+    'oklch(0.7017 0.3225 328.36)', // [!code ++]
+    'oklch(0.9054 0.15455 194.769)', // [!code ++]
+  ]} // [!code ++]
+  gradientDirection={'left-to-right'} // [!code ++]
+/>
+```
+
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'gray:33%', // [!code ++]
+    'yellow:33%', // [!code ++]
+    'yellow:66%', // [!code ++]
+    'gray:66%', // [!code ++]
+    'gray:100%', // [!code ++]
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+
+
+I've also added support for instead having a continuous shared gradient!
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous" // [!code ++]
+/>
+```
+
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+
+
+You can also manually tweak the width of each bar via `barWidth` if you'd like:
+
+
+<SideBySide>
+```tsx
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+  barWidth={3} // [!code ++]
+/>
+```
+
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" barWidth={3} />
+</SideBySide>
+
+# Barchartstacked Examples (/docs/react-examples/react-barchartstacked-examples)
+
+# `<BarChartStacked />` [#barchartstacked-]
+
+There are loads of ways to use the `<BarChartStacked />` component.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```tsx
+export const MyApp = () => {
+  return (
+    <>
+      <h2>My Chart</h2>
+      <BarChartStacked
+        data={[
+          [50, 100, 30],
+          [10, 10, 10],
+          [100, 150, 50],
+        ]}
+      />
+    </>
+  );
+};
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+  labels={['1st', '2nd', '3rd']} // [!code ++]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And place the chart on the right:
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+  labels={['1st', '2nd', '3rd']}
+  placement="right" // [!code ++]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} labels={["1st","2nd","3rd"]} placement="right" />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default height & width:
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+  labels={['1st', '2nd', '3rd']}
+  placement="right"
+  height={150} // [!code ++]
+  width={150} // [!code ++]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} labels={["1st","2nd","3rd"]} placement="right" height={150} width={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `fillColors` parameter allows filling of stacked bar elements with corresponding indexes.
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+  labels={['1st', '2nd', '3rd']}
+  fillColors={["cyan", "magenta", "cyan"]} // [!code ++]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} labels={["1st","2nd","3rd"]} fillColors={["cyan","magenta","cyan"]} />
+</SideBySide>
+
+Colors will wrap if there are more segments than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]} // [!code highlight]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the bar outlines can also be customized via `strokeColors` & `strokeWidths`, both also wrapping:
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+  strokeColors={["magenta", "cyan"]} // [!code ++]
+  strokeWidths={[3]} // [!code ++]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} strokeColors={["magenta","cyan"]} strokeWidths={[3]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[ // [!code ++]
+    'oklch(0.7017 0.3225 328.36)', // [!code ++]
+    'oklch(0.9054 0.15455 194.769)', // [!code ++]
+  ]} // [!code ++]
+  gradientDirection={'left-to-right'} // [!code ++]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'gray:33%', // [!code ++]
+    'yellow:33%', // [!code ++]
+    'yellow:66%', // [!code ++]
+    'gray:66%', // [!code ++]
+    'gray:100%', // [!code ++]
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous" // [!code ++]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+You can also manually tweak the width of each stacked bar via `barWidth` if you'd like:
+
+<SideBySide>
+```tsx
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+  barWidth={3} // [!code ++]
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" barWidth={3} />
+</SideBySide>
+
+# Donutchart Examples (/docs/react-examples/react-donutchart-examples)
+
+# `<DonutChart />` [#donutchart-]
+
+There are loads of ways to use the `<DonutChart />` component.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```tsx
+export const MyApp = () => {
+  return (
+    <>
+      <h2>My Chart</h2>
+      <DonutChart data={[50, 100, 30]} />
+    </>
+  );
+};
+```
+
+<DonutChart data={[50,100,30]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```tsx
+<DonutChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']} // [!code ++]
+/>
+```
+
+<DonutChart data={[50,100,30]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default size:
+
+<SideBySide>
+```tsx
+<DonutChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  size={150} // [!code ++]
+/>
+```
+
+<DonutChart data={[50,100,30]} labels={["1st","2nd","3rd"]} size={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `fillColors` parameter allows filling of donut slices with corresponding indexes.
+
+<SideBySide>
+```tsx
+<DonutChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fillColors={["cyan", "magenta", "cyan"]} // [!code ++]
+/>
+```
+
+<DonutChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fillColors={["cyan","magenta","cyan"]} />
+</SideBySide>
+
+Colors will wrap if there are more slices than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```tsx
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]} // [!code highlight]
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the slice outlines can also be customized via `strokeColors` & `strokeWidths`, both also wrapping:
+
+<SideBySide>
+```tsx
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+  strokeColors={["magenta", "cyan"]} // [!code ++]
+  strokeWidths={[3]} // [!code ++]
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} strokeColors={["magenta","cyan"]} strokeWidths={[3]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```tsx
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[ // [!code ++]
+    'oklch(0.7017 0.3225 328.36)', // [!code ++]
+    'oklch(0.9054 0.15455 194.769)', // [!code ++]
+  ]} // [!code ++]
+  gradientDirection={'left-to-right'} // [!code ++]
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```tsx
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'gray:33%', // [!code ++]
+    'yellow:33%', // [!code ++]
+    'yellow:66%', // [!code ++]
+    'gray:66%', // [!code ++]
+    'gray:100%', // [!code ++]
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```tsx
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous" // [!code ++]
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+# Linechart Examples (/docs/react-examples/react-linechart-examples)
+
+# `<LineChart />` [#linechart-]
+
+There are loads of ways to use the `<LineChart />` component.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```tsx
+export const MyApp = () => {
+  return (
+    <>
+      <h2>My Chart</h2>
+      <LineChart data={[50, 100, 30]} />
+    </>
+  );
+};
+```
+
+<LineChart data={[50,100,30]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']} // [!code ++]
+/>
+```
+
+<LineChart data={[50,100,30]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And make the line reach the edges of the chart:
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fullWidthLine={true} // [!code ++]
+/>
+```
+
+<LineChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fullWidthLine />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default height & width:
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fullWidthLine={true}
+  height={150} // [!code ++]
+  width={150} // [!code ++]
+/>
+```
+
+<LineChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fullWidthLine height={150} width={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `colors` parameter allows coloring of line elements with corresponding indexes.
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  colors="cyan" // [!code ++]
+/>
+```
+
+<LineChart data={[50,100,30]} labels={["1st","2nd","3rd"]} colors="cyan" />
+</SideBySide>
+
+Colors will wrap if there are more lines than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[
+    [50, 100, 30, 10],
+    [10, 30, 100, 50],
+    [75, 25, 90, 40],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  colors={["cyan", "magenta"]} // [!code highlight]
+/>
+```
+
+<LineChart data={[[50,100,30,10],[10,30,100,50],[75,25,90,40]]} labels={["1st","2nd","3rd","4th"]} colors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the line stroke can also be customized via `thickness`, `cap`, and `lineType`:
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  colors="cyan"
+  thickness={10} // [!code ++]
+  cap="round" // [!code ++]
+  lineType="smooth" // [!code ++]
+/>
+```
+
+<LineChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} colors="cyan" thickness={10} cap="round" lineType="smooth" />
+</SideBySide>
+
+Multiple line options can also be provided as arrays, with each value targeting the corresponding line:
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[
+    [50, 100, 30, 10],
+    [10, 30, 100, 50],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  colors={["cyan", "magenta"]}
+  thickness={[3, 10]} // [!code highlight]
+  lineType={["straight", "smooth"]} // [!code highlight]
+/>
+```
+
+<LineChart data={[[50,100,30,10],[10,30,100,50]]} labels={["1st","2nd","3rd","4th"]} colors={["cyan","magenta"]} thickness={[3,10]} lineType={["straight","smooth"]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  thickness={10}
+  lineType="smooth"
+  gradientColors={[ // [!code ++]
+    'oklch(0.7017 0.3225 328.36)', // [!code ++]
+    'oklch(0.9054 0.15455 194.769)', // [!code ++]
+  ]} // [!code ++]
+  gradientDirection={'left-to-right'} // [!code ++]
+/>
+```
+
+<LineChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} thickness={10} lineType="smooth" gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  thickness={10}
+  lineType="smooth"
+  gradientColors={[
+    'gray:33%', // [!code ++]
+    'yellow:33%', // [!code ++]
+    'yellow:66%', // [!code ++]
+    'gray:66%', // [!code ++]
+    'gray:100%', // [!code ++]
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<LineChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} thickness={10} lineType="smooth" gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```tsx
+<LineChart
+  data={[
+    [50, 100, 30, 10],
+    [10, 30, 100, 50],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  thickness={[3, 10]}
+  lineType={["straight", "smooth"]}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous" // [!code ++]
+/>
+```
+
+<LineChart data={[[50,100,30,10],[10,30,100,50]]} labels={["1st","2nd","3rd","4th"]} thickness={[3,10]} lineType={["straight","smooth"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+# Piechart Examples (/docs/react-examples/react-piechart-examples)
+
+# `<PieChart />` [#piechart-]
+
+There are loads of ways to use the `<PieChart />` component.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```tsx
+export const MyApp = () => {
+  return (
+    <>
+      <h2>My Chart</h2>
+      <PieChart data={[50, 100, 30]} />
+    </>
+  );
+};
+```
+
+<PieChart data={[50,100,30]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```tsx
+<PieChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']} // [!code ++]
+/>
+```
+
+<PieChart data={[50,100,30]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default size:
+
+<SideBySide>
+```tsx
+<PieChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  size={150} // [!code ++]
+/>
+```
+
+<PieChart data={[50,100,30]} labels={["1st","2nd","3rd"]} size={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `fillColors` parameter allows filling of pie slices with corresponding indexes.
+
+<SideBySide>
+```tsx
+<PieChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fillColors={["cyan", "magenta", "cyan"]} // [!code ++]
+/>
+```
+
+<PieChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fillColors={["cyan","magenta","cyan"]} />
+</SideBySide>
+
+Colors will wrap if there are more slices than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```tsx
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]} // [!code highlight]
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the slice outlines can also be customized via `strokeColors` & `strokeWidths`, both also wrapping:
+
+<SideBySide>
+```tsx
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+  strokeColors={["magenta", "cyan"]} // [!code ++]
+  strokeWidths={[3]} // [!code ++]
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} strokeColors={["magenta","cyan"]} strokeWidths={[3]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```tsx
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[ // [!code ++]
+    'oklch(0.7017 0.3225 328.36)', // [!code ++]
+    'oklch(0.9054 0.15455 194.769)', // [!code ++]
+  ]} // [!code ++]
+  gradientDirection={'left-to-right'} // [!code ++]
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```tsx
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'gray:33%', // [!code ++]
+    'yellow:33%', // [!code ++]
+    'yellow:66%', // [!code ++]
+    'gray:66%', // [!code ++]
+    'gray:100%', // [!code ++]
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```tsx
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous" // [!code ++]
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+# Svelte Charts Examples (/docs/svelte-examples)
+
+<Callout title="Svelte 5" type="info">
+`@jgmc/svelte` provides idiomatic Svelte components with typed props and
+reactive updates. They render real SVG elements, so there is no `{@html}` or
+other manual DOM work needed.
+</Callout>
+
+## Installation [#installation]
+
+```bash
+npm install @jgmc/svelte
+```
+
+```svelte
+<script lang="ts">
+  import { BarChart } from '@jgmc/svelte';
+</script>
+
+<BarChart data={[50, 100, 30]} />
+```
+
+## Reactivity [#reactivity]
+
+Because these are regular Svelte components, updating your data updates the
+chart automatically:
+
+```svelte
+<script lang="ts">
+  import { BarChart } from '@jgmc/svelte';
+
+  let data = $state([50, 100, 30]);
+</script>
+
+<button onclick={() => (data = [...data, 80])}>Add bar</button>
+<BarChart {data} />
+```
+
+## Components [#components]
+
+<Cards>
+<Card title="Bar Chart" href="/docs/svelte-examples/svelte-barchart-examples" />
+
+<Card title="Bar Chart Stacked" href="/docs/svelte-examples/svelte-barchartstacked-examples" />
+
+<Card title="Line Chart" href="/docs/svelte-examples/svelte-linechart-examples" />
+
+<Card title="Pie Chart" href="/docs/svelte-examples/svelte-piechart-examples" />
+
+<Card title="Donut Chart" href="/docs/svelte-examples/svelte-donutchart-examples" />
+</Cards>
+
+# Barchart Examples (/docs/svelte-examples/svelte-barchart-examples)
+
+# `<BarChart />` [#barchart-]
+
+There are loads of ways to use the `<BarChart />` component in Svelte.
+
+Import it from `@jgmc/svelte` and pass the same options as props.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```svelte
+<script lang="ts">
+  import { BarChart } from '@jgmc/svelte';
+</script>
+
+<h2>My Chart</h2>
+<BarChart data={[50, 100, 30]} />
+```
+
+<BarChart data={[50,100,30]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+/>
+```
+
+<BarChart data={[50,100,30]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And place the chart on the right:
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  placement="right"
+/>
+```
+
+<BarChart data={[50,100,30]} labels={["1st","2nd","3rd"]} placement="right" />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default height & width:
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  placement="right"
+  height={150}
+  width={150}
+/>
+```
+
+<BarChart data={[50,100,30]} labels={["1st","2nd","3rd"]} placement="right" height={150} width={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `fillColors` parameter allows filling of bar elements with corresponding indexes.
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fillColors={["cyan", "magenta", "cyan"]}
+/>
+```
+
+<BarChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fillColors={["cyan","magenta","cyan"]} />
+</SideBySide>
+
+Colors will wrap if there are more bars than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+/>
+```
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the bar outlines can also be customized via `strokeColors` & `strokeWidths`, both also wrapping:
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+  strokeColors={["magenta", "cyan"]}
+  strokeWidths={[3]}
+/>
+```
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} strokeColors={["magenta","cyan"]} strokeWidths={[3]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'gray:33%',
+    'yellow:33%',
+    'yellow:66%',
+    'gray:66%',
+    'gray:100%',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+/>
+```
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+You can also manually tweak the width of each bar via `barWidth` if you'd like:
+
+<SideBySide>
+```svelte
+<BarChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+  barWidth={3}
+/>
+```
+
+<BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" barWidth={3} />
+</SideBySide>
+
+# Barchartstacked Examples (/docs/svelte-examples/svelte-barchartstacked-examples)
+
+# `<BarChartStacked />` [#barchartstacked-]
+
+There are loads of ways to use the `<BarChartStacked />` component in Svelte.
+
+Import it from `@jgmc/svelte` and pass the same options as props.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```svelte
+<script lang="ts">
+  import { BarChartStacked } from '@jgmc/svelte';
+</script>
+
+<h2>My Chart</h2>
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+  labels={['1st', '2nd', '3rd']}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And place the chart on the right:
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+  labels={['1st', '2nd', '3rd']}
+  placement="right"
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} labels={["1st","2nd","3rd"]} placement="right" />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default height & width:
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+  labels={['1st', '2nd', '3rd']}
+  placement="right"
+  height={150}
+  width={150}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} labels={["1st","2nd","3rd"]} placement="right" height={150} width={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `fillColors` parameter allows filling of stacked bar elements with corresponding indexes.
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+  ]}
+  labels={['1st', '2nd', '3rd']}
+  fillColors={["cyan", "magenta", "cyan"]}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50]]} labels={["1st","2nd","3rd"]} fillColors={["cyan","magenta","cyan"]} />
+</SideBySide>
+
+Colors will wrap if there are more segments than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the bar outlines can also be customized via `strokeColors` & `strokeWidths`, both also wrapping:
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+  strokeColors={["magenta", "cyan"]}
+  strokeWidths={[3]}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} strokeColors={["magenta","cyan"]} strokeWidths={[3]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'gray:33%',
+    'yellow:33%',
+    'yellow:66%',
+    'gray:66%',
+    'gray:100%',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+You can also manually tweak the width of each stacked bar via `barWidth` if you'd like:
+
+<SideBySide>
+```svelte
+<BarChartStacked
+  data={[
+    [50, 100, 30],
+    [10, 10, 10],
+    [100, 150, 50],
+    [75, 25, 100],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+  barWidth={3}
+/>
+```
+
+<BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" barWidth={3} />
+</SideBySide>
+
+# Donutchart Examples (/docs/svelte-examples/svelte-donutchart-examples)
+
+# `<DonutChart />` [#donutchart-]
+
+There are loads of ways to use the `<DonutChart />` component in Svelte.
+
+Import it from `@jgmc/svelte` and pass the same options as props.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```svelte
+<script lang="ts">
+  import { DonutChart } from '@jgmc/svelte';
+</script>
+
+<h2>My Chart</h2>
+<DonutChart data={[50, 100, 30]} />
+```
+
+<DonutChart data={[50,100,30]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```svelte
+<DonutChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+/>
+```
+
+<DonutChart data={[50,100,30]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default size:
+
+<SideBySide>
+```svelte
+<DonutChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  size={150}
+/>
+```
+
+<DonutChart data={[50,100,30]} labels={["1st","2nd","3rd"]} size={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `fillColors` parameter allows filling of donut slices with corresponding indexes.
+
+<SideBySide>
+```svelte
+<DonutChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fillColors={["cyan", "magenta", "cyan"]}
+/>
+```
+
+<DonutChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fillColors={["cyan","magenta","cyan"]} />
+</SideBySide>
+
+Colors will wrap if there are more slices than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```svelte
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the slice outlines can also be customized via `strokeColors` & `strokeWidths`, both also wrapping:
+
+<SideBySide>
+```svelte
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+  strokeColors={["magenta", "cyan"]}
+  strokeWidths={[3]}
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} strokeColors={["magenta","cyan"]} strokeWidths={[3]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```svelte
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```svelte
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'gray:33%',
+    'yellow:33%',
+    'yellow:66%',
+    'gray:66%',
+    'gray:100%',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```svelte
+<DonutChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+/>
+```
+
+<DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+# Linechart Examples (/docs/svelte-examples/svelte-linechart-examples)
+
+# `<LineChart />` [#linechart-]
+
+There are loads of ways to use the `<LineChart />` component in Svelte.
+
+Import it from `@jgmc/svelte` and pass the same options as props.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```svelte
+<script lang="ts">
+  import { LineChart } from '@jgmc/svelte';
+</script>
+
+<h2>My Chart</h2>
+<LineChart data={[50, 100, 30]} />
+```
+
+<LineChart data={[50,100,30]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+/>
+```
+
+<LineChart data={[50,100,30]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And make the line reach the edges of the chart:
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fullWidthLine={true}
+/>
+```
+
+<LineChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fullWidthLine />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default height & width:
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fullWidthLine={true}
+  height={150}
+  width={150}
+/>
+```
+
+<LineChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fullWidthLine height={150} width={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `colors` parameter allows coloring of line elements with corresponding indexes.
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  colors="cyan"
+/>
+```
+
+<LineChart data={[50,100,30]} labels={["1st","2nd","3rd"]} colors="cyan" />
+</SideBySide>
+
+Colors will wrap if there are more lines than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[
+    [50, 100, 30, 10],
+    [10, 30, 100, 50],
+    [75, 25, 90, 40],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  colors={["cyan", "magenta"]}
+/>
+```
+
+<LineChart data={[[50,100,30,10],[10,30,100,50],[75,25,90,40]]} labels={["1st","2nd","3rd","4th"]} colors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the line stroke can also be customized via `thickness`, `cap`, and `lineType`:
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  colors="cyan"
+  thickness={10}
+  cap="round"
+  lineType="smooth"
+/>
+```
+
+<LineChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} colors="cyan" thickness={10} cap="round" lineType="smooth" />
+</SideBySide>
+
+Multiple line options can also be provided as arrays, with each value targeting the corresponding line:
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[
+    [50, 100, 30, 10],
+    [10, 30, 100, 50],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  colors={["cyan", "magenta"]}
+  thickness={[3, 10]}
+  lineType={["straight", "smooth"]}
+/>
+```
+
+<LineChart data={[[50,100,30,10],[10,30,100,50]]} labels={["1st","2nd","3rd","4th"]} colors={["cyan","magenta"]} thickness={[3,10]} lineType={["straight","smooth"]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  thickness={10}
+  lineType="smooth"
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<LineChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} thickness={10} lineType="smooth" gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  thickness={10}
+  lineType="smooth"
+  gradientColors={[
+    'gray:33%',
+    'yellow:33%',
+    'yellow:66%',
+    'gray:66%',
+    'gray:100%',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<LineChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} thickness={10} lineType="smooth" gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```svelte
+<LineChart
+  data={[
+    [50, 100, 30, 10],
+    [10, 30, 100, 50],
+  ]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  thickness={[3, 10]}
+  lineType={["straight", "smooth"]}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+/>
+```
+
+<LineChart data={[[50,100,30,10],[10,30,100,50]]} labels={["1st","2nd","3rd","4th"]} thickness={[3,10]} lineType={["straight","smooth"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+# Piechart Examples (/docs/svelte-examples/svelte-piechart-examples)
+
+# `<PieChart />` [#piechart-]
+
+There are loads of ways to use the `<PieChart />` component in Svelte.
+
+Import it from `@jgmc/svelte` and pass the same options as props.
+
+## Basic Usage [#basic-usage]
+
+<SideBySide>
+```svelte
+<script lang="ts">
+  import { PieChart } from '@jgmc/svelte';
+</script>
+
+<h2>My Chart</h2>
+<PieChart data={[50, 100, 30]} />
+```
+
+<PieChart data={[50,100,30]} />
+</SideBySide>
+
+Let's add some labels:
+
+<SideBySide>
+```svelte
+<PieChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+/>
+```
+
+<PieChart data={[50,100,30]} labels={["1st","2nd","3rd"]} />
+</SideBySide>
+
+And let's make the output SVG smaller - half the default size:
+
+<SideBySide>
+```svelte
+<PieChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  size={150}
+/>
+```
+
+<PieChart data={[50,100,30]} labels={["1st","2nd","3rd"]} size={150} />
+</SideBySide>
+
+## Built In Styling [#built-in-styling]
+
+There's a bunch of built-in options for styling the charts!
+
+### Color [#color]
+
+The `fillColors` parameter allows filling of pie slices with corresponding indexes.
+
+<SideBySide>
+```svelte
+<PieChart
+  data={[50, 100, 30]}
+  labels={['1st', '2nd', '3rd']}
+  fillColors={["cyan", "magenta", "cyan"]}
+/>
+```
+
+<PieChart data={[50,100,30]} labels={["1st","2nd","3rd"]} fillColors={["cyan","magenta","cyan"]} />
+</SideBySide>
+
+Colors will wrap if there are more slices than colors, which makes alternating colors trivial!
+
+<SideBySide>
+```svelte
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} />
+</SideBySide>
+
+### Stroke [#stroke]
+
+Of course the slice outlines can also be customized via `strokeColors` & `strokeWidths`, both also wrapping:
+
+<SideBySide>
+```svelte
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  fillColors={["cyan", "magenta"]}
+  strokeColors={["magenta", "cyan"]}
+  strokeWidths={[3]}
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} fillColors={["cyan","magenta"]} strokeColors={["magenta","cyan"]} strokeWidths={[3]} />
+</SideBySide>
+
+### Gradients [#gradients]
+
+Not only that but **gradients are fully supported** by default.
+
+<SideBySide>
+```svelte
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+You can also change the stops for colors by supplying a percentage along with each color in the format `color:%` like so:
+
+<SideBySide>
+```svelte
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'gray:33%',
+    'yellow:33%',
+    'yellow:66%',
+    'gray:66%',
+    'gray:100%',
+  ]}
+  gradientDirection={'left-to-right'}
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["gray:33%","yellow:33%","yellow:66%","gray:66%","gray:100%"]} gradientDirection="left-to-right" />
+</SideBySide>
+
+I've also added support for instead having a continuous shared gradient!
+
+<SideBySide>
+```svelte
+<PieChart
+  data={[50, 100, 30, 10]}
+  labels={['1st', '2nd', '3rd', '4th']}
+  gradientColors={[
+    'oklch(0.7017 0.3225 328.36)',
+    'oklch(0.9054 0.15455 194.769)',
+  ]}
+  gradientDirection={'left-to-right'}
+  gradientMode="continuous"
+/>
+```
+
+<PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>

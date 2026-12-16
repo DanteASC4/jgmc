@@ -1,0 +1,15 @@
+# Donut Chart (/docs/charts-api/donutchart)
+
+# `donutchart` [#donutchart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types.ts" name="DonutChartOptions" />

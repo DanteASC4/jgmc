@@ -1,0 +1,3 @@
+# Charts Classes (/docs/guides/chart-classes)
+
+...
