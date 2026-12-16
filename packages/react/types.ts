@@ -8,10 +8,10 @@ import type {
 	LinearGradientType,
 	LineChartOptions,
 	PieChartOptions,
+	StringOrNumber,
 } from "@jgmc/core";
 import type React from "react";
 import type { Ref } from "react";
-import type { StringOrNumber } from "../core/types.ts";
 
 export type UseReactClassName<T> = Omit<T, "class"> & {
 	className?: string;
