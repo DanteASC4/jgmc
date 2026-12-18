@@ -6,6 +6,7 @@
 		"packages/vanilla",
 		"packages/react",
 		"packages/svelte",
+		"packages/ascii",
 		"e2e/gallery"
 	],
 	"tasks": {

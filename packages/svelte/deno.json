@@ -1,6 +1,6 @@
 {
   "name": "@jgmc/svelte",
-	"version": "0.5.4",
+	"version": "0.5.7",
 	"tasks": {
 		"test": "deno task --cwd=../../e2e/test-svelte-ts test:run",
 		"dev": "deno task --cwd=../../e2e/test-svelte-ts dev",
