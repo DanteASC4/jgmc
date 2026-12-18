@@ -793,7 +793,7 @@
       }
     },
     "links": {
-      "npm:@jgmc/core@0.5.6": {}
+      "npm:@jgmc/core@0.5.5": {}
     }
   }
 }

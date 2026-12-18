@@ -1,7 +1,7 @@
 # Just Give Me Charts!
 
 <p align="center">
- <img height="250" width="250" src="./extras/dalogo.png" />
+ <img height="250" width="250" src="https://jgmc.dev/imgs/dalogo.avif" />
 </p>
 
 Flexible, straightforward charts at the speed of data.
@@ -15,7 +15,7 @@ More links:
 - [Changelog](https://danteasc4.github.io/jgmc/docs/changelog)
 - [Roadmap](https://danteasc4.github.io/jgmc/docs/roadmap)
 
-![](./extras/hsep.png)
+![](https://jgmc.dev/imgs/hsep.avif)
 
 ## Features
 
@@ -40,7 +40,7 @@ More links:
   - Since strings are the output you can do create them just about anywhere & use them however works best for you.
   - SSR, streaming, client creating, etc...
 
-![](./extras/hsep.png)
+![](https://jgmc.dev/imgs/hsep.avif)
 
 ## Installation
 
@@ -60,7 +60,7 @@ bun i @jgmc/react
 deno i npm:@jgmc/react
 ```
 
-![](./extras/hsep.png)
+![](https://jgmc.dev/imgs/hsep.avif)
 
 ## Quick start
 
@@ -77,7 +77,7 @@ export default function MyApp() {
 
 ```
 
-![](./extras/hsep.png)
+![](https://jgmc.dev/imgs/hsep.avif)
 
 ## Documentation
 

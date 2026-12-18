@@ -157,9 +157,6 @@ for (const pkg of packages) {
 				`packages/${pkg.name}/README.md`,
 				`npm/${pkg.name}/README.md`,
 			);
-			copySync(`packages/${pkg.name}/assets`, `npm/${pkg.name}/assets`, {
-				overwrite: true,
-			});
 		},
 	});
 }

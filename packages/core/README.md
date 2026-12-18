@@ -1,7 +1,7 @@
 # Just Give Me Charts!
 
 <p align="center">
- <img height="250" width="250" src="./assets/dalogo.png" />
+ <img height="250" width="250" src="https://jgmc.dev/imgs/dalogo.avif" />
 </p>
 
 **JGMC** is a portable lightweight library for basic, but lightning fast chart creation.
@@ -12,7 +12,7 @@ That means this package is meant mainly for use by those packages, though if you
 
 Otherwise check out the [Docs Website](https://danteasc4.github.io/jgmc/docs)!
 
-![](./extras/hsep.png)
+![](https://jgmc.dev/imgs/hsep.avif)
 
 ## Currently Supported Charts
 
@@ -26,7 +26,7 @@ The following charts all have implementations for the relevant math for creating
 - Donut Chart
 - Pie Chart
 
-![](./extras/hsep.png)
+![](https://jgmc.dev/imgs/hsep.avif)
 
 ## Installation
 

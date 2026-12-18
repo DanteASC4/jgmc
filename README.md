@@ -1,7 +1,7 @@
 # Just Give Me Charts!
 
 <p align="center">
- <img height="250" width="250" src="./extras/dalogo.png" />
+ <img height="250" width="250" src="https://jgmc.dev/imgs/dalogo.avif" />
 </p>
 
 Flexible, straightforward charts at the speed of data.
@@ -16,7 +16,7 @@ More links:
 - [Changelog](https://danteasc4.github.io/jgmc/docs/changelog)
 - [Roadmap](https://danteasc4.github.io/jgmc/docs/roadmap)
 
-![](./extras/hsep.png)
+![](https://jgmc.dev/imgs/hsep.avif)
 
 ## Features
 
@@ -39,7 +39,7 @@ More links:
     - If called in a server environment will draw on the single dependency of this project `linkedom` to build SVG elements, otherwise will use available DOM APIs.
 
 
-![](./extras/hsep.png)
+![](https://jgmc.dev/imgs/hsep.avif)
 
 ## Documentation
 

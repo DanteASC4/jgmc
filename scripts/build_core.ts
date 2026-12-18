@@ -1,5 +1,4 @@
 import { build } from "@deno/dnt";
-import { copySync } from "@std/fs";
 
 await Deno.mkdir("npm/core", { recursive: true });
 for await (const entry of Deno.readDir("npm/core")) {
@@ -42,8 +41,5 @@ await build({
 	postBuild() {
 		Deno.copyFileSync("LICENSE", "npm/core/LICENSE");
 		Deno.copyFileSync("packages/core/README.md", "npm/core/README.md");
-		copySync("packages/core/assets", "npm/core/assets", {
-			overwrite: true,
-		});
 	},
 });
