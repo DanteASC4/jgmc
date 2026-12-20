@@ -2427,3 +2427,74 @@ So what's going to happen here?
 - **TUI Package**
 	- I've always loved the terminal and lately I've been in there more than ever.
 	- Will likely pick up here since I've already done some stuff for it a while back
+
+# 12/18/2026
+
+So it's been just over a week!
+
+I've shipped some nice updates to things, tackling some stuff that I've had on the docket for a bit but wasn't super critical.
+
+Not only that but I also shipped a first pass at a svelte distribution which is awesome.
+
+And now I'm working on what I'm most interested in! `ASCII` charts!
+
+## ASCII
+
+I love the terminal & it's been on my mind for some time now, so I'm just going to dive in. And the first thing I've done is resurrect my previous implementation of an ascii barchart & checked that out.
+
+It works, but I'll need to review it & make sure it works *well*.
+
+Not only that but I was checking out the output & it's a bit 'interesting' to say the least.
+
+When I made the initial implementation, I went for the classic `bar` unicode characters as a set of defaults:
+
+```bash
+█ # 'solid'
+░ # 'light'
+▒ # 'medium'
+▓ # 'dark'
+```
+
+And that's because they stack together seamlessly with monospace fonts:
+
+```bash
+▒▒▒▒▒▒
+
+▒▒▒▒▒▒▒▒▒▒
+▒▒▒▒▒▒▒▒▒▒
+```
+
+But there's a problem with that, since I allow for placing the bars on any of the 4 sides - `top,right,bottom,left` & the bar characters are not the same width & height, the same chart will look drastically different on the top/bottom vs left/right:
+
+![](https://i.imgur.com/1Dv905c.png)
+
+All charts there are the same with only the `placement` option changing. 
+
+And given that, I'll need to look into some things. Unicode has changed a lot & is quite capable, so I think there's more than one way to tackle this. 
+
+- finding some character(s) that are even in width & height
+- using two vertical bars to make a square
+	- e.g. `▒▒`
+- see if there's some magic 'joining' method of making chars even width/height
+- nerd font glyphs?
+
+# 12/19/2026
+
+So I did some looking into things and surprisingly, there's not many solutions.
+
+Also ironically, the "block" that's rectangular `▒` is apparently usually a perferct square in non-monospaced fonts.
+
+That being said my findings upon looking into the above were:
+- in monospace fonts there's not a guaranteed perfect w/h char
+- two rectangles *does* actually become a perfect square in most monospaced fonts
+- there's no special joining character that can remove seams & ensure w/h
+- there are some nerd font glyphs that would work but that would limit proper output to nerd fonts only
+- The square emoji is an actual square but it has gaps "⬛⬛"
+
+And with that being said I think I will:
+
+1. Make a note of the discrepancy in the docs
+2. Continue allowing custom characters for the bars
+3. Add more default options
+
+Time to get back to making charts!
