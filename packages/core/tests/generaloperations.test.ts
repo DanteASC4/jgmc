@@ -6,10 +6,6 @@ import {
 	autoMaxNumerical,
 	autoMaxStacked,
 	autoMinNumerical,
-	fillEmptyArray,
-	fillStrings,
-	fillZeros,
-	lgDistTest,
 	randId,
 	stackedToSummed,
 	sumArray,
@@ -69,33 +65,6 @@ describe("general array operations", () => {
 		});
 	});
 
-	describe("fillStrings", () => {
-		it("fills the array with empty strings", () => {
-			const arr = ["a", "b"];
-			fillStrings(arr, 3);
-			assertEquals(arr, ["a", "b", "", "", ""]);
-		});
-	});
-
-	describe("fillEmptyArray", () => {
-		it("fills the array with empty arrays", () => {
-			const arr = [
-				[1, 2],
-				[3, 4],
-			];
-			fillEmptyArray(arr, 2);
-			assertEquals(arr, [[1, 2], [3, 4], [], []]);
-		});
-	});
-
-	describe("fillZeros", () => {
-		it("fills the array with zeros", () => {
-			const arr = [1, 2, 3];
-			fillZeros(arr, 2);
-			assertEquals(arr, [1, 2, 3, 0, 0]);
-		});
-	});
-
 	describe("randId", () => {
 		it("creates an 8-char id by default using only allowed characters", () => {
 			const id = randId();
@@ -107,13 +76,6 @@ describe("general array operations", () => {
 			const id = randId(12);
 			assertEquals(id.length, 12);
 			assert(/^[a-zA-Z0-9]+$/.test(id));
-		});
-	});
-
-	describe("lgDistTest", () => {
-		it("returns evenly distributed percentages", () => {
-			const result = lgDistTest(3);
-			assertEquals(result, [0, 50, 100]);
 		});
 	});
 

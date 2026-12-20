@@ -7,6 +7,7 @@ TODOs & other task tracking / organizing things relevant to the `@jgmc/core` pac
 - [ ] Finish up writing about the dir structure / project overview bit.
 - [ ] research a11y for svg elements
 - move chart defaults to core?
+- [ ] Only sum if using sum bruh
 
 ## Ideas or Tabled
 

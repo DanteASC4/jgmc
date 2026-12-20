@@ -19,7 +19,6 @@ const AsciiBarChartDefaults = {
 	width: 80,
 	height: 24,
 	color: "white",
-	dataLabels: "literal",
 	dataLabelColors: "white",
 } as const;
 
@@ -33,9 +32,11 @@ export function asciiBarchart({
 	height = AsciiBarChartDefaults.height,
 	colors = [AsciiBarChartDefaults.color],
 	title,
-	dataLabels = AsciiBarChartDefaults.dataLabels,
+	dataLabels,
 	dataLabelColors = [AsciiBarChartDefaults.dataLabelColors],
 }: AsciiBarChartOptions): string {
+	
+	
 	const chosenChar = getChosenChar(barCharacter);
 	const autoMax = autoMaxNumerical(data);
 	const aMaxLen = String(autoMax).length;
@@ -44,12 +45,15 @@ export function asciiBarchart({
 
 	const numGaps = dataPointsAmt + 1;
 
-	const trueWidth = toporbottom
+
+	// TODO: Use smarter value instead of fixed 30%
+	const trueWidth = Math.floor(toporbottom
 		? numGaps * gap + dataPointsAmt * barWidth
-		: width - width * 0.3;
-	const trueHeight = toporbottom
+		: width - width * 0.3);
+
+	const trueHeight = Math.floor(toporbottom
 		? height - height * 0.3
-		: numGaps * gap + dataPointsAmt * barWidth;
+		: numGaps * gap + dataPointsAmt * barWidth);
 
 	const evenWidth =
 		placement === "top" || placement === "bottom"
@@ -81,7 +85,7 @@ export function asciiBarchart({
 
 		const p = asPercent(datap, autoMax);
 
-		const trueDim = Math.floor(adjacentSurface * (p / 100));
+		const trueDim = Math.max(1,Math.floor(adjacentSurface * (p / 100)));
 
 		const [trueBarHeight, trueBarWidth] = asciiCalcBarDims(
 			placement,
@@ -124,7 +128,7 @@ export function asciiBarchart({
 	const sideLabelWidth = shouldRenderDataLabels
 		? Math.max(aMaxLen, ...barDatalabels.map((label) => label.length)) + 1
 		: aMaxLen;
-	
+
 	const createCenteredDataLabel = (idx: number) => {
 		const dataLabelColor = dataLabelColors[idx % dataLabelColors.length];
 		const dl = truncateString(barDatalabels[idx], constantBarWidth);
@@ -141,7 +145,7 @@ export function asciiBarchart({
 
 		return `${colorString(label, dataLabelColor)}${spaces(trailingSpaces)}`;
 	};
-	
+
 	const createSideDataLabelBeforeBar = (idx: number) => {
 		const dataLabelColor = dataLabelColors[idx % dataLabelColors.length];
 		const label = barDatalabels[idx];
