@@ -35,8 +35,6 @@ export function asciiBarchart({
 	dataLabels,
 	dataLabelColors = [AsciiBarChartDefaults.dataLabelColors],
 }: AsciiBarChartOptions): string {
-	
-	
 	const chosenChar = getChosenChar(barCharacter);
 	const autoMax = autoMaxNumerical(data);
 	const aMaxLen = String(autoMax).length;
@@ -45,15 +43,18 @@ export function asciiBarchart({
 
 	const numGaps = dataPointsAmt + 1;
 
-
 	// TODO: Use smarter value instead of fixed 30%
-	const trueWidth = Math.floor(toporbottom
-		? numGaps * gap + dataPointsAmt * barWidth
-		: width - width * 0.3);
+	const trueWidth = Math.floor(
+		toporbottom
+			? numGaps * gap + dataPointsAmt * barWidth
+			: width - width * 0.3,
+	);
 
-	const trueHeight = Math.floor(toporbottom
-		? height - height * 0.3
-		: numGaps * gap + dataPointsAmt * barWidth);
+	const trueHeight = Math.floor(
+		toporbottom
+			? height - height * 0.3
+			: numGaps * gap + dataPointsAmt * barWidth,
+	);
 
 	const evenWidth =
 		placement === "top" || placement === "bottom"
@@ -85,7 +86,7 @@ export function asciiBarchart({
 
 		const p = asPercent(datap, autoMax);
 
-		const trueDim = Math.max(1,Math.floor(adjacentSurface * (p / 100)));
+		const trueDim = Math.max(1, Math.floor(adjacentSurface * (p / 100)));
 
 		const [trueBarHeight, trueBarWidth] = asciiCalcBarDims(
 			placement,
@@ -160,7 +161,7 @@ export function asciiBarchart({
 			for (let j = 0; j < dataPointsAmt; j++) {
 				const barColor = colors[j % colors.length];
 				if (j === 0) line += "▕";
-				line += spaces(gap)
+				line += spaces(gap);
 
 				if (bars[j][i]) {
 					line += colorString(bars[j][i], barColor);

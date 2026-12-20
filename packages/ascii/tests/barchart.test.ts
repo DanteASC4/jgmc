@@ -1,19 +1,17 @@
 import { assertStringIncludes } from "@std/assert";
 import { asciiBarchart } from "../src/barchart.ts";
-import { sideBySide} from "./helpers.ts";
 import { charCheck } from "../src/creating/display.ts";
 
 // import { assertEquals } from "@std/assert";
 
 Deno.test(function barchartTests() {
-	charCheck()
-	  const tbc0 = asciiBarchart({
-	    data: [50, 100, 30],
-	    // barWidth: 4,
-	    placement: "bottom",
-	    // barCharacter: "light",
-	  });
-
+	charCheck();
+	const tbc0 = asciiBarchart({
+		data: [50, 100, 30],
+		// barWidth: 4,
+		placement: "bottom",
+		// barCharacter: "light",
+	});
 
 	// const aligned0 = sideBySide(tbc0, tbc1);
 	// console.log(aligned0);
@@ -23,6 +21,4 @@ Deno.test(function barchartTests() {
 
 	console.log(tbc0);
 	assertStringIncludes(tbc0, "0");
-
-
 });

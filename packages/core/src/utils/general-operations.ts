@@ -15,7 +15,8 @@ import { roundToTen } from "../common.ts";
  * @param arr Array of numbers to sum
  * @returns Sum of the numbers in the array
  */
-export const sumArray = (arr: number[]): number => arr.reduce((c, p) => c + p, 0);
+export const sumArray = (arr: number[]): number =>
+	arr.reduce((c, p) => c + p, 0);
 
 /**
  * Sums each sub array of a 2D array and returns an array of the summed values. Does not mutate the original array.
@@ -143,7 +144,7 @@ export const randId = (len = 8): string => {
  * @param arr Array of numbers
  * @returns Boolean determined by whether all items are 0
  */
-export const isAllZeros = (arr: number[]): boolean => arr.every(n => n === 0);
+export const isAllZeros = (arr: number[]): boolean => arr.every((n) => n === 0);
 
 /**
  * Util for checking if all items in a nested array of numbers are 0.
@@ -152,4 +153,5 @@ export const isAllZeros = (arr: number[]): boolean => arr.every(n => n === 0);
  * @param arr Array of numbers, potentially nested
  * @returns Boolean determined by whether all items are 0
  */
-export const isAllZerosFlattened = (arr: number[][]):boolean => arr.flat(Infinity).every(n => n === 0);
+export const isAllZerosFlattened = (arr: number[][]): boolean =>
+	arr.flat(Infinity).every((n) => n === 0);
