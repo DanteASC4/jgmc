@@ -1,6 +1,10 @@
 import { asPercent } from "@jgmc/core";
-import type { AsciiBarCharacter, AsciiBarChartOptions } from "$types";
+import type { AsciiBarCharacter } from "$types";
 
+/**
+ * Resolves a preset bar character name (`"solid"`, `"light"`, `"medium"`, `"dark"`)
+ * or returns a custom character string unchanged.
+ */
 export const getChosenChar = (incoming: AsciiBarCharacter): string => {
 	switch (incoming) {
 		case "solid":
@@ -16,7 +20,10 @@ export const getChosenChar = (incoming: AsciiBarCharacter): string => {
 	}
 };
 
-export const createRect = (r: number, c: number, char = " ") => {
+/**
+ * Creates an `r × c` 2D character canvas initialized with `char`.
+ */
+export const createRect = (r: number, c: number, char = " "): string[][] => {
 	return Array.from({ length: r }, () => new Array<string>(c).fill(char));
 };
 

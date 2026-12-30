@@ -1,5 +1,8 @@
 import type { AsciiBarChartOptions } from "$types";
 
+/**
+ * Returns `[barHeight, barWidth]` swapped appropriately for horizontal (`"left"` / `"right"`) vs vertical placements.
+ */
 export const asciiCalcBarDims = (
 	placement: AsciiBarChartOptions["placement"],
 	dataPoint: number,
@@ -102,6 +105,9 @@ export const asciiCalcBarDataLabelCoords = (
 	return [corner2[0], mid];
 };
 
+/**
+ * Returns `true` if cell `(cX, cY)` lies inside any bar's half-open `[x1, y1, x2, y2)` bounds.
+ */
 export const checkBounds = (
 	cX: number,
 	cY: number,
@@ -131,10 +137,3 @@ export const asciiAutoBarGap = (
 	}
 	return Math.min(maxGap, gap);
 };
-
-export const asciiTrueBarDims = (
-	isTopOrBot: boolean,
-	width: number,
-	height: number,
-	barWidth: number,
-) => {};

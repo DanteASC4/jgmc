@@ -1,8 +1,13 @@
-import { assertEquals } from "@std/assert";
+import { assertEquals, assertStringIncludes } from "@std/assert";
+import { stripAnsiCode } from "@std/fmt/colors";
 import { asciiBarchart } from "../src/barchart.ts";
 import { createRect } from "../src/creating/barparts.ts";
 import {
 	fillAreaIn2DArrayWithChar,
+	fillAreaIn2DArrayWithGradient,
+	parseAsciiGradientStops,
+	resolveAsciiColorToRgb,
+	sampleGradientRgb,
 	truncateString,
 	writeTextIn2DArray,
 } from "../src/creating/common.ts";
@@ -193,5 +198,38 @@ Deno.test("asciiBarchart handles empty, zero, and overcrowded datasets safely", 
 			dataLabels: (v) => `${v}`,
 		}),
 		"string",
+	);
+});
+
+Deno.test("RGB color resolution and gradient sampling interpolate accurately", () => {
+	assertEquals(resolveAsciiColorToRgb("#f0f"), { r: 255, g: 0, b: 255 });
+	assertEquals(resolveAsciiColorToRgb("#0080ff"), { r: 0, g: 128, b: 255 });
+	assertEquals(resolveAsciiColorToRgb({ r: 300, g: -5, b: 12.6 }), {
+		r: 255,
+		g: 0,
+		b: 13,
+	});
+
+	const stops = parseAsciiGradientStops(["#000000:0%", "#ffffff:100%"]);
+	assertEquals(sampleGradientRgb(stops, 0), { r: 0, g: 0, b: 0 });
+	assertEquals(sampleGradientRgb(stops, 0.5), { r: 128, g: 128, b: 128 });
+	assertEquals(sampleGradientRgb(stops, 1), { r: 255, g: 255, b: 255 });
+
+	const canvas = createRect(3, 3, ".");
+	fillAreaIn2DArrayWithGradient(
+		canvas,
+		[0, 0],
+		[3, 3],
+		"█",
+		stops,
+		"top-to-bottom",
+		"individual",
+	);
+	assertStringIncludes(canvas[0][0], "\x1b[38;2;0;0;0m");
+	assertStringIncludes(canvas[1][0], "\x1b[38;2;128;128;128m");
+	assertStringIncludes(canvas[2][0], "\x1b[38;2;255;255;255m");
+	assertEquals(
+		canvas.map((r) => stripAnsiCode(r.join(""))),
+		["███", "███", "███"],
 	);
 });

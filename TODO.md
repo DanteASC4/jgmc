@@ -91,23 +91,24 @@ TODOs & other task tracking / organizing things relevant to the `@jgmc/ascii` pa
 ## ToDos
 
 - [ ] charts!
-	- [ ] barchart
-		- [ ] labels
-		- [ ] colors
-			- [ ] bars
-			- [ ] datalabels
-			- [ ] labels
-		- [ ] gradient colors
-			- [ ] bars
-			- [ ] datalabels
-			- [ ] labels
-		- [ ] add axis chars
-		- [ ] title
-			- [ ] alignment l/c/r
+	- [x] barchart
+		- [x] labels
+		- [x] colors
+			- [x] bars
+			- [x] datalabels
+			- [x] labels
+		- [x] gradient colors
+			- [x] bars
+			- [x] datalabels
+			- [x] labels
+		- [x] add axis chars
+		- [x] title
+			- [x] alignment l/c/r
 	- [ ] barchart stacked
 	- [ ] linechart
 	- [ ] piechart?
 	- [ ] donutchart?
+- [ ] add proper doc comments to things
 
 ## Ideas or Tabled
 
