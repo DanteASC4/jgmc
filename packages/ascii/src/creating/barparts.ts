@@ -1,5 +1,5 @@
 import { asPercent } from "@jgmc/core";
-import type { AsciiBarCharacter } from "$types";
+import type { AsciiBarCharacter, AsciiBarChartOptions } from "$types";
 
 export const getChosenChar = (incoming: AsciiBarCharacter): string => {
 	switch (incoming) {
@@ -14,6 +14,10 @@ export const getChosenChar = (incoming: AsciiBarCharacter): string => {
 		default:
 			return incoming;
 	}
+};
+
+export const createRect = (r: number, c: number, char = " ") => {
+	return Array.from({ length: r }, () => new Array<string>(c).fill(char));
 };
 
 /*

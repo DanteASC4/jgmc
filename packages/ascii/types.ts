@@ -1,4 +1,4 @@
-import type { Optional, Prettify } from "@jgmc/core";
+import type { DataLabelOption, Optional, Prettify } from "@jgmc/core";
 
 export type AsciiBarCharacter =
 	"solid" | "light" | "medium" | "dark" | (string & {});
@@ -87,10 +87,7 @@ export type AsciiBarChartOptionsBase = {
 	 * - "percentage": displays the value as a percentage of the sum of all values in the `data` array
 	 * - A custom function which takes the value and index of each data point, and returns a string to be displayed as the data label for that point. The function can optionally take additional arguments for more advanced use cases.
 	 */
-	dataLabels:
-		| "literal"
-		| "percentage"
-		| ((v: number, i: number, ...args: unknown[]) => string);
+	dataLabels: DataLabelOption;
 	/**
 	 * Used as the color for the data labels in the resulting ASCII chart. Can be an array to allow for alternating colors.
 	 *

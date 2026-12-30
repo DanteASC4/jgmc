@@ -84,6 +84,37 @@ TODOs & other task tracking / organizing things relevant to the `@jgmc/svelte` p
 
 ![](./extras/hsep.png)
 
+# `ascii`
+
+TODOs & other task tracking / organizing things relevant to the `@jgmc/ascii` package.
+
+## ToDos
+
+- [ ] charts!
+	- [ ] barchart
+		- [ ] labels
+		- [ ] colors
+			- [ ] bars
+			- [ ] datalabels
+			- [ ] labels
+		- [ ] gradient colors
+			- [ ] bars
+			- [ ] datalabels
+			- [ ] labels
+		- [ ] add axis chars
+		- [ ] title
+			- [ ] alignment l/c/r
+	- [ ] barchart stacked
+	- [ ] linechart
+	- [ ] piechart?
+	- [ ] donutchart?
+
+## Ideas or Tabled
+
+- scatter plot via braille
+
+![](./extras/hsep.png)
+
 # `docs`
 
 TODOs & other task tracking / organizing things relevant to the docs website.
@@ -94,7 +125,7 @@ TODOs & other task tracking / organizing things relevant to the docs website.
   - seems to be ignoring given css?
 - [ ] should probably make the `changelog` page's styling of 'new', 'fix', and the likes into components
 - [x] Move site to standalone site!
-- [ ] Svelte section
+- [x] Svelte section
 - [ ] Dedicated playground / chart builder page
 - [ ] Chart gallery
 

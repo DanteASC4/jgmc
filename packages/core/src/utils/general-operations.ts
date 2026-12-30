@@ -155,3 +155,5 @@ export const isAllZeros = (arr: number[]): boolean => arr.every((n) => n === 0);
  */
 export const isAllZerosFlattened = (arr: number[][]): boolean =>
 	arr.flat(Infinity).every((n) => n === 0);
+
+export const clamp = (v: number, min: number, max: number): number => Math.min(Math.max(v,min),max);

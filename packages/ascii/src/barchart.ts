@@ -1,15 +1,38 @@
-import { asPercent, autoBarWidth, autoMaxNumerical } from "@jgmc/core";
+import {
+	asPercent,
+	autoBarWidth,
+	autoMaxNumerical,
+	clamp,
+	getDataLabelText,
+	sumArray,
+} from "@jgmc/core";
 import { bold } from "@std/fmt/colors";
 import type { AsciiBarChartOptions } from "$types";
 import {
 	createHorizontalBar,
+	createRect,
 	createVerticalBar,
 	getChosenChar,
 	literalDataLabel,
 	percentageDataLabel,
 } from "./creating/barparts.ts";
-import { colorString, spaces, truncateString } from "./creating/common.ts";
-import { asciiCalcBarDims } from "./math/bardims.ts";
+import {
+	colorString,
+	fillAreaIn2DArrayWithChar,
+	insertEveryN,
+	spaces,
+	truncateString,
+	writeTextIn2DArray,
+} from "./creating/common.ts";
+import {
+	asciiAutoBarGap,
+	asciiCalcBarCoords,
+	asciiCalcBarDataLabelCoords,
+	asciiCalcBarDims,
+	checkBounds,
+} from "./math/bars.ts";
+
+// import { getDataLabelText } from "../../core/src/common.ts";
 
 const AsciiBarChartDefaults = {
 	placement: "bottom",
@@ -27,7 +50,7 @@ export function asciiBarchart({
 	placement = AsciiBarChartDefaults.placement,
 	barCharacter = AsciiBarChartDefaults.barCharacter,
 	barWidth = AsciiBarChartDefaults.barWidth,
-	gap = AsciiBarChartDefaults.gap,
+	gap,
 	width = AsciiBarChartDefaults.width,
 	height = AsciiBarChartDefaults.height,
 	colors = [AsciiBarChartDefaults.color],
@@ -35,246 +58,118 @@ export function asciiBarchart({
 	dataLabels,
 	dataLabelColors = [AsciiBarChartDefaults.dataLabelColors],
 }: AsciiBarChartOptions): string {
+	const dataPointsAmt = data.length;
+	if (dataPointsAmt === 0) return "";
+
 	const chosenChar = getChosenChar(barCharacter);
 	const autoMax = autoMaxNumerical(data);
 	const aMaxLen = String(autoMax).length;
-	const dataPointsAmt = data.length;
 	const toporbottom = placement === "top" || placement === "bottom";
-
+	const barSurfaceNoAxis = Math.max(1, toporbottom ? width - 1 : height - 1);
+	const sum = sumArray(data);
 	const numGaps = dataPointsAmt + 1;
+	// ? Sub 1 for axis char; keep at least 1 cell per bar so bars never vanish
+	const maxBarWidth = Math.max(1, Math.floor(barSurfaceNoAxis / dataPointsAmt));
+	// ? Clamp bar width to [1, maxBarWidth] so chart stays valid and avoids overflow
+	const actualBarWidth = clamp(Math.floor(barWidth), 1, maxBarWidth);
+	const barsTotalWidth = dataPointsAmt * actualBarWidth;
+	const spaceLeftForGap = barSurfaceNoAxis - barsTotalWidth;
+	const trueGap = asciiAutoBarGap(spaceLeftForGap, numGaps, gap);
 
-	// TODO: Use smarter value instead of fixed 30%
-	const trueWidth = Math.floor(
-		toporbottom
-			? numGaps * gap + dataPointsAmt * barWidth
-			: width - width * 0.3,
+	// ? Enforce a minimum contrstraint on the cross axis based on bar placement so there's always at least enough space to show stuff
+	const realWidth = toporbottom
+		? Math.max(
+				barsTotalWidth,
+				clamp(numGaps * trueGap + barsTotalWidth, 1, width),
+			)
+		: width;
+	const realHeight = toporbottom
+		? height
+		: Math.max(
+				barsTotalWidth,
+				clamp(numGaps * trueGap + barsTotalWidth, 1, height),
+			);
+
+	const adjacentSurface = Math.max(
+		1,
+		toporbottom ? realHeight - 1 : realWidth - 1,
 	);
-
-	const trueHeight = Math.floor(
-		toporbottom
-			? height - height * 0.3
-			: numGaps * gap + dataPointsAmt * barWidth,
+	const barLocs: [number, number, number, number][] = [];
+	const barDataLabels: { text: string; coords: [number, number] }[] = [];
+	const maxVerticalLabelLen = Math.max(
+		actualBarWidth,
+		actualBarWidth + trueGap - 1,
 	);
-
-	const evenWidth =
-		placement === "top" || placement === "bottom"
-			? Math.floor(autoBarWidth(trueWidth, dataPointsAmt))
-			: Math.floor(autoBarWidth(trueHeight, dataPointsAmt));
-
-	const adjacentSurface =
-		placement === "top" || placement === "bottom" ? trueHeight : trueWidth;
-
-	let barDatalabels: string[] = [];
-
-	if (dataLabels) {
-		if (dataLabels === "literal") {
-			barDatalabels = data.map(literalDataLabel);
-		} else if (dataLabels === "percentage") {
-			const grandTotal = data.slice().reduce((acc, curr) => acc + curr, 0);
-			barDatalabels = data.map((n, i) => percentageDataLabel(n, i, grandTotal));
-		} else if (typeof dataLabels === "function") {
-			// STUB - going to need to revisit this eventually as I don't think this works how I was imaginging it would in terms of allowing additional parameters from users.
-			barDatalabels = data.map(dataLabels);
-		}
-	}
-
-	const bars: string[][] = [];
-	let constantBarWidth = evenWidth;
 
 	for (let i = 0; i < dataPointsAmt; i++) {
-		const datap = data[i];
-
-		const p = asPercent(datap, autoMax);
-
-		const trueDim = Math.max(1, Math.floor(adjacentSurface * (p / 100)));
-
-		const [trueBarHeight, trueBarWidth] = asciiCalcBarDims(
+		const dataP = data[i];
+		let realBarLen = 0;
+		if (dataP > 0 && autoMax > 0) {
+			const dataPAsP = Math.round(clamp(asPercent(dataP, autoMax), 0, 100));
+			realBarLen = Math.max(1, Math.round(adjacentSurface * (dataPAsP / 100)));
+		}
+		const barLoc = asciiCalcBarCoords(
 			placement,
-			trueDim,
-			barWidth,
+			trueGap,
+			actualBarWidth,
+			realBarLen,
+			i,
+			realHeight,
+			realWidth,
 		);
-		constantBarWidth = toporbottom ? trueBarWidth : trueBarHeight;
+		barLocs.push(barLoc);
 
-		const bar = toporbottom
-			? createVerticalBar(trueBarHeight, trueBarWidth, chosenChar)
-			: createHorizontalBar(trueBarWidth, trueBarHeight, chosenChar);
-		bars.push(bar);
+		if (dataLabels) {
+			const rawLabel = getDataLabelText(dataLabels, dataP, sum, i);
+			const text = toporbottom
+				? truncateString(rawLabel, maxVerticalLabelLen)
+				: rawLabel;
+			const coords = asciiCalcBarDataLabelCoords(
+				placement,
+				toporbottom,
+				[barLoc[0], barLoc[1]],
+				[barLoc[2], barLoc[3]],
+			);
+			barDataLabels.push({ text, coords });
+		}
 	}
 
-	let lines = "";
+	console.log(`      wxh`);
+	console.log(`give: ${width}x${height}`);
+	// console.log(`true: ${trueWidth}x${trueHeight}`)
+	console.log(`real: ${realWidth}x${realHeight}`);
+	console.log(`actualBarWidth: ${actualBarWidth}`);
+	console.log(`userBarWidth: ${barWidth}`);
+	console.log(`maxBarWidth: ${maxBarWidth}`);
+	console.log(`barsTotalWidth: ${barsTotalWidth}`);
+	console.log(`spaceLeftForGap: ${spaceLeftForGap}`);
+	console.log(`barSurfaceNoAxis: ${barSurfaceNoAxis}`);
+	console.log(`numGaps: ${numGaps}`);
+	console.log(`trueGap: ${trueGap}`);
+	console.log(`userGap: ${gap}`);
 
-	if (title && title !== "") {
-		const safeTitle = truncateString(title, Math.max(1, trueWidth));
-		const numSpacesLeft = Math.max(
-			0,
-			Math.ceil((trueWidth - safeTitle.length) / 2),
+	const thechart = createRect(realHeight, realWidth, "@");
+	for (const loc of barLocs) {
+		const corner1: [number, number] = [loc[0], loc[1]];
+		const corner2: [number, number] = [loc[2], loc[3]];
+		console.log(
+			`(${corner1[0]},${corner1[1]}) -> (${corner2[0]},${corner2[1]})`,
 		);
-		lines += `${spaces(numSpacesLeft)}${bold(safeTitle)}\n`;
+		fillAreaIn2DArrayWithChar(thechart, corner1, corner2, chosenChar);
 	}
 
-	if (placement === "bottom") {
-		lines += `${autoMax}\n`;
-	}
-
-	// Axis line building
-	if (placement !== "bottom") {
-		if (placement !== "right") lines += "0";
-
-		lines += `${placement === "right" ? autoMax : ""}${"▁".repeat(trueWidth)}${placement === "right" ? "0" : autoMax}\n`;
-	}
-
-	const shouldRenderDataLabels = Boolean(
-		dataLabels && barDatalabels.length > 0,
-	);
-	const sideLabelWidth = shouldRenderDataLabels
-		? Math.max(aMaxLen, ...barDatalabels.map((label) => label.length)) + 1
-		: aMaxLen;
-
-	const createCenteredDataLabel = (idx: number) => {
-		const dataLabelColor = dataLabelColors[idx % dataLabelColors.length];
-		const dl = truncateString(barDatalabels[idx], constantBarWidth);
-		const numSpacesLeft = Math.floor((constantBarWidth - dl.length) / 2);
-		const numSpacesRight = constantBarWidth - (dl.length + numSpacesLeft);
-
-		return `${spaces(numSpacesLeft)}${colorString(dl, dataLabelColor)}${spaces(numSpacesRight)}`;
-	};
-
-	const createSideDataLabel = (idx: number) => {
-		const dataLabelColor = dataLabelColors[idx % dataLabelColors.length];
-		const label = barDatalabels[idx];
-		const trailingSpaces = Math.max(0, sideLabelWidth - label.length);
-
-		return `${colorString(label, dataLabelColor)}${spaces(trailingSpaces)}`;
-	};
-
-	const createSideDataLabelBeforeBar = (idx: number) => {
-		const dataLabelColor = dataLabelColors[idx % dataLabelColors.length];
-		const label = barDatalabels[idx];
-		const leadingSpaces = Math.max(0, sideLabelWidth - label.length);
-
-		return `${spaces(leadingSpaces)}${colorString(label, dataLabelColor)}`;
-	};
-
-	if (placement === "top") {
-		for (let i = 0; i < trueHeight + 1; i++) {
-			let line = "";
-			for (let j = 0; j < dataPointsAmt; j++) {
-				const barColor = colors[j % colors.length];
-				if (j === 0) line += "▕";
-				line += spaces(gap);
-
-				if (bars[j][i]) {
-					line += colorString(bars[j][i], barColor);
-				} else {
-					if (bars[j].length === i && shouldRenderDataLabels) {
-						line += createCenteredDataLabel(j);
-					} else {
-						line += spaces(constantBarWidth);
-					}
-				}
-
-				if (j === dataPointsAmt - 1) {
-					line += spaces(gap);
-				}
-			}
-			lines += `${line}\n`;
+	if (barDataLabels.length > 0) {
+		const labelAlign = toporbottom
+			? "center"
+			: placement === "left"
+				? "left"
+				: "right";
+		for (const { text, coords } of barDataLabels) {
+			writeTextIn2DArray(thechart, text, coords, labelAlign);
 		}
 	}
 
-	if (placement === "left") {
-		const interval = gap + constantBarWidth;
-		const offsetGap = gap - 1;
-		const barLines = bars.flat();
+	console.log(thechart.map((l) => l.join("")).join("\n"));
 
-		for (let i = 0; i < trueHeight; i++) {
-			let line = "";
-			const check = (i % interval) - 1;
-			const currentBarIdx = Math.floor(i / interval);
-			const barColor = colors[currentBarIdx % colors.length];
-			const isLabelRow =
-				shouldRenderDataLabels &&
-				currentBarIdx < dataPointsAmt &&
-				i % interval === gap + Math.floor(constantBarWidth / 2);
-			line += "▕";
-
-			if (check < offsetGap) {
-				line += spaces(trueWidth + sideLabelWidth);
-			} else {
-				const adding = barLines.shift() ?? "";
-				line += colorString(adding, barColor);
-				line += isLabelRow
-					? createSideDataLabel(currentBarIdx)
-					: spaces(sideLabelWidth);
-				line += spaces(trueWidth - adding.length);
-			}
-
-			lines += `${line}\n`;
-		}
-	}
-
-	if (placement === "right") {
-		const interval = gap + constantBarWidth;
-		const offsetGap = gap - 1;
-		const barLines = bars.flat();
-
-		for (let i = 0; i < trueHeight; i++) {
-			let line = "";
-			const check = (i % interval) - 1;
-			const currentBarIdx = Math.floor(i / interval);
-			const barColor = colors[currentBarIdx % colors.length];
-			const isLabelRow =
-				shouldRenderDataLabels &&
-				currentBarIdx < dataPointsAmt &&
-				i % interval === gap + Math.floor(constantBarWidth / 2);
-
-			if (check < offsetGap) {
-				line += spaces(trueWidth + sideLabelWidth);
-			} else {
-				const adding = barLines.shift() ?? "";
-				line += spaces(trueWidth - adding.length);
-				line += isLabelRow
-					? createSideDataLabelBeforeBar(currentBarIdx)
-					: spaces(sideLabelWidth);
-				line += colorString(adding, barColor);
-			}
-			line += "▏";
-
-			lines += `${line}\n`;
-		}
-	}
-
-	if (placement === "bottom") {
-		for (let i = Math.floor(trueHeight); i >= 0; i--) {
-			let line = "";
-			for (let j = 0; j < dataPointsAmt; j++) {
-				const barColor = colors[j % colors.length];
-				if (j === 0) line += "▕";
-				line += spaces(gap);
-				if (bars[j].at(i)) {
-					line += colorString(bars[j].at(i) ?? "", barColor);
-				} else if (bars[j].length === i && shouldRenderDataLabels) {
-					line += createCenteredDataLabel(j);
-				} else {
-					line += spaces(constantBarWidth);
-				}
-				// line +=
-				// 	" ".repeat(gap) + (bars[j].at(i) ?? " ".repeat(constantBarWidth));
-				if (j === dataPointsAmt - 1) {
-					line += spaces(gap);
-				}
-			}
-			lines += `${line}\n`;
-		}
-	}
-
-	if (placement === "bottom") {
-		lines += "0";
-		lines += `${"▔".repeat(trueWidth)}\n`;
-	}
-
-	if (placement !== "bottom") {
-		if (placement === "top") lines += `${autoMax}`;
-	}
-
-	return lines;
+	return "0";
 }
