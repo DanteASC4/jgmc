@@ -203,6 +203,12 @@ export const classNames = {
 	svgEle: "jgmc-svg",
 	pathEle: "jgmc-path",
 	areaEle: "jgmc-area",
+	legendEle: "jgmc-legend",
+	legendItemEle: "jgmc-legend-item",
+	legendSwatchEle: "jgmc-legend-swatch",
+	legendLabelEle: "jgmc-legend-label",
+	legendValueEle: "jgmc-legend-value",
+	tooltipEle: "jgmc-tooltip",
 } as const;
 
 /**

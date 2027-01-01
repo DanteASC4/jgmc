@@ -4,11 +4,13 @@ import type {
 	DonutChartOptions,
 	GradientColor,
 	ImageLabel,
+	LegendOptions,
 	LinearGradientDirection,
 	LinearGradientType,
 	LineChartOptions,
 	PieChartOptions,
 	StringOrNumber,
+	TooltipOptions,
 } from "@jgmc/core";
 import type React from "react";
 import type { Ref } from "react";
@@ -34,6 +36,12 @@ export type LineChartProps = UseReactClassName<
 >;
 
 export type PieChartProps = UseReactClassName<PieChartOptions>;
+
+export type LegendProps = UseReactClassName<LegendOptions>;
+
+export type ReactTooltipOptions = UseReactClassName<TooltipOptions> & {
+	container?: HTMLElement;
+};
 
 //? The "custom" is added here to differentiate from the standard SVGProps
 export type SvgPropsCustom = {

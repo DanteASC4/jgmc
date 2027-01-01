@@ -14,7 +14,8 @@ const chartTypes = [
 	'PieChart',
 	'PieChart Extras',
 	'DonutChart',
-	'DonutChart Extras'
+	'DonutChart Extras',
+	'Legend and Tooltips'
 ];
 
 const buildLinks = (pkg: string) => html`${chartTypes.map(cType => {

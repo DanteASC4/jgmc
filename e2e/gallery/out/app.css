@@ -43,7 +43,7 @@ img {
   position: relative;
   flex-grow: 1;
   flex-basis: 500px;
-  span {
+  > span {
     position: absolute;
     top: -25px;
     left: 0px;

@@ -441,3 +441,120 @@ export type LineChartOptions = Prettify<
 		// readonly labels?: string[][] | string[]; // Pretty sure this is a mistake since now have the `Labels` type (inb4 errors)
 	}
 >;
+
+export type LegendOrientation = "row" | "column";
+
+export type LegendSwatchShape = "square" | "circle" | "line";
+
+export type LegendOptions = {
+	/**
+	 * Labels for each legend item (matches the `labels` option passed to charts).
+	 */
+	labels?: string[];
+	/**
+	 * Fill colors for legend swatches (matches `fillColors` passed to bar, pie, and donut charts).
+	 */
+	fillColors?: string | string[] | (string | string[])[];
+	/**
+	 * Line/series colors for legend swatches (matches `colors` passed to line charts).
+	 */
+	colors?: string | string[];
+	/**
+	 * Optional chart data values (matches `data` passed to charts).
+	 */
+	readonly data?: number[] | number[][];
+	/**
+	 * Show formatted data values alongside legend labels.
+	 * Pass `true` (same as `"literal"`), `"literal"`, `"percentage"`, or a custom `DataLabelFormatter`.
+	 */
+	showValues?: boolean | DataLabelOption;
+	/**
+	 * Optional `id` attribute applied to the root legend element.
+	 */
+	id?: string;
+	/**
+	 * Optional extra CSS class appended alongside `jgmc-legend`.
+	 */
+	class?: string;
+	/**
+	 * Layout direction of legend items. Defaults to `"row"`.
+	 */
+	orientation?: LegendOrientation;
+	/**
+	 * Visual shape of each color swatch. Defaults to `"square"`.
+	 */
+	swatchShape?: LegendSwatchShape;
+	/**
+	 * When `true` (default), emits minimal CSS-variable-backed inline styles so the legend
+	 * looks clean without an external stylesheet. Set `false` for pure CSS control.
+	 */
+	styled?: boolean;
+};
+
+export type ResolvedLegendItem = {
+	label: string;
+	color: string;
+	index: number;
+	value?: number;
+	valueText?: string;
+};
+
+export type TooltipPlacement = "top" | "bottom" | "left" | "right";
+
+export type TooltipContext = {
+	value: number;
+	index: number;
+	sum: number;
+	label?: string;
+	barIndex?: number;
+	segmentIndex?: number;
+	barTotal?: number;
+};
+
+export type TooltipFormatter = (ctx: TooltipContext) => string;
+
+export type TooltipOptions = {
+	/**
+	 * Chart data array (matches `data` passed to bar, stacked bar, pie, or donut charts).
+	 */
+	readonly data: number[] | number[][];
+	/**
+	 * Optional labels array (matches `labels` passed to charts).
+	 */
+	labels?: string[];
+	/**
+	 * Custom formatter returning plain text for the tooltip.
+	 * Defaults to `"Label: Value"` when a label is present, otherwise `"Value"`.
+	 */
+	format?: TooltipFormatter;
+	/**
+	 * Preferred tooltip placement around the active chart element. Defaults to `"top"`.
+	 */
+	placement?: TooltipPlacement;
+	/**
+	 * When `true` (default), injects a shared zero-specificity `:where(.jgmc-tooltip)` stylesheet.
+	 * Set `false` to style `.jgmc-tooltip` entirely yourself.
+	 */
+	styled?: boolean;
+	/**
+	 * Optional extra CSS class appended alongside `jgmc-tooltip`.
+	 */
+	class?: string;
+	/**
+	 * Optional `id` attribute applied to the tooltip element.
+	 */
+	id?: string;
+	/**
+	 * When `true` (default), adds `tabindex="0"` to interactive chart shapes for keyboard focus tooltips.
+	 */
+	focusable?: boolean;
+};
+
+export type RectLike = {
+	top: number;
+	left: number;
+	right: number;
+	bottom: number;
+	width: number;
+	height: number;
+};
