@@ -18,9 +18,9 @@
 - Formatting: `deno task check` (write) or `check:unsafe`; `format` / `lint` exist separately. Biome covers `.ts/.tsx` only. Svelte files use Prettier: `deno task --cwd=packages/svelte format`.
 
 ## Testing / gallery gotchas
-- Package tests call `buildGalleryPage`, which writes `../../e2e/gallery/out/*.html` relative to the **current working directory**. Run them with cwd inside the package (`deno task --cwd=packages/vanilla test`) so pages land in this repo; root-level tasks resolve that path outside the repo (two levels above the root).
+- Package tests call `buildGalleryPage` from `e2e/gallery/helpers.ts`, which resolves `e2e/gallery/out/*.html` via `import.meta.url`.
 - Set `BUILD=true` (or `1`) in the environment to skip gallery writes.
-- Root `tests/` is legacy: most files and `tests/speed/*.bench.ts` import the removed `../src/*`. Only `tests/helpers.ts` is live and is imported by package tests — don't move or delete it. As a result `deno task cov`, `bench1k`, and `examplebuild` are stale.
+- Benchmarks live in root `speed/*.bench.ts` (run with `deno task bench`, `deno task bench1k`, or `deno bench speed/<file>.bench.ts`). `examplebuild` is still stale.
 - Vanilla tests assert exact SVG strings; React tests render via `react-dom/server` and assert static markup. Changes to `core` calculations usually need both suites updated.
 
 ## Build / release

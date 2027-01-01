@@ -3,7 +3,7 @@ import { afterAll } from "@std/testing/bdd";
 import {
 	buildGalleryPage,
 	type SaveablePairs,
-} from "../../../tests/helpers.ts";
+} from "../../../e2e/gallery/helpers.ts";
 import { barchart } from "../src/barchart.ts";
 
 const pairs: SaveablePairs = [];

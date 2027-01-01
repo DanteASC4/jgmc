@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
 	buildGalleryPage,
 	type SaveablePairs,
-} from "../../../tests/helpers.ts";
+} from "../../../e2e/gallery/helpers.ts";
 import { LineChart } from "../src/LineChart.tsx";
 
 const pairs: SaveablePairs = [];

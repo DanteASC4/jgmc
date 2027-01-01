@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
 	buildGalleryPage,
 	type SaveablePairs,
-} from "../../../tests/helpers.ts";
+} from "../../../e2e/gallery/helpers.ts";
 import { PieChart } from "../src/PieChart.tsx";
 
 const pairs: SaveablePairs = [];

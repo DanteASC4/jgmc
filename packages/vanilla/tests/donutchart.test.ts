@@ -3,7 +3,7 @@ import { afterAll } from "@std/testing/bdd";
 import {
 	buildGalleryPage,
 	type SaveablePairs,
-} from "../../../tests/helpers.ts";
+} from "../../../e2e/gallery/helpers.ts";
 import { donutchart } from "../src/donutchart.ts";
 
 const pairs: SaveablePairs = [];

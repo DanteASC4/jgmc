@@ -30,7 +30,7 @@
 		"test:core": "deno test --allow-write --allow-read --allow-env packages/core/tests",
 		"test:vanilla": "deno test --allow-write --allow-read --allow-env packages/vanilla/tests",
 		"test:react": "deno test --allow-write --allow-read --allow-env packages/react/tests",
-		"cov": "deno test tests/ --allow-env --allow-write --allow-read --coverage=coverage",
+		"cov": "deno test packages/core/tests packages/vanilla/tests packages/react/tests --allow-env --allow-write --allow-read --coverage=coverage",
 		"cov:dev": {
 			"command": "watchexec --restart --exts ts -- deno task cov",
 			"description": "Uses watchexec to restart coverage testing on change"
@@ -40,8 +40,12 @@
 		"check:dry": "deno run -A npm:@biomejs/biome check",
 		"check": "deno run -A npm:@biomejs/biome check --write",
 		"check:unsafe": "deno run -A npm:@biomejs/biome check --write --unsafe",
+		"bench": {
+			"command": "deno bench speed/",
+			"description": "Runs all benchmarks in speed/"
+		},
 		"bench1k": {
-			"command": "deno bench tests/speed/1k_random_allcharts.bench.ts",
+			"command": "deno bench speed/1k_random_allcharts.bench.ts",
 			"description": "Runs benchmark for creating 1k charts with random small datasets for all chart types"
 		},
 		"examplebuild": {

@@ -8,7 +8,8 @@
 	"files": {
 		"ignoreUnknown": false,
 		"includes": [
-			"tests/**/*.ts",
+			"speed/**/*.ts",
+			"e2e/gallery/helpers.ts",
 			"packages/**/*.ts",
 			"packages/**/*.tsx",
 			"scripts/**/*.ts"

@@ -95,13 +95,9 @@ NEEDS UPDATING!
 
 NEEDS UPDATING!
 
-- `/tests`
-    - Deno powered unit testing!
-    - Gallery charts also supplied in each `.test.ts` file.
-    - [docs here](https://jsr.io/@std/testing/doc/bdd)
-    - `/speed`
-        - Tests for analyzing speed!
-        - These are run via the deno `bench` command. (e.g. deno bench `tests/speed/barchart_granular_incr.bench.ts`)
+- `/speed`
+    - Standalone Deno benchmarks for analyzing speed!
+    - Run via `deno bench` (e.g. `deno bench speed/barchart_scaling.bench.ts` or `deno task bench`)
 - `/src`
     - Source dir! files here are for top-level package exports, aka what users would import from the package.
     - `/creating`
