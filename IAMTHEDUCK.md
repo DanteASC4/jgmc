@@ -2498,3 +2498,49 @@ And with that being said I think I will:
 3. Add more default options
 
 Time to get back to making charts!
+
+# 1/1/2027
+
+First day of the year and I'm making charts!!
+
+Well actually I've been working on em over the past couple weeks. That being said I think `packages/ascii` is just about ready for release which is awesome!
+
+Right now I've got the following chart types:
+- bar chart
+- bar chart stacked
+- line chart
+
+I didn't forget about pie and donut charts, but I knew they would be visually not as translatable to the world of terminals.
+And yeah I think the existing options are either too much 'workarounds' or just not good looking enough to be actually useful.
+Ultimately a bar chart is capable of displaying the same info much more cleanly.
+
+In testing ways of doing so I came across the method that'd been in the back of my mind for some time, that being sixels & the kitty graphics protocol.
+
+I've done some research into both of those, and what I learned was pretty interesting.
+
+Sixels have actually been around for ages now, I think it was created in the 80s, but it was made specifically for printers. "Sixels -> six pixels" which matched standard printing heads at the time iirc.
+
+As such, it's kind of a legacy format, and not optimal.
+
+Kitty is the modern and much more featurefull terminal image protocol. It's even capable of animating things which is pretty crazy.
+
+Kitty is basically
+```text
+\x1b_G<k=v,k...>;<payload>\x1b\\
+```
+
+Where you choose the image format via the key-value pairs after the control string introducer, then slot it in before the string terminator.
+
+But it only accepts raster formats, which means I can't just pipe in an SVG.
+
+So if I wanted to add kitty output support I'd need to instead build a renderer for raw 24/32 bit rgb/a images. Or a png itself, but that's more expensive computationally.
+
+Raw 24/32 bit images are fastest to compute but have the largest output size, whereas pngs are the slowest to compute with the smallest output size.
+
+I think for a terminal where it'll be on the fly compute speed is better.
+
+But anyway I won't be adding that right now. I want to first release the ascii package, then update the docs, and then do something I've been thinking of for a while.
+
+This lib is already fast but I thought of a way to make it astronomically faster! Coming soon!
+
+Anyway off to publishing next!

@@ -90,7 +90,7 @@ TODOs & other task tracking / organizing things relevant to the `@jgmc/ascii` pa
 
 ## ToDos
 
-- [ ] charts!
+- [x] charts!
 	- [x] barchart
 		- [x] labels
 		- [x] colors
@@ -106,8 +106,8 @@ TODOs & other task tracking / organizing things relevant to the `@jgmc/ascii` pa
 			- [x] alignment l/c/r
 	- [x] barchart stacked
 	- [x] linechart
-	- [ ] piechart?
-	- [ ] donutchart?
+	- [x] ~~piechart?~~
+	- [x] ~~donutchart?~~
 - [ ] add proper doc comments to things
 
 ## Ideas or Tabled
