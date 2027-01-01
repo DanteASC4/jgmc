@@ -165,3 +165,49 @@ Deno.test("asciiBarchart supports RGB gradients on bars, dataLabels, and labels"
 	assertStringIncludes(stripAnsiCode(individual), "Feb");
 	assertStringIncludes(stripAnsiCode(continuous), "47.6%");
 });
+
+Deno.test("asciiBarchart supports intensity, titleIntensity, and titleUnderline", () => {
+	// intensity: "dim" dims both title (when titleIntensity omitted) and every body line cleanly
+	const dimmed = asciiBarchart({
+		data: [40, 80],
+		height: 6,
+		width: 18,
+		barWidth: 3,
+		intensity: "dim",
+		title: "Dimmed",
+	});
+	const dimmedLines = dimmed.split("\n");
+	assertStringIncludes(dimmedLines[0], "\x1b[2mDimmed\x1b[22m");
+	for (const line of dimmedLines.slice(1)) {
+		assert(line.startsWith("\x1b[2m") && line.endsWith("\x1b[22m"));
+	}
+
+	// Explicit titleIntensity overrides chart intensity, and titleUnderline adds SGR 4 / 21
+	const singleUnderline = asciiBarchart({
+		data: [40, 80],
+		height: 6,
+		width: 18,
+		barWidth: 3,
+		intensity: "dim",
+		title: "Focus",
+		titleIntensity: "bold",
+		titleUnderline: "single",
+	}).split("\n");
+	assertStringIncludes(
+		singleUnderline[0],
+		"\x1b[1m\x1b[4mFocus\x1b[24m\x1b[22m",
+	);
+	assert(singleUnderline[1].startsWith("\x1b[2m"));
+
+	const doubleUnderline = asciiBarchart({
+		data: [40, 80],
+		height: 6,
+		width: 18,
+		barWidth: 3,
+		title: "Double",
+		titleIntensity: "normal",
+		titleUnderline: "double",
+	}).split("\n");
+	assertStringIncludes(doubleUnderline[0], "\x1b[21mDouble\x1b[24m");
+	assert(!doubleUnderline[0].includes("\x1b[1m"));
+});

@@ -6,7 +6,7 @@ import {
 	getOnlyItemOrWrap,
 	sumArray,
 } from "@jgmc/core";
-import type { AsciiBarChartStackedOptions, AsciiColors } from "$types";
+import type { AsciiBarChartStackedOptions } from "$types";
 import { assembleAsciiBarChart } from "./creating/barlayout.ts";
 import { createRect, getChosenChar } from "./creating/barparts.ts";
 import {
@@ -18,6 +18,7 @@ import {
 	type WriteTextStyleOptions,
 	writeTextIn2DArray,
 } from "./creating/common.ts";
+import { AsciiBarChartStackedDefaults } from "./defaults.ts";
 import {
 	asciiAutoBarGap,
 	asciiCalcBarCoords,
@@ -25,29 +26,6 @@ import {
 	asciiCalcStackedBarCoords,
 	asciiCalcStackedSegmentLens,
 } from "./math/bars.ts";
-
-const DEFAULT_STACKED_COLORS: AsciiColors = [
-	"cyan",
-	"magenta",
-	"yellow",
-	"green",
-	"blue",
-	"red",
-];
-
-const AsciiBarChartStackedDefaults = {
-	placement: "bottom",
-	barCharacter: "solid",
-	barWidth: 3,
-	width: 80,
-	height: 24,
-	colors: DEFAULT_STACKED_COLORS,
-	dataLabelColors: "white",
-	labelColors: "white",
-	gradientDirection: "left-to-right",
-	gradientMode: "individual",
-	titleAlign: "center",
-} as const;
 
 /**
  * Renders a stacked bar chart as an ANSI-styled terminal / ASCII string.
@@ -68,9 +46,12 @@ export function asciiBarchartStacked({
 	gradientColors,
 	gradientDirection = AsciiBarChartStackedDefaults.gradientDirection,
 	gradientMode = AsciiBarChartStackedDefaults.gradientMode,
+	intensity = AsciiBarChartStackedDefaults.intensity,
 	title,
 	titleAlign = AsciiBarChartStackedDefaults.titleAlign,
 	titleColor,
+	titleIntensity,
+	titleUnderline = AsciiBarChartStackedDefaults.titleUnderline,
 	axisColor,
 	labels,
 	labelColors = AsciiBarChartStackedDefaults.labelColors,
@@ -281,9 +262,12 @@ export function asciiBarchartStacked({
 		labelGradientStops,
 		gradientDirection,
 		gradientMode,
+		intensity,
 		axisColor,
 		title,
 		titleAlign,
 		titleColor,
+		titleIntensity,
+		titleUnderline,
 	});
 }

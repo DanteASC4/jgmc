@@ -2,12 +2,16 @@ import { clamp } from "@jgmc/core";
 import {
 	black,
 	blue,
+	bold,
 	cyan,
+	dim,
+	getColorEnabled,
 	gray,
 	green,
 	magenta,
 	red,
 	rgb24,
+	underline,
 	white,
 	yellow,
 } from "@std/fmt/colors";
@@ -17,6 +21,9 @@ import type {
 	AsciiGradientColor,
 	AsciiGradientDirection,
 	AsciiGradientMode,
+	AsciiIntensity,
+	AsciiTitleAlign,
+	AsciiTitleUnderline,
 	RGBObj,
 } from "$types";
 
@@ -149,6 +156,37 @@ export const sampleGradientRgb = (
 	return last.rgb;
 };
 
+const BASIC_ANSI_OPEN: Record<AsciiBasicColors, string> = {
+	black: "\x1b[30m",
+	red: "\x1b[31m",
+	green: "\x1b[32m",
+	yellow: "\x1b[33m",
+	blue: "\x1b[34m",
+	magenta: "\x1b[35m",
+	cyan: "\x1b[36m",
+	white: "\x1b[37m",
+	gray: "\x1b[90m",
+};
+
+/**
+ * Returns the 24-bit ANSI foreground open sequence for `rgb`, or `""` when color output is disabled.
+ */
+export const getAnsiRgbOpen = (rgb: RGBObj): string => {
+	if (!getColorEnabled()) return "";
+	return `\x1b[38;2;${rgb.r};${rgb.g};${rgb.b}m`;
+};
+
+/**
+ * Returns the ANSI foreground open sequence for any `AsciiColor`, or `""` when color output is disabled.
+ */
+export const getAnsiFgOpen = (color: AsciiColor): string => {
+	if (!getColorEnabled()) return "";
+	if (typeof color === "object" || color.startsWith("#")) {
+		return getAnsiRgbOpen(resolveAsciiColorToRgb(color));
+	}
+	return BASIC_ANSI_OPEN[color as AsciiBasicColors] ?? BASIC_ANSI_OPEN.white;
+};
+
 /**
  * Applies an ANSI basic color or 24-bit truecolor escape code to a string.
  */
@@ -273,7 +311,7 @@ export const fillAreaIn2DArrayWithChar = (
 	}
 };
 
-const computeGradientT = (
+export const computeGradientT = (
 	x: number,
 	y: number,
 	originX: number,
@@ -423,8 +461,76 @@ export const writeTextIn2DArray = (
 	}
 };
 
+/**
+ * Applies ANSI intensity (`"dim"`, `"normal"`, or `"bold"`) to a string.
+ */
+export const applyAsciiIntensity = (
+	str: string,
+	intensity: AsciiIntensity,
+): string => {
+	if (intensity === "bold") return bold(str);
+	if (intensity === "dim") return dim(str);
+	return str;
+};
+
+/**
+ * Applies ANSI SGR underline (`"none"`, `"single"` via `\x1b[4m`, or `"double"` via `\x1b[21m`) to a string.
+ */
+export const applyAsciiUnderline = (
+	str: string,
+	underlineStyle: AsciiTitleUnderline,
+): string => {
+	if (underlineStyle === "single") return underline(str);
+	if (underlineStyle === "double") {
+		return getColorEnabled() ? `\x1b[21m${str}\x1b[24m` : str;
+	}
+	return str;
+};
+
+export type FormatAsciiTitleOptions = {
+	align: AsciiTitleAlign;
+	color?: AsciiColor;
+	intensity: AsciiIntensity;
+	titleIntensity?: AsciiIntensity;
+	underline: AsciiTitleUnderline;
+};
+
+/**
+ * Formats an aligned, styled chart title row with optional color, underline, and intensity.
+ * `titleIntensity` overrides `intensity`; when omitted it defaults to `"bold"` for normal charts
+ * and inherits `intensity` otherwise.
+ */
+export const formatAsciiTitleRow = (
+	title: string,
+	chartVisualWidth: number,
+	{
+		align,
+		color,
+		intensity,
+		titleIntensity,
+		underline: underlineStyle,
+	}: FormatAsciiTitleOptions,
+): string => {
+	const safeTitle = truncateString(title, Math.max(1, chartVisualWidth));
+	const safeTitleLen = Array.from(safeTitle).length;
+	let padLeft = 0;
+	if (align === "center") {
+		padLeft = Math.floor((chartVisualWidth - safeTitleLen) / 2);
+	} else if (align === "right") {
+		padLeft = chartVisualWidth - safeTitleLen;
+	}
+
+	const resolvedIntensity: AsciiIntensity =
+		titleIntensity ?? (intensity === "normal" ? "bold" : intensity);
+
+	let styled = color !== undefined ? colorString(safeTitle, color) : safeTitle;
+	styled = applyAsciiUnderline(styled, underlineStyle);
+	styled = applyAsciiIntensity(styled, resolvedIntensity);
+	return `${spaces(padLeft)}${styled}`;
+};
+
 const ANSI_ESC = "\x1b";
-const ANSI_FG_CLOSE = "\x1b[39m";
+export const ANSI_FG_CLOSE = "\x1b[39m";
 
 const parseAnsiFgCell = (cell: string): [string, string] | null => {
 	if (!cell.startsWith("\x1b[") || !cell.endsWith(ANSI_FG_CLOSE)) return null;
@@ -440,20 +546,25 @@ const parseAnsiFgCell = (cell: string): [string, string] | null => {
 };
 
 /**
- * Joins a row of styled cells while coalescing adjacent cells that share the exact same ANSI color wrapper.
+ * Joins a row of styled cells while coalescing adjacent cells that share the same ANSI foreground code.
+ * Keeps foreground color open across plain spaces (where foreground is invisible) and omits redundant
+ * resets between consecutive foreground color switches, emitting a single close at unstyled text or row end.
  */
 export const joinStyledRow = (row: string[]): string => {
 	let result = "";
 	let activeOpen: string | null = null;
 
 	for (const cell of row) {
+		if (cell === " ") {
+			result += " ";
+			continue;
+		}
 		const parsed = parseAnsiFgCell(cell);
 		if (parsed) {
 			const [open, body] = parsed;
 			if (open === activeOpen) {
 				result += body;
 			} else {
-				if (activeOpen !== null) result += ANSI_FG_CLOSE;
 				result += open + body;
 				activeOpen = open;
 			}

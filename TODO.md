@@ -105,7 +105,7 @@ TODOs & other task tracking / organizing things relevant to the `@jgmc/ascii` pa
 		- [x] title
 			- [x] alignment l/c/r
 	- [x] barchart stacked
-	- [ ] linechart
+	- [x] linechart
 	- [ ] piechart?
 	- [ ] donutchart?
 - [ ] add proper doc comments to things

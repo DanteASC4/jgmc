@@ -239,19 +239,26 @@ Deno.test("RGB color resolution and gradient sampling interpolate accurately", (
 });
 
 Deno.test("joinStyledRow coalesces adjacent identical ANSI codes and text gradients interpolate across chars", () => {
-	const row = [
+	// Same foreground color stays open across spaces (single open + close)
+	const sameAcrossSpaces = joinStyledRow([
+		colorString("█", "cyan"),
+		" ",
+		colorString("█", "cyan"),
+	]);
+	assertEquals(sameAcrossSpaces, colorString("█ █", "cyan"));
+
+	// Consecutive foreground colors switch directly without redundant \x1b[39m,
+	// while non-space unstyled chars still reset before rendering
+	const mixed = joinStyledRow([
 		colorString("█", "cyan"),
 		colorString("█", "cyan"),
 		" ",
 		colorString("█", "magenta"),
 		colorString("█", "magenta"),
-	];
-	const joined = joinStyledRow(row);
-	assertEquals(stripAnsiCode(joined), "██ ██");
-	assertEquals(
-		joined,
-		`${colorString("██", "cyan")} ${colorString("██", "magenta")}`,
-	);
+		"!",
+	]);
+	assertEquals(stripAnsiCode(mixed), "██ ██!");
+	assertEquals(mixed, "\x1b[36m██ \x1b[35m██\x1b[39m!");
 
 	// Single-line text with vertical gradientDirection still interpolates across characters
 	const labelCanvas = createRect(1, 5, " ");

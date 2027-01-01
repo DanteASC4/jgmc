@@ -1,18 +1,22 @@
 import { getOnlyItemOrWrap } from "@jgmc/core";
-import { bold, rgb24 } from "@std/fmt/colors";
+import { rgb24 } from "@std/fmt/colors";
 import type {
 	AsciiBarChartOptionsBase,
 	AsciiColor,
 	AsciiColors,
 	AsciiGradientDirection,
 	AsciiGradientMode,
+	AsciiIntensity,
 	AsciiTitleAlign,
+	AsciiTitleUnderline,
 } from "$types";
 import { createRect } from "./barparts.ts";
 import {
 	type AsciiGradientStop,
+	applyAsciiIntensity,
 	colorString,
 	colorStringWithGradient,
+	formatAsciiTitleRow,
 	joinStyledRow,
 	sampleGradientRgb,
 	spaces,
@@ -34,10 +38,13 @@ export type AssembleAsciiBarChartParams = {
 	labelGradientStops: AsciiGradientStop[];
 	gradientDirection: AsciiGradientDirection;
 	gradientMode: AsciiGradientMode;
+	intensity: AsciiIntensity;
 	axisColor?: AsciiColor;
 	title?: string;
 	titleAlign: AsciiTitleAlign;
 	titleColor?: AsciiColor;
+	titleIntensity?: AsciiIntensity;
+	titleUnderline: AsciiTitleUnderline;
 };
 
 /**
@@ -57,10 +64,13 @@ export const assembleAsciiBarChart = ({
 	labelGradientStops,
 	gradientDirection,
 	gradientMode,
+	intensity,
 	axisColor,
 	title,
 	titleAlign,
 	titleColor,
+	titleIntensity,
+	titleUnderline,
 }: AssembleAsciiBarChartParams): string => {
 	const dataPointsAmt = barLocs.length;
 	const toporbottom = placement === "top" || placement === "bottom";
@@ -70,7 +80,7 @@ export const assembleAsciiBarChart = ({
 		axisColor !== undefined ? colorString(s, axisColor) : s;
 
 	const hasCategoryLabels = Boolean(labels && labels.length > 0);
-	const outputLines: string[] = [];
+	const bodyLines: string[] = [];
 
 	// Precompute horizontal category label columns so title width and axis prefix align
 	let leftLabelMaxLen = 0;
@@ -138,21 +148,16 @@ export const assembleAsciiBarChart = ({
 	const chartVisualWidth = leftPrefixWidth + 1 + realWidth + rightSuffixWidth;
 
 	// Title row
-	if (title && title.length > 0) {
-		const safeTitle = truncateString(title, Math.max(1, chartVisualWidth));
-		const safeTitleLen = Array.from(safeTitle).length;
-		let padLeft = 0;
-		if (titleAlign === "center") {
-			padLeft = Math.floor((chartVisualWidth - safeTitleLen) / 2);
-		} else if (titleAlign === "right") {
-			padLeft = chartVisualWidth - safeTitleLen;
-		}
-		const styledTitle =
-			titleColor !== undefined
-				? bold(colorString(safeTitle, titleColor))
-				: bold(safeTitle);
-		outputLines.push(`${spaces(padLeft)}${styledTitle}`);
-	}
+	const titleLine =
+		title && title.length > 0
+			? formatAsciiTitleRow(title, chartVisualWidth, {
+					align: titleAlign,
+					color: titleColor,
+					intensity,
+					titleIntensity,
+					underline: titleUnderline,
+				})
+			: null;
 
 	// Vertical category labels row helper (for "top" and "bottom")
 	const buildVerticalLabelsLine = (): string | null => {
@@ -178,30 +183,30 @@ export const assembleAsciiBarChart = ({
 	};
 
 	if (placement === "bottom") {
-		outputLines.push(styleAxis(aMaxStr));
+		bodyLines.push(styleAxis(aMaxStr));
 		for (const row of chartCanvas) {
-			outputLines.push(`${styleAxis("▕")}${joinStyledRow(row)}`);
+			bodyLines.push(`${styleAxis("▕")}${joinStyledRow(row)}`);
 		}
-		outputLines.push(styleAxis(`0${"▔".repeat(realWidth)}`));
+		bodyLines.push(styleAxis(`0${"▔".repeat(realWidth)}`));
 		const labelLine = buildVerticalLabelsLine();
-		if (labelLine) outputLines.push(labelLine);
+		if (labelLine) bodyLines.push(labelLine);
 	} else if (placement === "top") {
 		const labelLine = buildVerticalLabelsLine();
-		if (labelLine) outputLines.push(labelLine);
-		outputLines.push(styleAxis(`0${"▁".repeat(realWidth)}`));
+		if (labelLine) bodyLines.push(labelLine);
+		bodyLines.push(styleAxis(`0${"▁".repeat(realWidth)}`));
 		for (const row of chartCanvas) {
-			outputLines.push(`${styleAxis("▕")}${joinStyledRow(row)}`);
+			bodyLines.push(`${styleAxis("▕")}${joinStyledRow(row)}`);
 		}
-		outputLines.push(styleAxis(aMaxStr));
+		bodyLines.push(styleAxis(aMaxStr));
 	} else if (placement === "left") {
 		const topAxis =
 			realWidth >= aMaxLen
 				? `0${"▁".repeat(realWidth - aMaxLen)}${aMaxStr}`
 				: `0${"▁".repeat(realWidth)}`;
-		outputLines.push(`${spaces(leftPrefixWidth)}${styleAxis(topAxis)}`);
+		bodyLines.push(`${spaces(leftPrefixWidth)}${styleAxis(topAxis)}`);
 		for (let y = 0; y < realHeight; y++) {
 			const prefix = horizontalRowLabels[y] ?? "";
-			outputLines.push(
+			bodyLines.push(
 				`${prefix}${styleAxis("▕")}${joinStyledRow(chartCanvas[y])}`,
 			);
 		}
@@ -211,14 +216,21 @@ export const assembleAsciiBarChart = ({
 			realWidth >= aMaxLen
 				? `${aMaxStr}${"▁".repeat(realWidth - aMaxLen)}0`
 				: `${"▁".repeat(realWidth)}0`;
-		outputLines.push(styleAxis(topAxis));
+		bodyLines.push(styleAxis(topAxis));
 		for (let y = 0; y < realHeight; y++) {
 			const suffix = horizontalRowLabels[y] ?? "";
-			outputLines.push(
+			bodyLines.push(
 				`${joinStyledRow(chartCanvas[y])}${styleAxis("▏")}${suffix}`,
 			);
 		}
 	}
 
-	return outputLines.join("\n");
+	const styledBody =
+		intensity === "normal"
+			? bodyLines
+			: bodyLines.map((line) => applyAsciiIntensity(line, intensity));
+
+	return titleLine !== null
+		? [titleLine, ...styledBody].join("\n")
+		: styledBody.join("\n");
 };

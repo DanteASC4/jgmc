@@ -18,25 +18,12 @@ import {
 	type WriteTextStyleOptions,
 	writeTextIn2DArray,
 } from "./creating/common.ts";
+import { AsciiBarChartDefaults } from "./defaults.ts";
 import {
 	asciiAutoBarGap,
 	asciiCalcBarCoords,
 	asciiCalcBarDataLabelCoords,
 } from "./math/bars.ts";
-
-const AsciiBarChartDefaults = {
-	placement: "bottom",
-	barCharacter: "solid",
-	barWidth: 3,
-	width: 80,
-	height: 24,
-	colors: "white",
-	dataLabelColors: "white",
-	labelColors: "white",
-	gradientDirection: "left-to-right",
-	gradientMode: "individual",
-	titleAlign: "center",
-} as const;
 
 /**
  * Renders a bar chart as an ANSI-styled terminal / ASCII string.
@@ -56,9 +43,12 @@ export function asciiBarchart({
 	gradientColors,
 	gradientDirection = AsciiBarChartDefaults.gradientDirection,
 	gradientMode = AsciiBarChartDefaults.gradientMode,
+	intensity = AsciiBarChartDefaults.intensity,
 	title,
 	titleAlign = AsciiBarChartDefaults.titleAlign,
 	titleColor,
+	titleIntensity,
+	titleUnderline = AsciiBarChartDefaults.titleUnderline,
 	axisColor,
 	labels,
 	labelColors = AsciiBarChartDefaults.labelColors,
@@ -240,9 +230,12 @@ export function asciiBarchart({
 		labelGradientStops,
 		gradientDirection,
 		gradientMode,
+		intensity,
 		axisColor,
 		title,
 		titleAlign,
 		titleColor,
+		titleIntensity,
+		titleUnderline,
 	});
 }
