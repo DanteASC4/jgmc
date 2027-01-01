@@ -164,9 +164,9 @@ export function barchartStacked({
 			trueBarHeight,
 		);
 
+		let offset = 0;
 		for (let si = 0; si < datap.length; si++) {
 			const subDatap = datap[si];
-			const offset = datap.slice(0, si).reduce((c, p) => c + p, 0);
 			const segColor =
 				typeof color === "string" ? color : color[si % color.length];
 
@@ -219,6 +219,7 @@ export function barchartStacked({
 				}
 			}
 			createdBars.push(barSeg);
+			offset += subDatap;
 		}
 
 		if (hasLabels) {

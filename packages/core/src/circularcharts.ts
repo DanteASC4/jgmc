@@ -1,11 +1,15 @@
 export const decimalPercentsToStarts = (
 	decimalPercents: number[],
 ): number[] => {
-	return decimalPercents.map((p, i) => {
-		const v = p + decimalPercents.slice(0, i).reduce((v, c) => v + c, 0);
-		const b = v < 0 ? 1 + v : v;
-		return b;
-	});
+	const result = new Array<number>(decimalPercents.length);
+	let prevSum = 0;
+	for (let i = 0; i < decimalPercents.length; i++) {
+		const p = decimalPercents[i];
+		const v = p + prevSum;
+		result[i] = v < 0 ? 1 + v : v;
+		prevSum += p;
+	}
+	return result;
 };
 
 export const getCoordsForCircularCharts = (

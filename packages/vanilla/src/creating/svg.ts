@@ -1,17 +1,11 @@
 import {
 	classNames,
+	esc,
 	type LineCaps,
 	mergeClassNames,
 	type StringOrNumber,
 } from "@jgmc/core";
-import type {
-	GroupAttrs,
-	GroupAttrsArr,
-	PathAttrs,
-	PathAttrsArr,
-	RectAttrs,
-	SvgAttrs,
-} from "$types";
+import type { GroupAttrs, GroupAttrsArr, PathAttrsArr } from "$types";
 import { combineAttrs } from "./common.ts";
 
 export const createGroup = (content: string, attrs?: GroupAttrsArr) => {
@@ -29,16 +23,9 @@ export const createSvg = (
 	id?: string,
 	className?: string,
 ) => {
-	const svgAttrs: SvgAttrs = new Map([
-		["width", `${width}`],
-		["height", `${height}`],
-		["viewBox", `0 0 ${vWidth} ${vHeight}`],
-		["class", mergeClassNames(classNames.svgEle, className)],
-	]);
-	if (id) svgAttrs.set("id", id);
-	return `<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" ${combineAttrs(
-		svgAttrs,
-	)}>${body}</svg>`;
+	const cls = esc(mergeClassNames(classNames.svgEle, className));
+	const idAttr = id ? ` id="${esc(id)}"` : "";
+	return `<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="${esc(width)}" height="${esc(height)}" viewBox="0 0 ${esc(vWidth)} ${esc(vHeight)}" class="${cls}"${idAttr}>${body}</svg>`;
 };
 
 export const createRect = (
@@ -50,18 +37,10 @@ export const createRect = (
 	stroke?: string,
 	strokeWidth?: StringOrNumber,
 ) => {
-	const rectAttrs: RectAttrs = new Map([
-		["x", `${x}`],
-		["y", `${y}`],
-		["width", `${width}`],
-		["height", `${height}`],
-		["fill", fill],
-		["class", classNames.rectEle],
-	]);
-	if (stroke) rectAttrs.set("stroke", stroke);
-	if (strokeWidth) rectAttrs.set("stroke-width", `${strokeWidth}`);
-
-	return `<rect ${combineAttrs(rectAttrs)} />`;
+	let out = `<rect x="${x}" y="${y}" width="${esc(width)}" height="${esc(height)}" fill="${esc(fill)}" class="${classNames.rectEle}"`;
+	if (stroke) out += ` stroke="${esc(stroke)}"`;
+	if (strokeWidth) out += ` stroke-width="${esc(strokeWidth)}"`;
+	return `${out} />`;
 };
 
 export const createPath = (
@@ -79,18 +58,22 @@ export const createPath = (
 	},
 	attrs?: PathAttrsArr,
 ) => {
-	const pathAttrs: PathAttrs = new Map([
-		["d", d],
-		["class", classNames.pathEle],
-	]);
-	if (stroke) pathAttrs.set("stroke", stroke);
-	if (strokeWidth) pathAttrs.set("stroke-width", `${strokeWidth}`);
-	if (linecap) pathAttrs.set("stroke-linecap", linecap);
-	if (fill) pathAttrs.set("fill", fill);
-	if (attrs)
-		attrs.forEach(([k, v]) => {
-			pathAttrs.set(k, v);
-		});
-
-	return `<path ${combineAttrs(pathAttrs)} />`;
+	let cls: string = classNames.pathEle;
+	let extra = "";
+	if (attrs) {
+		for (let i = 0; i < attrs.length; i++) {
+			const [k, v] = attrs[i];
+			if (k === "class") {
+				cls = esc(v);
+			} else {
+				extra += ` ${esc(k)}="${esc(v)}"`;
+			}
+		}
+	}
+	let out = `<path d="${esc(d)}" class="${cls}"`;
+	if (stroke) out += ` stroke="${esc(stroke)}"`;
+	if (strokeWidth) out += ` stroke-width="${esc(strokeWidth)}"`;
+	if (linecap) out += ` stroke-linecap="${esc(linecap)}"`;
+	if (fill) out += ` fill="${esc(fill)}"`;
+	return `${out}${extra} />`;
 };
