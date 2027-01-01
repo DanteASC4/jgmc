@@ -1,9 +1,9 @@
-import { sideBySide } from "../../tests/helpers.ts";
 import {
 	createHorizontalBar,
 	createVerticalBar,
 	getChosenChar,
-} from "./barparts.ts";
+} from "../src/creating/barparts.ts";
+import { sideBySide } from "./helpers.ts";
 
 export const labelPerimeter = (s: string) => {
 	const lines: string[] = s.split("\n");

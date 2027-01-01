@@ -74,13 +74,6 @@ const resolveSections = (chartType?: string): GallerySection[] => {
 	return matched;
 };
 
-const writeAllSync = (bytes: Uint8Array): void => {
-	let offset = 0;
-	while (offset < bytes.length) {
-		offset += Deno.stdout.writeSync(bytes.subarray(offset));
-	}
-};
-
 const noClear = Deno.args.includes("--no-clear");
 const chartType = Deno.args.find((arg) => !arg.startsWith("--"));
 const matched = resolveSections(chartType);
@@ -93,7 +86,7 @@ if (Deno.stdout.isTerminal() && !noClear) {
 
 if (matched.length === 0) {
 	chunks.push(
-		`No gallery matched "${chartType}". Available: ${Object.keys(galleries).join(", ")}\n`,
+		`No gallery matched "${chartType}". Available: ${Object.keys(galleries).join(", ")}`,
 	);
 } else {
 	for (const section of matched) {
@@ -104,4 +97,5 @@ if (matched.length === 0) {
 	}
 }
 
-writeAllSync(new TextEncoder().encode(chunks.join("")));
+// biome-ignore lint/suspicious/noConsole: gallery CLI output
+console.log(chunks.join("").trimEnd());
