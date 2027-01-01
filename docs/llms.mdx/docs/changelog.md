@@ -1,5 +1,26 @@
 # Changelog (/docs/changelog)
 
+# 0.5.8 [#058]
+
+<span className="text-green-400 font-bold">New</span>
+
+- **Legend & Tooltip Helpers** across `@jgmc/vanilla`, `@jgmc/react`, and `@jgmc/svelte`!
+  - See the <Link to="/docs/guides/legends-and-tooltips">Legends & Tooltips Guide</Link> for how they work and how to style them.
+- `@jgmc/core`
+  - Added `resolveLegendItems`, `LegendDefaults`, `LegendOptions`, `LegendOrientation`, `LegendSwatchShape`, and `ResolvedLegendItem`
+  - Added `resolveTooltipEntries`, `formatTooltipText`, `calcTooltipCoords`, `TooltipDefaults`, `TOOLTIP_BASE_CSS`, `TooltipOptions`, `TooltipContext`, `TooltipFormatter`, `TooltipPlacement`, and `RectLike`
+  - Added `classNames.legendEle`, `legendItemEle`, `legendSwatchEle`, `legendLabelEle`, `legendValueEle`, and `tooltipEle`
+- `@jgmc/vanilla`
+  - Added `legend(options)` to generate an HTML `<ul>` legend string
+  - Added `attachTooltips(target, options)` for Popover tooltips (returns a cleanup function)
+  - Added `toSvgElement(svg)` to turn a chart SVG string into a real `<svg>` DOM element
+- `@jgmc/react`
+  - Added `<Legend />` component and `LegendProps`
+  - Added `useTooltips(options)` hook and `ReactTooltipOptions`
+- `@jgmc/svelte`
+  - Added `<Legend />` Svelte 5 component
+  - Added `tooltips(options)` Svelte 5 attachment (`{@attach tooltips(options)}`) and `SvelteTooltipOptions`
+
 # 0.5.7 [#057]
 
 <span className="text-green-400 font-bold">New</span>

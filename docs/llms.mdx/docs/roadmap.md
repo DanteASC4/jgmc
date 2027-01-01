@@ -20,7 +20,9 @@ These are things I definitely am aiming to add likely sooner rather than later.
 
 ### Legend Creation Util [#legend-creation-util]
 
-Would be a standalone function that takes some similar input to charts, and spits out a neat legend.
+~~Would be a standalone function that takes some similar input to charts, and spits out a neat legend.~~
+
+This is in! Legends (plus a simple tooltip helper) are now available in `@jgmc/vanilla`, `@jgmc/react`, and `@jgmc/svelte` — check out the [Legends & Tooltips guide](/docs/guides/legends-and-tooltips).
 
 ### Consistent Styling [#consistent-styling]
 

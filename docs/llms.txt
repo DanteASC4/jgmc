@@ -12,51 +12,62 @@
 - **Usage**
 - Guides
   - [Guides](/llms.mdx/docs/guides.md): A collection of guides & how-tos on various topics related to using the library!
-  - [Charts Classes](/llms.mdx/docs/guides/chart-classes.md): A look at default classes given to charts and their various elements, as well as how to use them for styling and more.
+  - [Charts Classes](/llms.mdx/docs/guides/chart-classes.md): A look at default classes given to charts, legends, and tooltips, as well as how to style them.
   - [Labels](/llms.mdx/docs/guides/labels-examples.md): Labels here labels there, labels everywhere.
+  - [Legends & Tooltips](/llms.mdx/docs/guides/legends-and-tooltips.md): Adding standalone legends and simple Popover tooltips to your charts.
 - Vanilla
   - Charts APIs
-    - [Charts APIs](/llms.mdx/docs/vanilla/charts-api.md): All options for all charts, laid out clearly.
+    - [Charts APIs](/llms.mdx/docs/vanilla/charts-api.md): All options for all charts and helpers, laid out clearly.
     - [Barchart](/llms.mdx/docs/vanilla/charts-api/barchart.md): The first chart type
     - [Barchart Stacked](/llms.mdx/docs/vanilla/charts-api/barchartstacked.md): The first chart type
+    - [DOM Helpers](/llms.mdx/docs/vanilla/charts-api/dom.md): Turn an SVG string into a real <svg> DOM element with toSvgElement.
     - [Donut Chart](/llms.mdx/docs/vanilla/charts-api/donutchart.md): Yummy!
+    - [Legend](/llms.mdx/docs/vanilla/charts-api/legend.md): Standalone HTML legend string helper.
     - [Linechart](/llms.mdx/docs/vanilla/charts-api/linechart.md): Lines lines lines!
     - [Pie Chart](/llms.mdx/docs/vanilla/charts-api/piechart.md): Yummy!
+    - [Tooltips](/llms.mdx/docs/vanilla/charts-api/tooltips.md): Delegated Popover tooltip helper for vanilla charts.
   - Examples
-    - [Examples](/llms.mdx/docs/vanilla/examples.md): Examples for all vanilla charts.
+    - [Examples](/llms.mdx/docs/vanilla/examples.md): Examples for all vanilla charts and helpers.
     - [Barchart Examples](/llms.mdx/docs/vanilla/examples/barchart-examples.md): The first chart type
     - [Barchartstacked Examples](/llms.mdx/docs/vanilla/examples/barchartstacked-examples.md): It's like barcharts but stacked!
     - [Donutchart Examples](/llms.mdx/docs/vanilla/examples/donutchart-examples.md): A cup of coffee and a donut, anyone?
+    - [Legend & Tooltips Examples](/llms.mdx/docs/vanilla/examples/legend-tooltip-examples.md): Using legend(), attachTooltips(), and toSvgElement() in @jgmc/vanilla.
     - [Linechart Examples](/llms.mdx/docs/vanilla/examples/linechart-examples.md): Up, down, all around
     - [Piechart Examples](/llms.mdx/docs/vanilla/examples/piechart-examples.md): Let's get cooking!
 - React
   - Charts APIs
-    - [Charts APIs](/llms.mdx/docs/react/charts-api.md): All options for all charts, laid out clearly.
+    - [Charts APIs](/llms.mdx/docs/react/charts-api.md): All options for all React charts and helpers, laid out clearly.
     - [Barchart](/llms.mdx/docs/react/charts-api/barchart.md): Props for the React BarChart component.
     - [Barchart Stacked](/llms.mdx/docs/react/charts-api/barchartstacked.md): Props for the React BarChartStacked component.
     - [Donut Chart](/llms.mdx/docs/react/charts-api/donutchart.md): Props for the React DonutChart component.
+    - [Legend](/llms.mdx/docs/react/charts-api/legend.md): Props for the React Legend component.
     - [Linechart](/llms.mdx/docs/react/charts-api/linechart.md): Props for the React LineChart component.
     - [Pie Chart](/llms.mdx/docs/react/charts-api/piechart.md): Props for the React PieChart component.
+    - [Tooltips](/llms.mdx/docs/react/charts-api/tooltips.md): React hook for Popover chart tooltips.
   - Examples
-    - [Examples](/llms.mdx/docs/react/examples.md): Examples for all React charts.
+    - [Examples](/llms.mdx/docs/react/examples.md): Examples for all React charts and helpers.
     - [Barchart Examples](/llms.mdx/docs/react/examples/react-barchart-examples.md): The first chart type
     - [Barchartstacked Examples](/llms.mdx/docs/react/examples/react-barchartstacked-examples.md): It's like bar charts, but stacked.
     - [Donutchart Examples](/llms.mdx/docs/react/examples/react-donutchart-examples.md): I need a cup of coffee for this one.
+    - [Legend & Tooltips Examples](/llms.mdx/docs/react/examples/react-legend-tooltip-examples.md): Using <Legend /> and useTooltips() in @jgmc/react.
     - [Linechart Examples](/llms.mdx/docs/react/examples/react-linechart-examples.md): Up, down, all around.
     - [Piechart Examples](/llms.mdx/docs/react/examples/react-piechart-examples.md): Let's get cooking!
 - Svelte
   - Charts APIs
-    - [Charts APIs](/llms.mdx/docs/svelte/charts-api.md): All options for all charts, laid out clearly.
+    - [Charts APIs](/llms.mdx/docs/svelte/charts-api.md): All options for all Svelte charts and helpers, laid out clearly.
     - [Barchart](/llms.mdx/docs/svelte/charts-api/barchart.md): Props for the Svelte BarChart component.
     - [Barchart Stacked](/llms.mdx/docs/svelte/charts-api/barchartstacked.md): Props for the Svelte BarChartStacked component.
     - [Donut Chart](/llms.mdx/docs/svelte/charts-api/donutchart.md): Props for the Svelte DonutChart component.
+    - [Legend](/llms.mdx/docs/svelte/charts-api/legend.md): Props for the Svelte Legend component.
     - [Linechart](/llms.mdx/docs/svelte/charts-api/linechart.md): Props for the Svelte LineChart component.
     - [Pie Chart](/llms.mdx/docs/svelte/charts-api/piechart.md): Props for the Svelte PieChart component.
+    - [Tooltips](/llms.mdx/docs/svelte/charts-api/tooltips.md): Svelte 5 attachment for Popover chart tooltips.
   - Examples
     - [Examples](/llms.mdx/docs/svelte/examples.md): Use JGMC components directly in Svelte.
     - [Barchart Examples](/llms.mdx/docs/svelte/examples/svelte-barchart-examples.md): The first chart type
     - [Barchartstacked Examples](/llms.mdx/docs/svelte/examples/svelte-barchartstacked-examples.md): It's like bar charts, but stacked.
     - [Donutchart Examples](/llms.mdx/docs/svelte/examples/svelte-donutchart-examples.md): I need a cup of coffee for this one.
+    - [Legend & Tooltips Examples](/llms.mdx/docs/svelte/examples/svelte-legend-tooltip-examples.md): Using <Legend /> and {@attach tooltips(...)} in @jgmc/svelte.
     - [Linechart Examples](/llms.mdx/docs/svelte/examples/svelte-linechart-examples.md): Up, down, all around.
     - [Piechart Examples](/llms.mdx/docs/svelte/examples/svelte-piechart-examples.md): Let's get cooking!
 - ASCII

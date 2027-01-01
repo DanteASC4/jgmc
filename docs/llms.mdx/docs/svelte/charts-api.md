@@ -13,3 +13,11 @@
 
 <Card title="Donut Chart" href="/docs/svelte/charts-api/donutchart" />
 </Cards>
+
+## Helpers [#helpers]
+
+<Cards>
+<Card title="Legend" href="/docs/svelte/charts-api/legend" description="Svelte 5 <Legend /> component sharing your chart props." />
+
+<Card title="Tooltips" href="/docs/svelte/charts-api/tooltips" description="{@attach tooltips(...)} attachment for Popover tooltips." />
+</Cards>

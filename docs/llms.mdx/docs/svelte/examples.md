@@ -49,3 +49,9 @@ chart automatically:
 
 <Card title="Donut Chart" href="/docs/svelte/examples/svelte-donutchart-examples" />
 </Cards>
+
+## Helpers [#helpers]
+
+<Cards>
+<Card title="Legend & Tooltips" href="/docs/svelte/examples/svelte-legend-tooltip-examples" description="Using <Legend /> and {@attach tooltips(...)} in Svelte 5." />
+</Cards>
