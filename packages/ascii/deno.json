@@ -4,8 +4,8 @@
 	"tasks": {
 		"test": "deno test --allow-write --allow-read --allow-env tests/",
 		"dev": "deno test --watch --allow-write --allow-read --allow-env tests/",
-		"gallery": "deno run gallery.ts",
-		"gallery:dev": "deno run --watch gallery.ts"
+		"gallery": "deno run tests/gallery/index.ts",
+		"gallery:dev": "deno run --watch tests/gallery/index.ts"
 	},
   "imports": {
     "@std/assert": "jsr:@std/assert@1",
