@@ -150,3 +150,23 @@ export type AsciiBarChartOptions = Prettify<
 		readonly data: number[];
 	}
 >;
+
+export type AsciiBarChartStackedOptions = Prettify<
+	Optional<
+		Omit<AsciiBarChartOptionsBase, "barCharacter"> & {
+			/**
+			 * The character(s) used to represent bar segments in the resulting ASCII chart.
+			 * Accepts a single character (applied to all segments) or an array that cycles per segment.
+			 *
+			 * Built-in presets: `"solid"` (`"█"`), `"light"` (`"░"`), `"medium"` (`"▒"`), `"dark"` (`"▓"`).
+			 * Defaults to `"solid"` if not supplied.
+			 */
+			barCharacter: AsciiBarCharacter | AsciiBarCharacter[];
+		}
+	> & {
+		/**
+		 * A 2D array of numbers, each sub-array representing a stacked bar's segments from base to tip.
+		 */
+		readonly data: number[][];
+	}
+>;

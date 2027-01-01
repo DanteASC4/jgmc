@@ -406,10 +406,14 @@ export const writeTextIn2DArray = (
 
 		const ch = chars[i];
 		if (hasGradient && stops) {
-			const t =
-				gMode === "continuous"
-					? computeGradientT(col, y, 0, 0, row.length, chart.length, gDir)
-					: computeGradientT(i, 0, 0, 0, chars.length, 1, gDir);
+			let t: number;
+			if (gMode === "continuous") {
+				t = computeGradientT(col, y, 0, 0, row.length, chart.length, gDir);
+			} else {
+				const rawT = chars.length > 1 ? i / (chars.length - 1) : 0;
+				const reverse = gDir === "right-to-left" || gDir === "bottom-to-top";
+				t = reverse ? 1 - rawT : rawT;
+			}
 			row[col] = rgb24(ch, sampleGradientRgb(stops, t));
 		} else if (style?.color !== undefined) {
 			row[col] = colorString(ch, style.color);
@@ -417,4 +421,51 @@ export const writeTextIn2DArray = (
 			row[col] = ch;
 		}
 	}
+};
+
+const ANSI_ESC = "\x1b";
+const ANSI_FG_CLOSE = "\x1b[39m";
+
+const parseAnsiFgCell = (cell: string): [string, string] | null => {
+	if (!cell.startsWith("\x1b[") || !cell.endsWith(ANSI_FG_CLOSE)) return null;
+	const mIdx = cell.indexOf("m", 2);
+	const closeStart = cell.length - ANSI_FG_CLOSE.length;
+	if (mIdx <= 2 || mIdx >= closeStart) return null;
+	for (let i = 2; i < mIdx; i++) {
+		const code = cell.charCodeAt(i);
+		if ((code < 48 || code > 57) && code !== 59) return null;
+	}
+	if (cell.indexOf(ANSI_ESC, mIdx + 1) !== closeStart) return null;
+	return [cell.slice(0, mIdx + 1), cell.slice(mIdx + 1, closeStart)];
+};
+
+/**
+ * Joins a row of styled cells while coalescing adjacent cells that share the exact same ANSI color wrapper.
+ */
+export const joinStyledRow = (row: string[]): string => {
+	let result = "";
+	let activeOpen: string | null = null;
+
+	for (const cell of row) {
+		const parsed = parseAnsiFgCell(cell);
+		if (parsed) {
+			const [open, body] = parsed;
+			if (open === activeOpen) {
+				result += body;
+			} else {
+				if (activeOpen !== null) result += ANSI_FG_CLOSE;
+				result += open + body;
+				activeOpen = open;
+			}
+		} else {
+			if (activeOpen !== null) {
+				result += ANSI_FG_CLOSE;
+				activeOpen = null;
+			}
+			result += cell;
+		}
+	}
+
+	if (activeOpen !== null) result += ANSI_FG_CLOSE;
+	return result;
 };

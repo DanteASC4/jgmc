@@ -1,7 +1,6 @@
 import { assert, assertEquals, assertStringIncludes } from "@std/assert";
 import { stripAnsiCode } from "@std/fmt/colors";
 import { asciiBarchart } from "../src/barchart.ts";
-import { sideBySide } from "./helpers.ts";
 
 Deno.test("asciiBarchart renders all four placements with aligned axes, labels, and dataLabels", () => {
 	const bottom = asciiBarchart({
@@ -87,9 +86,6 @@ Deno.test("asciiBarchart renders all four placements with aligned axes, labels, 
 	assert(rightPlain[1].startsWith("100"));
 	assertStringIncludes(stripAnsiCode(right), "Q2");
 	assertStringIncludes(stripAnsiCode(right), "100");
-
-	// biome-ignore lint/suspicious/noConsole: Visual inspection output for terminal tests
-	console.log(`\n${sideBySide([bottom, top, left, right], "   ")}\n`);
 });
 
 Deno.test("asciiBarchart supports titleAlign left, center, right", () => {
@@ -168,7 +164,4 @@ Deno.test("asciiBarchart supports RGB gradients on bars, dataLabels, and labels"
 	assertStringIncludes(stripAnsiCode(individual), "$100");
 	assertStringIncludes(stripAnsiCode(individual), "Feb");
 	assertStringIncludes(stripAnsiCode(continuous), "47.6%");
-
-	// biome-ignore lint/suspicious/noConsole: Visual inspection output for terminal tests
-	console.log(`\n${sideBySide([individual, continuous], "    ")}\n`);
 });

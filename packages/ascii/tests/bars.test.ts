@@ -3,8 +3,10 @@ import { stripAnsiCode } from "@std/fmt/colors";
 import { asciiBarchart } from "../src/barchart.ts";
 import { createRect } from "../src/creating/barparts.ts";
 import {
+	colorString,
 	fillAreaIn2DArrayWithChar,
 	fillAreaIn2DArrayWithGradient,
+	joinStyledRow,
 	parseAsciiGradientStops,
 	resolveAsciiColorToRgb,
 	sampleGradientRgb,
@@ -15,6 +17,8 @@ import {
 	asciiAutoBarGap,
 	asciiCalcBarCoords,
 	asciiCalcBarDataLabelCoords,
+	asciiCalcStackedBarCoords,
+	asciiCalcStackedSegmentLens,
 	checkBounds,
 } from "../src/math/bars.ts";
 
@@ -232,4 +236,65 @@ Deno.test("RGB color resolution and gradient sampling interpolate accurately", (
 		canvas.map((r) => stripAnsiCode(r.join(""))),
 		["███", "███", "███"],
 	);
+});
+
+Deno.test("joinStyledRow coalesces adjacent identical ANSI codes and text gradients interpolate across chars", () => {
+	const row = [
+		colorString("█", "cyan"),
+		colorString("█", "cyan"),
+		" ",
+		colorString("█", "magenta"),
+		colorString("█", "magenta"),
+	];
+	const joined = joinStyledRow(row);
+	assertEquals(stripAnsiCode(joined), "██ ██");
+	assertEquals(
+		joined,
+		`${colorString("██", "cyan")} ${colorString("██", "magenta")}`,
+	);
+
+	// Single-line text with vertical gradientDirection still interpolates across characters
+	const labelCanvas = createRect(1, 5, " ");
+	const stops = parseAsciiGradientStops(["#ff0000:0%", "#0000ff:100%"]);
+	writeTextIn2DArray(labelCanvas, "ABC", [2, 0], "center", {
+		gradientStops: stops,
+		gradientDirection: "bottom-to-top",
+		gradientMode: "individual",
+	});
+	assertStringIncludes(labelCanvas[0][1], "\x1b[38;2;0;0;255mA");
+	assertStringIncludes(labelCanvas[0][3], "\x1b[38;2;255;0;0mC");
+});
+
+Deno.test("asciiCalcStackedSegmentLens allocates cells proportionally without drift", () => {
+	assertEquals(asciiCalcStackedSegmentLens([], 0, 10), []);
+	assertEquals(asciiCalcStackedSegmentLens([10, 20], 30, 0), [0, 0]);
+	assertEquals(asciiCalcStackedSegmentLens([30, 30, 40], 100, 10), [3, 3, 4]);
+	assertEquals(asciiCalcStackedSegmentLens([1, 1, 1], 3, 10), [3, 4, 3]);
+	assertEquals(
+		asciiCalcStackedSegmentLens([0, 50, -10, 50], 100, 8),
+		[0, 4, 0, 4],
+	);
+});
+
+Deno.test("asciiCalcStackedBarCoords stacks segments outward from axis for all placements", () => {
+	// bottom: seg0 at y=7..10, seg1 at y=4..7
+	assertEquals(asciiCalcStackedBarCoords("bottom", 2, 3, [3, 3], 0, 10, 20), [
+		[2, 7, 5, 10],
+		[2, 4, 5, 7],
+	]);
+	// top: seg0 at y=0..3, seg1 at y=3..6
+	assertEquals(asciiCalcStackedBarCoords("top", 2, 3, [3, 3], 0, 10, 20), [
+		[2, 0, 5, 3],
+		[2, 3, 5, 6],
+	]);
+	// left: seg0 at x=0..4, seg1 at x=4..9
+	assertEquals(asciiCalcStackedBarCoords("left", 1, 2, [4, 5], 0, 10, 20), [
+		[0, 1, 4, 3],
+		[4, 1, 9, 3],
+	]);
+	// right: seg0 at x=16..20, seg1 at x=11..16
+	assertEquals(asciiCalcStackedBarCoords("right", 1, 2, [4, 5], 0, 10, 20), [
+		[16, 1, 20, 3],
+		[11, 1, 16, 3],
+	]);
 });

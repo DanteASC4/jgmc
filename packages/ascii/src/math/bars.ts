@@ -119,6 +119,91 @@ export const checkBounds = (
 };
 
 /**
+ * Splits `totalBarLen` cells across `segments` using cumulative boundary rounding so the
+ * allocated segment lengths are proportional and always sum exactly to `totalBarLen`.
+ * Non-positive segments receive `0`.
+ */
+export const asciiCalcStackedSegmentLens = (
+	segments: number[],
+	stackTotal: number,
+	totalBarLen: number,
+): number[] => {
+	if (segments.length === 0) return [];
+	if (stackTotal <= 0 || totalBarLen <= 0) {
+		return new Array<number>(segments.length).fill(0);
+	}
+
+	const lens: number[] = [];
+	let cumVal = 0;
+	let prevCells = 0;
+
+	for (const val of segments) {
+		if (val <= 0) {
+			lens.push(0);
+			continue;
+		}
+		cumVal += val;
+		const nextCells = Math.round((cumVal / stackTotal) * totalBarLen);
+		lens.push(Math.max(0, nextCells - prevCells));
+		prevCells = nextCells;
+	}
+
+	return lens;
+};
+
+/**
+ * Calculates half-open `[x1, y1, x2, y2)` bounds for each segment in a stacked bar,
+ * stacking outward from the axis (base to tip).
+ */
+export const asciiCalcStackedBarCoords = (
+	placement: AsciiBarChartOptions["placement"],
+	gap: number,
+	barWidth: number,
+	segmentLens: number[],
+	barNum: number,
+	height: number,
+	width: number,
+): [number, number, number, number][] => {
+	const offset = gap * (barNum + 1) + barWidth * barNum;
+	const coords: [number, number, number, number][] = [];
+	let cursor = 0;
+
+	for (const segLen of segmentLens) {
+		let x1 = 0;
+		let y1 = 0;
+		let x2 = 0;
+		let y2 = 0;
+
+		if (placement === "top") {
+			x1 = offset;
+			x2 = x1 + barWidth;
+			y1 = cursor;
+			y2 = cursor + segLen;
+		} else if (placement === "right") {
+			x1 = width - cursor - segLen;
+			x2 = width - cursor;
+			y1 = offset;
+			y2 = y1 + barWidth;
+		} else if (placement === "bottom") {
+			x1 = offset;
+			x2 = x1 + barWidth;
+			y1 = height - cursor - segLen;
+			y2 = height - cursor;
+		} else if (placement === "left") {
+			x1 = cursor;
+			x2 = cursor + segLen;
+			y1 = offset;
+			y2 = y1 + barWidth;
+		}
+
+		coords.push([x1, y1, x2, y2]);
+		cursor += segLen;
+	}
+
+	return coords;
+};
+
+/**
  * Calculates the actual gap size for ASCII bar charts based on the space left for gaps, number of gaps, and user-defined gap size.
  * @param spaceLeftForGap Space left for gaps after bar width calc
  * @param numGaps Number of gaps based on datapoints
