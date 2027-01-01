@@ -1,4 +1,4 @@
-# Labels Examples (/docs/guides/labels-examples)
+# Labels (/docs/guides/labels-examples)
 
 # Labels [#labels]
 
@@ -252,6 +252,6 @@ linechart({
 
 To see available class names for styling check out the various API pages for each chart type:
 
-- [BarCharts](../charts-api/barchart)
-- [LineCharts](../charts-api/linechart)
-- [Stacked BarCharts](../charts-api/barchartstacked)
+- [BarCharts](/docs/vanilla/charts-api/barchart)
+- [LineCharts](/docs/vanilla/charts-api/linechart)
+- [Stacked BarCharts](/docs/vanilla/charts-api/barchartstacked)

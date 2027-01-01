@@ -84,9 +84,9 @@ barchart({
 ## What Next? [#what-next]
 
 <Cards>
-<Card title="Explore all the options" href="/docs/charts/barchart" />
+<Card title="Explore all the options" href="/docs/vanilla/charts-api/barchart" />
 
-<Card title="Check out a ton of example usage" href="/docs/examples" />
+<Card title="Check out a ton of example usage" href="/docs/vanilla/examples" />
 
 <Card title="Open an Issue" href="#" />
 
@@ -219,6 +219,18 @@ So I'm not making this a priority, but I will be doing some more experimenting h
 I'm open to adding more options for charts, but for now I think the current set of options are more than enough.
 
 # Changelog (/docs/changelog)
+
+# 0.5.7 [#057]
+
+<span className="text-green-400 font-bold">New</span>
+
+- `@jgmc/ascii`
+  - New package for ASCII-based chart output!
+  - Has the following charts available:
+    - `asciiBarchart`
+    - `asciiBarchartStacked`
+    - `asciiLinechart`
+  - Loads of options for each as usual.
 
 # 0.5.6 [#056]
 
@@ -356,26 +368,26 @@ After cleanup & refinement I'll be doing work on getting framework specific expo
 
 - `piechart`
   - 
-<Link to="/docs/charts-api/piechart">
+<Link to="/docs/vanilla/charts-api/piechart">
 API
 </Link>
 
 
   - 
-<Link to="/docs/examples/piechart-examples">
+<Link to="/docs/vanilla/examples/piechart-examples">
 Examples
 </Link>
 
 
 - `donutchart`
   - 
-<Link to="/docs/charts-api/donutchart">
+<Link to="/docs/vanilla/charts-api/donutchart">
 API
 </Link>
 
 
   - 
-<Link to="/docs/examples/donutchart-examples">
+<Link to="/docs/vanilla/examples/donutchart-examples">
 Examples
 </Link>
 
@@ -387,13 +399,13 @@ Experimental features are features that are in the early stages of development, 
 
 - `asciiBarchart`
   - 
-<Link to="/docs/charts-api/asciiBarchart">
+<Link to="/docs/ascii/charts-api/ascii-barchart">
 API
 </Link>
 
 
   - 
-<Link to="/docs/examples/asciiBarchart-examples">
+<Link to="/docs/ascii/examples/ascii-barchart-examples">
 Examples
 </Link>
 
@@ -460,13 +472,13 @@ We've got linecharts! That's right this update introduces the `linechart` functi
 
 - `linechart`
   - 
-<Link to="/docs/charts-api/linechart">
+<Link to="/docs/vanilla/charts-api/linechart">
 API
 </Link>
 
 
   - 
-<Link to="/docs/examples/linechart-examples">
+<Link to="/docs/vanilla/examples/linechart-examples">
 Examples
 </Link>
 
@@ -488,147 +500,19 @@ This update notably includes the new `barchartStacked` function, along with some
 - `textClass` is now `labelClass`
 - `textGroupClass` is now`labelGroupClass`
 
-# Charts APIs (/docs/charts-api)
-
-## SVG Charts [#svg-charts]
-
-
-<Cards>
-<Card title="Bar Chart" href="/docs/charts-api/barchart" />
-
-
-
-<Card title="Bar Chart Stacked" href="/docs/charts-api/barchartstacked" />
-
-
-
-<Card title="Line Chart" href="/docs/charts-api/linechart" />
-
-
-
-<Card title="Pie Chart" href="/docs/charts-api/piechart" />
-
-
-
-<Card title="Donut Chart" href="/docs/charts-api/donutchart" />
-</Cards>
-
-
-
-## ASCII Charts [#ascii-charts]
-
-
-<Cards>
-<Card title="Ascii Bar Chart" href="/docs/charts-api/ascii-barchart" />
-</Cards>
-
-# Ascii Barchart (/docs/charts-api/ascii-barchart)
-
-# `asciiBarchart` [#asciibarchart]
-
-Breakdown of parameter options & usage.
-
-
-<Callout title="Important" type="warn">
-For explanations of each parameter click the row to expand it!
-</Callout>
-
-
-
-
-<AutoTypeTable path="./types.ts" name="AsciiBarChartOptions" />
-
-# Barchart (/docs/charts-api/barchart)
-
-# `barchart` [#barchart]
-
-Breakdown of parameter options & usage.
-
-
-<Callout title="Important" type="warn">
-For explanations of each parameter click the row to expand it!
-</Callout>
-
-
-
-
-<AutoTypeTable path="./types.ts" name="BarChartNumericalOptions" />
-
-# Barchart Stacked (/docs/charts-api/barchartstacked)
-
-# `barchartStacked` [#barchartstacked]
-
-Breakdown of parameter options & usage, mostly the same as `barchart` except for the `data` parameter.
-
-
-<Callout title="Important" type="warn">
-For explanations of each parameter click the row to expand it!
-</Callout>
-
-
-
-
-<AutoTypeTable path="./types.ts" name="BarChartStackedOptions" />
-
-# Donut Chart (/docs/charts-api/donutchart)
-
-# `donutchart` [#donutchart]
-
-Breakdown of parameter options & usage.
-
-
-<Callout title="Important" type="warn">
-For explanations of each parameter click the row to expand it!
-</Callout>
-
-
-
-
-<AutoTypeTable path="./types.ts" name="DonutChartOptions" />
-
-# Linechart (/docs/charts-api/linechart)
-
-# `linechart` [#linechart]
-
-Breakdown of parameter options & usage.
-
-
-<Callout title="Important" type="warn">
-For explanations of each parameter click the row to expand it!
-</Callout>
-
-
-
-
-<AutoTypeTable path="./types.ts" name="LineChartOptions" />
-
-# Pie Chart (/docs/charts-api/piechart)
-
-# `piechart` [#piechart]
-
-Breakdown of parameter options & usage.
-
-
-<Callout title="Important" type="warn">
-For explanations of each parameter click the row to expand it!
-</Callout>
-
-
-
-
-<AutoTypeTable path="./types.ts" name="PieChartOptions" />
-
 # Guides (/docs/guides)
 
 <Cards>
 <Card title="Chart Classes" href="/docs/guides/chart-classes" />
+
+<Card title="Labels" href="/docs/guides/labels-examples" />
 </Cards>
 
 # Charts Classes (/docs/guides/chart-classes)
 
 ...
 
-# Labels Examples (/docs/guides/labels-examples)
+# Labels (/docs/guides/labels-examples)
 
 # Labels [#labels]
 
@@ -882,36 +766,121 @@ linechart({
 
 To see available class names for styling check out the various API pages for each chart type:
 
-- [BarCharts](../charts-api/barchart)
-- [LineCharts](../charts-api/linechart)
-- [Stacked BarCharts](../charts-api/barchartstacked)
+- [BarCharts](/docs/vanilla/charts-api/barchart)
+- [LineCharts](/docs/vanilla/charts-api/linechart)
+- [Stacked BarCharts](/docs/vanilla/charts-api/barchartstacked)
 
-# Vanilla Charts Examples (/docs/vanilla-examples)
+# Charts APIs (/docs/vanilla/charts-api)
+
+## SVG Charts [#svg-charts]
 
 <Cards>
-<Card title="Bar Chart" href="/docs/vanilla-examples/barchart-examples" />
+<Card title="Bar Chart" href="/docs/vanilla/charts-api/barchart" />
 
+<Card title="Bar Chart Stacked" href="/docs/vanilla/charts-api/barchartstacked" />
 
+<Card title="Line Chart" href="/docs/vanilla/charts-api/linechart" />
 
-<Card title="Bar Chart Stacked" href="/docs/vanilla-examples/barchartstacked-examples" />
+<Card title="Pie Chart" href="/docs/vanilla/charts-api/piechart" />
 
-
-
-<Card title="Line Chart" href="/docs/vanilla-examples/linechart-examples" />
-
-
-
-<Card title="Labels" href="/docs/vanilla-examples/labels-examples" />
+<Card title="Donut Chart" href="/docs/vanilla/charts-api/donutchart" />
 </Cards>
 
-# AsciiBarchart Examples (/docs/vanilla-examples/ascii-barchart-examples)
+# Barchart (/docs/vanilla/charts-api/barchart)
 
-# `asciiBarchart` [#asciibarchart]
+# `barchart` [#barchart]
+
+Breakdown of parameter options & usage.
 
 
-Coming soon!
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
 
-# Barchart Examples (/docs/vanilla-examples/barchart-examples)
+
+
+
+<AutoTypeTable path="./types/core.ts" name="BarChartNumericalOptions" />
+
+# Barchart Stacked (/docs/vanilla/charts-api/barchartstacked)
+
+# `barchartStacked` [#barchartstacked]
+
+Breakdown of parameter options & usage, mostly the same as `barchart` except for the `data` parameter.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types/core.ts" name="BarChartStackedOptions" />
+
+# Donut Chart (/docs/vanilla/charts-api/donutchart)
+
+# `donutchart` [#donutchart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types/core.ts" name="DonutChartOptions" />
+
+# Linechart (/docs/vanilla/charts-api/linechart)
+
+# `linechart` [#linechart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types/core.ts" name="LineChartOptions" />
+
+# Pie Chart (/docs/vanilla/charts-api/piechart)
+
+# `piechart` [#piechart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types/core.ts" name="PieChartOptions" />
+
+# Examples (/docs/vanilla/examples)
+
+<Cards>
+<Card title="Bar Chart" href="/docs/vanilla/examples/barchart-examples" />
+
+<Card title="Bar Chart Stacked" href="/docs/vanilla/examples/barchartstacked-examples" />
+
+<Card title="Line Chart" href="/docs/vanilla/examples/linechart-examples" />
+
+<Card title="Pie Chart" href="/docs/vanilla/examples/piechart-examples" />
+
+<Card title="Donut Chart" href="/docs/vanilla/examples/donutchart-examples" />
+</Cards>
+
+# Barchart Examples (/docs/vanilla/examples/barchart-examples)
 
 # `barchart` [#barchart]
 
@@ -1267,7 +1236,7 @@ Regardless, here's a table & visual guide for all placement options!
 
 <LiveChart initialCode="\nimport { barchart } from \"@jgmc/vanilla\";\n\nconst svgString = barchart({ data: [10, 50, 30] });\ndocument.addEventListener('DOMContentLoaded', () => {\ndocument.getElementById(\"app\").innerHTML = svgString;\n});\n" />
 
-# Barchartstacked Examples (/docs/vanilla-examples/barchartstacked-examples)
+# Barchartstacked Examples (/docs/vanilla/examples/barchartstacked-examples)
 
 # `barchartStacked` [#barchartstacked]
 
@@ -1436,7 +1405,7 @@ Of course that's not the only way of using CSS to differentiate the segments:
 
 To be filled in, though the idea would be the same as barcharts - except you'd need to stagger the animation & delay it so that they play in sequence per-segment. Unless you want each bar appearing at once then it's identical.
 
-# Donutchart Examples (/docs/vanilla-examples/donutchart-examples)
+# Donutchart Examples (/docs/vanilla/examples/donutchart-examples)
 
 # `donutchart` [#donutchart]
 
@@ -1742,7 +1711,7 @@ donutchart({
 <StaticChart options={{"data":[30,30,30],"gradientColors":["#ff00ff","#00ffff"],"gradientDirection":"left-to-right","gradientMode":"continuous","strokeColors":["#ffffff"]}} type="donutchart" />
 </SideBySide>
 
-# Linechart Examples (/docs/vanilla-examples/linechart-examples)
+# Linechart Examples (/docs/vanilla/examples/linechart-examples)
 
 # `linechart` [#linechart]
 
@@ -1939,7 +1908,7 @@ linechart({
 
 
 You can also pass various options as an array as well, which will target the corresponding line!
-Check out the `linechart` <Link to="/docs/charts-api/linechart">API page</Link> for supported options, anything that has a type of `T | T[]` (as in, the type, or an array of that type) can be used in this way.
+Check out the `linechart` <Link to="/docs/vanilla/charts-api/linechart">API page</Link> for supported options, anything that has a type of `T | T[]` (as in, the type, or an array of that type) can be used in this way.
 
 
 <SideBySide>
@@ -2059,7 +2028,7 @@ export default function myLineChart() {
 }
 ```
 
-# Piechart Examples (/docs/vanilla-examples/piechart-examples)
+# Piechart Examples (/docs/vanilla/examples/piechart-examples)
 
 # `piechart` [#piechart]
 
@@ -2365,13 +2334,97 @@ piechart({
 <StaticChart options={{"data":[30,30,30],"gradientColors":["#ff00ff","#00ffff"],"gradientDirection":"left-to-right","gradientMode":"continuous","strokeColors":["#ffffff"]}} type="piechart" />
 </SideBySide>
 
-# React Charts Examples (/docs/react-examples)
+# Charts APIs (/docs/react/charts-api)
+
+## SVG Charts [#svg-charts]
 
 <Cards>
-<Card title="Bar Chart" href="/docs/react-examples/react-barchart-examples" />
+<Card title="Bar Chart" href="/docs/react/charts-api/barchart" />
+
+<Card title="Bar Chart Stacked" href="/docs/react/charts-api/barchartstacked" />
+
+<Card title="Line Chart" href="/docs/react/charts-api/linechart" />
+
+<Card title="Pie Chart" href="/docs/react/charts-api/piechart" />
+
+<Card title="Donut Chart" href="/docs/react/charts-api/donutchart" />
 </Cards>
 
-# Barchart Examples (/docs/react-examples/react-barchart-examples)
+# Barchart (/docs/react/charts-api/barchart)
+
+# `<BarChart />` [#barchart-]
+
+Breakdown of props & usage. In addition to the chart props below, `<BarChart />` accepts all standard SVG props.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/react.ts" name="BarChartOptions" />
+
+# Barchart Stacked (/docs/react/charts-api/barchartstacked)
+
+# `<BarChartStacked />` [#barchartstacked-]
+
+Breakdown of props & usage, mostly the same as `<BarChart />` except for the `data` prop. In addition to the chart props below, `<BarChartStacked />` accepts all standard SVG props.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/react.ts" name="BarChartStackedOptions" />
+
+# Donut Chart (/docs/react/charts-api/donutchart)
+
+# `<DonutChart />` [#donutchart-]
+
+Breakdown of props & usage.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/react.ts" name="DonutChartOptions" />
+
+# Linechart (/docs/react/charts-api/linechart)
+
+# `<LineChart />` [#linechart-]
+
+Breakdown of props & usage. In addition to the chart props below, `<LineChart />` accepts all standard SVG props.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/react.ts" name="LineChartOptions" />
+
+# Pie Chart (/docs/react/charts-api/piechart)
+
+# `<PieChart />` [#piechart-]
+
+Breakdown of props & usage.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/react.ts" name="PieChartOptions" />
+
+# Examples (/docs/react/examples)
+
+<Cards>
+<Card title="Bar Chart" href="/docs/react/examples/react-barchart-examples" />
+
+<Card title="Bar Chart Stacked" href="/docs/react/examples/react-barchartstacked-examples" />
+
+<Card title="Line Chart" href="/docs/react/examples/react-linechart-examples" />
+
+<Card title="Pie Chart" href="/docs/react/examples/react-piechart-examples" />
+
+<Card title="Donut Chart" href="/docs/react/examples/react-donutchart-examples" />
+</Cards>
+
+# Barchart Examples (/docs/react/examples/react-barchart-examples)
 
 # `<BarChart />` [#barchart-]
 
@@ -2611,7 +2664,7 @@ You can also manually tweak the width of each bar via `barWidth` if you'd like:
 <BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" barWidth={3} />
 </SideBySide>
 
-# Barchartstacked Examples (/docs/react-examples/react-barchartstacked-examples)
+# Barchartstacked Examples (/docs/react/examples/react-barchartstacked-examples)
 
 # `<BarChartStacked />` [#barchartstacked-]
 
@@ -2861,7 +2914,7 @@ You can also manually tweak the width of each stacked bar via `barWidth` if you'
 <BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" barWidth={3} />
 </SideBySide>
 
-# Donutchart Examples (/docs/react-examples/react-donutchart-examples)
+# Donutchart Examples (/docs/react/examples/react-donutchart-examples)
 
 # `<DonutChart />` [#donutchart-]
 
@@ -3023,7 +3076,7 @@ I've also added support for instead having a continuous shared gradient!
 <DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
 </SideBySide>
 
-# Linechart Examples (/docs/react-examples/react-linechart-examples)
+# Linechart Examples (/docs/react/examples/react-linechart-examples)
 
 # `<LineChart />` [#linechart-]
 
@@ -3234,7 +3287,7 @@ I've also added support for instead having a continuous shared gradient!
 <LineChart data={[[50,100,30,10],[10,30,100,50]]} labels={["1st","2nd","3rd","4th"]} thickness={[3,10]} lineType={["straight","smooth"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
 </SideBySide>
 
-# Piechart Examples (/docs/react-examples/react-piechart-examples)
+# Piechart Examples (/docs/react/examples/react-piechart-examples)
 
 # `<PieChart />` [#piechart-]
 
@@ -3396,7 +3449,83 @@ I've also added support for instead having a continuous shared gradient!
 <PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
 </SideBySide>
 
-# Svelte Charts Examples (/docs/svelte-examples)
+# Charts APIs (/docs/svelte/charts-api)
+
+## SVG Charts [#svg-charts]
+
+<Cards>
+<Card title="Bar Chart" href="/docs/svelte/charts-api/barchart" />
+
+<Card title="Bar Chart Stacked" href="/docs/svelte/charts-api/barchartstacked" />
+
+<Card title="Line Chart" href="/docs/svelte/charts-api/linechart" />
+
+<Card title="Pie Chart" href="/docs/svelte/charts-api/piechart" />
+
+<Card title="Donut Chart" href="/docs/svelte/charts-api/donutchart" />
+</Cards>
+
+# Barchart (/docs/svelte/charts-api/barchart)
+
+# `<BarChart />` [#barchart-]
+
+Breakdown of props & usage.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/svelte.ts" name="BarChartNumericalOptions" />
+
+# Barchart Stacked (/docs/svelte/charts-api/barchartstacked)
+
+# `<BarChartStacked />` [#barchartstacked-]
+
+Breakdown of props & usage, mostly the same as `<BarChart />` except for the `data` prop.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/svelte.ts" name="BarChartStackedOptions" />
+
+# Donut Chart (/docs/svelte/charts-api/donutchart)
+
+# `<DonutChart />` [#donutchart-]
+
+Breakdown of props & usage.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/svelte.ts" name="DonutChartOptions" />
+
+# Linechart (/docs/svelte/charts-api/linechart)
+
+# `<LineChart />` [#linechart-]
+
+Breakdown of props & usage.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/svelte.ts" name="LineChartOptions" />
+
+# Pie Chart (/docs/svelte/charts-api/piechart)
+
+# `<PieChart />` [#piechart-]
+
+Breakdown of props & usage.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/svelte.ts" name="PieChartOptions" />
+
+# Examples (/docs/svelte/examples)
 
 <Callout title="Svelte 5" type="info">
 `@jgmc/svelte` provides idiomatic Svelte components with typed props and
@@ -3437,18 +3566,18 @@ chart automatically:
 ## Components [#components]
 
 <Cards>
-<Card title="Bar Chart" href="/docs/svelte-examples/svelte-barchart-examples" />
+<Card title="Bar Chart" href="/docs/svelte/examples/svelte-barchart-examples" />
 
-<Card title="Bar Chart Stacked" href="/docs/svelte-examples/svelte-barchartstacked-examples" />
+<Card title="Bar Chart Stacked" href="/docs/svelte/examples/svelte-barchartstacked-examples" />
 
-<Card title="Line Chart" href="/docs/svelte-examples/svelte-linechart-examples" />
+<Card title="Line Chart" href="/docs/svelte/examples/svelte-linechart-examples" />
 
-<Card title="Pie Chart" href="/docs/svelte-examples/svelte-piechart-examples" />
+<Card title="Pie Chart" href="/docs/svelte/examples/svelte-piechart-examples" />
 
-<Card title="Donut Chart" href="/docs/svelte-examples/svelte-donutchart-examples" />
+<Card title="Donut Chart" href="/docs/svelte/examples/svelte-donutchart-examples" />
 </Cards>
 
-# Barchart Examples (/docs/svelte-examples/svelte-barchart-examples)
+# Barchart Examples (/docs/svelte/examples/svelte-barchart-examples)
 
 # `<BarChart />` [#barchart-]
 
@@ -3646,7 +3775,7 @@ You can also manually tweak the width of each bar via `barWidth` if you'd like:
 <BarChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" barWidth={3} />
 </SideBySide>
 
-# Barchartstacked Examples (/docs/svelte-examples/svelte-barchartstacked-examples)
+# Barchartstacked Examples (/docs/svelte/examples/svelte-barchartstacked-examples)
 
 # `<BarChartStacked />` [#barchartstacked-]
 
@@ -3896,7 +4025,7 @@ You can also manually tweak the width of each stacked bar via `barWidth` if you'
 <BarChartStacked data={[[50,100,30],[10,10,10],[100,150,50],[75,25,100]]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" barWidth={3} />
 </SideBySide>
 
-# Donutchart Examples (/docs/svelte-examples/svelte-donutchart-examples)
+# Donutchart Examples (/docs/svelte/examples/svelte-donutchart-examples)
 
 # `<DonutChart />` [#donutchart-]
 
@@ -4058,7 +4187,7 @@ I've also added support for instead having a continuous shared gradient!
 <DonutChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
 </SideBySide>
 
-# Linechart Examples (/docs/svelte-examples/svelte-linechart-examples)
+# Linechart Examples (/docs/svelte/examples/svelte-linechart-examples)
 
 # `<LineChart />` [#linechart-]
 
@@ -4269,7 +4398,7 @@ I've also added support for instead having a continuous shared gradient!
 <LineChart data={[[50,100,30,10],[10,30,100,50]]} labels={["1st","2nd","3rd","4th"]} thickness={[3,10]} lineType={["straight","smooth"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
 </SideBySide>
 
-# Piechart Examples (/docs/svelte-examples/svelte-piechart-examples)
+# Piechart Examples (/docs/svelte/examples/svelte-piechart-examples)
 
 # `<PieChart />` [#piechart-]
 
@@ -4429,4 +4558,1157 @@ I've also added support for instead having a continuous shared gradient!
 ```
 
 <PieChart data={[50,100,30,10]} labels={["1st","2nd","3rd","4th"]} gradientColors={["oklch(0.7017 0.3225 328.36)","oklch(0.9054 0.15455 194.769)"]} gradientDirection="left-to-right" gradientMode="continuous" />
+</SideBySide>
+
+# Charts APIs (/docs/ascii/charts-api)
+
+## ASCII Charts [#ascii-charts]
+
+<Cards>
+<Card title="Ascii Bar Chart" href="/docs/ascii/charts-api/ascii-barchart" />
+
+<Card title="Ascii Bar Chart Stacked" href="/docs/ascii/charts-api/ascii-barchartstacked" />
+
+<Card title="Ascii Line Chart" href="/docs/ascii/charts-api/ascii-linechart" />
+</Cards>
+
+# Ascii Barchart (/docs/ascii/charts-api/ascii-barchart)
+
+# `asciiBarchart` [#asciibarchart]
+
+Breakdown of parameter options & usage.
+
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+
+
+
+<AutoTypeTable path="./types/ascii.ts" name="AsciiBarChartOptions" />
+
+# Ascii Barchart Stacked (/docs/ascii/charts-api/ascii-barchartstacked)
+
+# `asciiBarchartStacked` [#asciibarchartstacked]
+
+Breakdown of parameter options & usage.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/ascii.ts" name="AsciiBarChartStackedOptions" />
+
+# Ascii Linechart (/docs/ascii/charts-api/ascii-linechart)
+
+# `asciiLinechart` [#asciilinechart]
+
+Breakdown of parameter options & usage.
+
+<Callout title="Important" type="warn">
+For explanations of each parameter click the row to expand it!
+</Callout>
+
+<AutoTypeTable path="./types/ascii.ts" name="AsciiLineChartOptions" />
+
+# Examples (/docs/ascii/examples)
+
+<Callout title="Terminal output" type="info">
+`@jgmc/ascii` returns ANSI-styled strings, so you can `console.log` them or
+write them to stdout in any ANSI-capable terminal. They work great in CLIs,
+TUIs, logs, and dashboards.
+</Callout>
+
+## Installation [#installation]
+
+```bash
+npm install @jgmc/ascii
+```
+
+```ts
+import { asciiBarchart } from '@jgmc/ascii';
+
+console.log(asciiBarchart({ data: [50, 100, 30] }));
+```
+
+## Charts [#charts]
+
+<Cards>
+<Card title="Ascii Bar Chart" href="/docs/ascii/examples/ascii-barchart-examples" />
+
+<Card title="Ascii Bar Chart Stacked" href="/docs/ascii/examples/ascii-barchartstacked-examples" />
+
+<Card title="Ascii Line Chart" href="/docs/ascii/examples/ascii-linechart-examples" />
+</Cards>
+
+# AsciiBarchart Examples (/docs/ascii/examples/ascii-barchart-examples)
+
+# `asciiBarchart` [#asciibarchart]
+
+Loads of examples!
+
+Unlike the SVG charts, `asciiBarchart` returns an ANSI-styled string meant for terminals, logs, CLIs, and TUIs. Just `console.log` the result and you're done.
+
+Most examples below use smaller `width` / `height` values so they fit nicely on this page.
+
+<SideBySide>
+```ts
+const myChart = asciiBarchart({
+  data: [50, 100, 30],
+  width: 40,
+  height: 10,
+});
+
+console.log(myChart);
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/basic.png"
+  alt="ASCII bar chart example: `asciiBarchart`"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Basic Examples [#basic-examples]
+
+### Quick Start [#quick-start]
+
+The most basic possible usage:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/quick-start.png"
+  alt="ASCII bar chart example: Quick Start"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Adding Labels [#adding-labels]
+
+Labels go along the axis below (or beside) the bars:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  labels: ['1st', '2nd', '3rd'], // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/labels.png"
+  alt="ASCII bar chart example: Adding Labels"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Placements [#placements]
+
+Bars can grow from any edge: `"bottom"` (the default), `"top"`, `"left"`, or `"right"`.
+
+### Top [#top]
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  labels: ['1st', '2nd', '3rd'],
+  placement: 'top', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/placement-top.png"
+  alt="ASCII bar chart example: Top"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Right [#right]
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  placement: 'right',
+  width: 34,
+  height: 8,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/placement-right.png"
+  alt="ASCII bar chart example: Right"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Left [#left]
+
+Labels are placed beside each bar when the chart is horizontal:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  labels: ['A', 'B', 'C'],
+  placement: 'left',
+  dataLabels: 'literal',
+  width: 30,
+  height: 9,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/placement-left.png"
+  alt="ASCII bar chart example: Left"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Data Labels [#data-labels]
+
+Data labels print the value (or percentage) next to each bar.
+
+### Literal [#literal]
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  dataLabels: 'literal', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/data-labels-literal.png"
+  alt="ASCII bar chart example: Literal"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Percentage [#percentage]
+
+`"percentage"` calculates each bar's share of the total:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  dataLabels: 'percentage', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/data-labels-percentage.png"
+  alt="ASCII bar chart example: Percentage"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+You can combine data labels with normal labels too:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  labels: ['A', 'B', 'C'],
+  dataLabels: 'percentage',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/data-labels-both.png"
+  alt="ASCII bar chart example: Percentage"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+You can also pass a custom formatter function `(value, index, sum) => string` to `dataLabels` for full control over the text.
+
+## Bar Characters [#bar-characters]
+
+The `barCharacter` option accepts one of the built-in presets or any custom character/string.
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  barCharacter: 'light', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/bar-character-light.png"
+  alt="ASCII bar chart example: Bar Characters"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  barCharacter: '#', // [!code ++]
+  barWidth: 4,
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/bar-character-custom.png"
+  alt="ASCII bar chart example: Bar Characters"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Coloring [#coloring]
+
+`colors` accepts a single color or an array that alternates across bars. Named colors, hex values, and `{ r, g, b }` objects are all supported.
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [100, 50, 100],
+  colors: ['#ff00ff', '#00ffff'], // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/colors-alternating.png"
+  alt="ASCII bar chart example: Coloring"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+Labels, data labels, and axes can be colored individually too:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  colors: 'cyan',
+  labels: ['A', 'B', 'C'],
+  labelColors: 'magenta',
+  dataLabels: 'literal',
+  dataLabelColors: 'yellow',
+  axisColor: 'gray',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/colors-individual.png"
+  alt="ASCII bar chart example: Coloring"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Gradients [#gradients]
+
+Gradient colors work on bars, labels, and data labels.
+
+### Individual Gradients [#individual-gradients]
+
+By default each bar gets its own gradient:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [100, 50, 100],
+  gradientColors: ['#ff00ff', '#00ffff'], // [!code ++]
+  gradientDirection: 'top-to-bottom',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/gradient-individual.png"
+  alt="ASCII bar chart example: Individual Gradients"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Continuous Gradient [#continuous-gradient]
+
+`gradientMode: 'continuous'` applies one shared gradient across the entire chart:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [100, 150, 50, 130],
+  gradientColors: ['#ff00ff', '#00ffff'],
+  gradientDirection: 'left-to-right',
+  gradientMode: 'continuous', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/gradient-continuous.png"
+  alt="ASCII bar chart example: Continuous Gradient"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+Stop positions work the same way as the SVG charts:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  gradientColors: [
+    'gray:33%',
+    'yellow:33%',
+    'yellow:66%',
+    'gray:66%',
+    'gray:100%',
+  ],
+  gradientDirection: 'top-to-bottom',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/gradient-stops.png"
+  alt="ASCII bar chart example: Continuous Gradient"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Titles & Intensity [#titles--intensity]
+
+Charts can have an optional title with alignment, color, and underline styling:
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  title: 'Quarterly Sales',
+  titleAlign: 'left',
+  titleColor: 'cyan',
+  titleUnderline: 'single',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/title.png"
+  alt="ASCII bar chart example: Titles & Intensity"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+The whole chart's ANSI intensity can be set with `intensity` (`"dim"`, `"normal"`, or `"bold"`):
+
+<SideBySide>
+```ts
+asciiBarchart({
+  data: [50, 100, 30],
+  title: 'Bold Chart',
+  titleUnderline: 'double',
+  intensity: 'bold', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchart/title-intensity.png"
+  alt="ASCII bar chart example: Titles & Intensity"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+`titleIntensity` can override the intensity for just the title if needed.
+
+# AsciiBarchartStacked Examples (/docs/ascii/examples/ascii-barchartstacked-examples)
+
+# `asciiBarchartStacked` [#asciibarchartstacked]
+
+Time for some stacking, terminal style!
+
+Each sub-array in `data` becomes one stacked bar, with its values becoming the segments from base to tip.
+
+<SideBySide>
+```ts
+const myChart = asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  width: 40,
+  height: 10,
+});
+
+console.log(myChart);
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/basic.png"
+  alt="ASCII stacked bar chart example: `asciiBarchartStacked`"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Basic Examples [#basic-examples]
+
+### With Labels [#with-labels]
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  labels: ['foo', 'bar', 'baz'], // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/labels.png"
+  alt="ASCII stacked bar chart example: With Labels"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Imbalanced Datasets [#imbalanced-datasets]
+
+The datasets don't need to match up in size - here the middle bar only has one datapoint:
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [[50, 100, 30], [100], [100, 150, 50]],
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/imbalanced.png"
+  alt="ASCII stacked bar chart example: Imbalanced Datasets"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Placements [#placements]
+
+Just like `asciiBarchart`, bars can grow from any edge.
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  labels: ['A', 'B', 'C'],
+  placement: 'top',
+  title: 'Top Placement',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/placement-top.png"
+  alt="ASCII stacked bar chart example: Placements"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  labels: ['A', 'B', 'C'],
+  placement: 'right',
+  width: 34,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/placement-right.png"
+  alt="ASCII stacked bar chart example: Placements"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Coloring [#coloring]
+
+### Segment Colors [#segment-colors]
+
+Colors cycle through the segments, so you can supply as few or as many colors as you'd like:
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  colors: ['#ff00ff', '#00ffff', '#dd0547'], // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/segment-colors.png"
+  alt="ASCII stacked bar chart example: Segment Colors"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Segment Characters [#segment-characters]
+
+`barCharacter` can also be an array to give each segment a different look:
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  barCharacter: ['solid', 'dark', 'light'], // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/segment-characters.png"
+  alt="ASCII stacked bar chart example: Segment Characters"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Gradients [#gradients]
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 130],
+    [100, 100, 50],
+    [100, 50, 100],
+  ],
+  gradientColors: ['#ff00ff', '#00ffff', '#dd0547'],
+  gradientDirection: 'top-to-bottom',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/gradient.png"
+  alt="ASCII stacked bar chart example: Gradients"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+Continuous gradients are supported here too:
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 130],
+    [100, 100, 50],
+    [100, 50, 100],
+  ],
+  gradientColors: ['#ff00ff', '#00ffff', '#dd0547'],
+  gradientDirection: 'top-to-bottom',
+  gradientMode: 'continuous', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/gradient-continuous.png"
+  alt="ASCII stacked bar chart example: Gradients"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Data Labels [#data-labels]
+
+Data labels for stacked charts display the total for each stack.
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  dataLabels: 'literal',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/data-labels-literal.png"
+  alt="ASCII stacked bar chart example: Data Labels"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  dataLabels: 'percentage',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/data-labels-percentage.png"
+  alt="ASCII stacked bar chart example: Data Labels"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Titles & Intensity [#titles--intensity]
+
+<SideBySide>
+```ts
+asciiBarchartStacked({
+  data: [
+    [50, 100, 30],
+    [100, 15, 30],
+    [100, 50, 50],
+  ],
+  title: 'Stacked!',
+  titleColor: 'magenta',
+  titleUnderline: 'single',
+  intensity: 'bold',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/barchartstacked/title-intensity.png"
+  alt="ASCII stacked bar chart example: Titles & Intensity"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+# AsciiLinechart Examples (/docs/ascii/examples/ascii-linechart-examples)
+
+# `asciiLinechart` [#asciilinechart]
+
+Loads of examples!
+
+`asciiLinechart` renders single- or multi-series line charts as ANSI strings. It supports a high-resolution Unicode Braille style (`"braille"`, the default) and a crisp box-drawing style (`"box"`).
+
+<SideBySide>
+```ts
+const myChart = asciiLinechart({
+  data: [50, 100, 30],
+  width: 40,
+  height: 10,
+});
+
+console.log(myChart);
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/basic.png"
+  alt="ASCII line chart example: `asciiLinechart`"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Basic Examples [#basic-examples]
+
+### More Data [#more-data]
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [10, 20, 10, 20, 10, 20, 50, 100],
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/more-data.png"
+  alt="ASCII line chart example: More Data"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### X-Axis Labels [#x-axis-labels]
+
+`xLabels` are distributed evenly along the bottom axis:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [10, 40, 25, 80],
+  xLabels: ['Q1', 'Q2', 'Q3', 'Q4'], // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/x-labels.png"
+  alt="ASCII line chart example: X-Axis Labels"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Multiple Series [#multiple-series]
+
+Pass a 2D array to draw multiple lines:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [
+    [50, 100, 30], // Line 1 [!code ++]
+    [3, 15, 110], // Line 2 [!code ++]
+  ],
+  labels: ['Series A', 'Series B'],
+  width: 38,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/multiple-series.png"
+  alt="ASCII line chart example: Multiple Series"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Line Styles [#line-styles]
+
+### Box Style [#box-style]
+
+Swap the default Braille dots for box-drawing characters with `style: "box"`:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [10, 20, 10, 20, 10, 20, 50, 100],
+  style: 'box', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/box-style.png"
+  alt="ASCII line chart example: Box Style"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Area Fill [#area-fill]
+
+Set `area: true` to fill the area under each line down to the baseline:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [10, 40, 25, 80, 55, 90],
+  colors: 'cyan',
+  area: true, // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/area.png"
+  alt="ASCII line chart example: Area Fill"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+You can also use a different fill or an area gradient:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [10, 40, 25, 80, 55, 90],
+  colors: 'cyan',
+  area: true,
+  areaGradientColors: ['#ff00ff', '#00ffff'], // [!code ++]
+  areaGradientDirection: 'top-to-bottom',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/area-gradient.png"
+  alt="ASCII line chart example: Area Fill"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Coloring [#coloring]
+
+### Solid Colors [#solid-colors]
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [50, 100, 30],
+  colors: 'red', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/colors.png"
+  alt="ASCII line chart example: Solid Colors"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+For multiple series, pass an array to color each line:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [
+    [50, 100, 30],
+    [3, 15, 110],
+  ],
+  colors: ['cyan', 'magenta'], // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/colors-series.png"
+  alt="ASCII line chart example: Solid Colors"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Gradients [#gradients]
+
+Gradients work on lines too:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [50, 100, 30],
+  gradientColors: ['#ff00ff', '#00ffff'], // [!code ++]
+  gradientDirection: 'left-to-right',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/gradient.png"
+  alt="ASCII line chart example: Gradients"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+And a shared continuous gradient across the whole plot:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [
+    [50, 100, 30],
+    [3, 15, 110],
+  ],
+  gradientColors: ['#ff00ff', '#00ffff'],
+  gradientDirection: 'left-to-right',
+  gradientMode: 'continuous', // [!code ++]
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/gradient-continuous.png"
+  alt="ASCII line chart example: Gradients"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+## Labels & Data Labels [#labels--data-labels]
+
+Series labels are placed at the right endpoint of each line, and `dataLabels` can append values:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [
+    [50, 100, 30],
+    [3, 15, 110],
+  ],
+  labels: ['Line 1', 'Line 2'],
+  dataLabels: 'literal', // [!code ++]
+  width: 38,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/labels-data-labels.png"
+  alt="ASCII line chart example: Labels & Data Labels"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+`dataLabels: "percentage"` and custom formatter functions `(value, index, sum) => string` are supported too.
+
+## Titles & Axis Styling [#titles--axis-styling]
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [50, 100, 30],
+  title: 'Monthly Trend',
+  titleAlign: 'left',
+  titleColor: 'cyan',
+  titleUnderline: 'single',
+  axisColor: 'gray',
+  intensity: 'bold',
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/title-axis.png"
+  alt="ASCII line chart example: Titles & Axis Styling"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
+</SideBySide>
+
+### Custom Min / Max [#custom-min--max]
+
+The Y-axis bounds can be overridden with `min` and `max`:
+
+<SideBySide>
+```ts
+asciiLinechart({
+  data: [50, 100, 30],
+  min: 0,
+  max: 150,
+  xLabels: ['A', 'B', 'C'],
+  width: 40,
+  height: 10,
+});
+```
+
+<img
+  src="/imgs/examples/ascii/linechart/min-max.png"
+  alt="ASCII line chart example: Custom Min / Max"
+  className="w-full h-auto rounded-md"
+  loading="lazy"
+/>
 </SideBySide>

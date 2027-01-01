@@ -1,5 +1,17 @@
 # Changelog (/docs/changelog)
 
+# 0.5.7 [#057]
+
+<span className="text-green-400 font-bold">New</span>
+
+- `@jgmc/ascii`
+  - New package for ASCII-based chart output!
+  - Has the following charts available:
+    - `asciiBarchart`
+    - `asciiBarchartStacked`
+    - `asciiLinechart`
+  - Loads of options for each as usual.
+
 # 0.5.6 [#056]
 
 <span className="text-green-400 font-bold">New</span>
@@ -136,26 +148,26 @@ After cleanup & refinement I'll be doing work on getting framework specific expo
 
 - `piechart`
   - 
-<Link to="/docs/charts-api/piechart">
+<Link to="/docs/vanilla/charts-api/piechart">
 API
 </Link>
 
 
   - 
-<Link to="/docs/examples/piechart-examples">
+<Link to="/docs/vanilla/examples/piechart-examples">
 Examples
 </Link>
 
 
 - `donutchart`
   - 
-<Link to="/docs/charts-api/donutchart">
+<Link to="/docs/vanilla/charts-api/donutchart">
 API
 </Link>
 
 
   - 
-<Link to="/docs/examples/donutchart-examples">
+<Link to="/docs/vanilla/examples/donutchart-examples">
 Examples
 </Link>
 
@@ -167,13 +179,13 @@ Experimental features are features that are in the early stages of development, 
 
 - `asciiBarchart`
   - 
-<Link to="/docs/charts-api/asciiBarchart">
+<Link to="/docs/ascii/charts-api/ascii-barchart">
 API
 </Link>
 
 
   - 
-<Link to="/docs/examples/asciiBarchart-examples">
+<Link to="/docs/ascii/examples/ascii-barchart-examples">
 Examples
 </Link>
 
@@ -240,13 +252,13 @@ We've got linecharts! That's right this update introduces the `linechart` functi
 
 - `linechart`
   - 
-<Link to="/docs/charts-api/linechart">
+<Link to="/docs/vanilla/charts-api/linechart">
 API
 </Link>
 
 
   - 
-<Link to="/docs/examples/linechart-examples">
+<Link to="/docs/vanilla/examples/linechart-examples">
 Examples
 </Link>
 

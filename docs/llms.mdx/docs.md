@@ -84,9 +84,9 @@ barchart({
 ## What Next? [#what-next]
 
 <Cards>
-<Card title="Explore all the options" href="/docs/charts/barchart" />
+<Card title="Explore all the options" href="/docs/vanilla/charts-api/barchart" />
 
-<Card title="Check out a ton of example usage" href="/docs/examples" />
+<Card title="Check out a ton of example usage" href="/docs/vanilla/examples" />
 
 <Card title="Open an Issue" href="#" />
 

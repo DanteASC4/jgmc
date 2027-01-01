@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/2v2d-lozcqvig.css","style"]
+:HL["/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/imgs/icons/TSJScombined.svg","image"]
+:HL["/imgs/icons/react_dark.svg","image"]
+:HL["/imgs/icons/svelte.svg","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"ascii/charts-api/ascii-linechart","s":[]},"h":64,"c":"$Q3"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"b":"3-st70Qw5W5nEvRB6J_1H","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
