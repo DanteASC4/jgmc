@@ -1,7 +1,11 @@
 import { build, emptyDir } from "@deno/dnt";
 import { copySync } from "@std/fs";
 
-const packages = [
+const packages: {
+	name: string;
+	description: string;
+	keywords?: string[];
+}[] = [
 	{
 		name: "vanilla",
 		description:
@@ -11,6 +15,22 @@ const packages = [
 		name: "react",
 		description:
 			"React distribution of JGMC, uses React elements to create SVGs, allowing for easy integration with React projects and leveraging React's rendering capabilities.",
+	},
+	{
+		name: "ascii",
+		description:
+			"ASCII / ANSI terminal distribution of JGMC, rendering fast, lightweight bar, stacked bar, and line charts directly as strings for CLIs and TUIs.",
+		keywords: [
+			"charts",
+			"graphs",
+			"ascii",
+			"ansi",
+			"terminal",
+			"tui",
+			"cli",
+			"data-visualization",
+			"lightweight",
+		],
 	},
 ];
 
@@ -135,9 +155,11 @@ for (const pkg of packages) {
 			},
 		},
 		package: {
+			...shared.package,
 			name: `@jgmc/${pkg.name}`,
 			version,
 			description: pkg.description,
+			keywords: pkg.keywords ?? shared.package.keywords,
 			peerDependencies:
 				pkg.name === "react"
 					? {
@@ -145,7 +167,6 @@ for (const pkg of packages) {
 							"react-dom": "^19.0.0",
 						}
 					: undefined,
-			...shared.package,
 		},
 		compilerOptions: {
 			lib: ["ESNext", "DOM"],
